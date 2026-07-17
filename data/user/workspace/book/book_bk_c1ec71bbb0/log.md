@@ -1,0 +1,8 @@
+- `2026-07-17T08:32:30Z` **create** — created (status=draft, title='ネットワークの基礎：AI開発とMCP開発への応用')
+- `2026-07-17T08:35:02Z` **spine** — spine generated (5 chapters, 5 concepts)
+- `2026-07-17T08:35:23Z` **confirm_spine** — spine confirmed (6 page shells, auto_compile=True)
+- `2026-07-17T08:41:16Z` **compile_page** — page pg_5f05b16acd → ready (9/9 blocks ready)
+- `2026-07-17T08:48:25Z` **compile_page** — page pg_e60ae42fa4 → partial (8/9 blocks ready)
+- `2026-07-17T08:53:52Z` **compile_page** — page pg_42b201bf84 → ready (7/7 blocks ready)
+- `2026-07-17T09:01:14Z` **compile_page** — page pg_843002d1f1 → ready (8/8 blocks ready)
+- `2026-07-17T09:11:10Z` **compile_page** — page pg_41eced771b → ready (9/9 blocks ready)

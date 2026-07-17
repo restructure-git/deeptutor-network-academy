@@ -1,0 +1,27 @@
+{
+  "id": "bk_15c2fbd2ec",
+  "title": "Network Fundamentals and Beyond",
+  "description": "A comprehensive guide to understanding networking concepts, from basics to advanced topics.",
+  "status": "compiling",
+  "proposal": {
+    "title": "Network Fundamentals and Beyond",
+    "description": "A comprehensive guide to understanding networking concepts, from basics to advanced topics.",
+    "scope": "Covers everything from basic network architecture to more complex issues like security and protocols. Does not include specific hardware details or coding exercises.",
+    "target_level": "introductory | intermediate",
+    "estimated_chapters": 5,
+    "rationale": "Balances foundational knowledge with practical applications, catering to both beginners and those looking to deepen their understanding."
+  },
+  "knowledge_bases": [
+    "network"
+  ],
+  "language": "en",
+  "page_count": 6,
+  "chapter_count": 5,
+  "created_at": 1784260697.7958517,
+  "updated_at": 1784260697.7958517,
+  "metadata": {},
+  "kb_fingerprints": {
+    "network": "b527d8ac2a5b2c77a3f6fda8c386c729bda0af664a810a2f46c70e49a8d671ca"
+  },
+  "stale_page_ids": []
+}

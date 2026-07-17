@@ -1,0 +1,580 @@
+{
+  "id": "pg_5f05b16acd",
+  "book_id": "bk_c1ec71bbb0",
+  "chapter_id": "ch_30d20377e4",
+  "title": "インターネットとは何か",
+  "learning_objectives": [
+    "インターネットの基本概念を理解する",
+    "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+  ],
+  "content_type": "theory",
+  "status": "ready",
+  "order": 1,
+  "blocks": [
+    {
+      "id": "blk_4edfb04f3f",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ],
+        "role": "intro",
+        "target_words": 1000,
+        "focus": "インターネットの基本概念とその役割"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "インターネットは、世界中のコンピュータやサーバーが相互につながる巨大なネットワークです。この章では、インターネットの基本概念とその役割について学びます。",
+        "subsections": [
+          {
+            "heading": "インターネットの定義",
+            "role": "core",
+            "focus": "インターネットとは世界中のコンピュータやサーバーが相互につながるネットワークである。",
+            "body": "### インターネットの定義\n\nインターネットは、世界中のコンピュータやサーバーを結びつける巨大なネットワークシステムです。このネットワークでは、各デバイスがIPアドレスという独自の識別子を持ち、TCP/IPプロトコルを使用して通信を行います。インターネットを通じて、Webサイトの閲覧、メールの送受信、ファイル共有など、さまざまな情報交換やサービスを利用することができます。\n\n#### インターネットの基本構造\n\n- **IPアドレス**：各デバイスがネットワーク上で識別されるための番号。\n- **TCP/IPプロトコル**：データを送受信する際の通信規則。\n- **ISP（インターネットサービスプロバイダー）**：ユーザーとインターネットとの接続を提供する企業。\n\n#### インターネットの役割\n\n1. **情報共有**: 世界中の情報を簡単にアクセス可能にします。\n2. **コミュニケーション**: メール、チャット、ビデオ通話などのツールで人間同士の連絡を取りやすくします。\n3. **ビジネスと貿易**：オンラインショッピングやモバイル決済など、新たなビジネスモデルを生み出しています。\n\nインターネットは、現代社会において不可欠なインフラストラクチャであり、情報交換やコミュニケーションを促進する重要な役割を果たしています。",
+            "target_words": 300
+          },
+          {
+            "heading": "接続方法：自宅から世界へ",
+            "role": "example",
+            "focus": "自宅のPCがインターネットに接続するための一般的な手順と、そのプロセスを説明。",
+            "body": "### 接続方法：自宅から世界へ\n\nインターネットに接続するためには、まずコンピュータやスマートフォン等のデバイスとインターネットプロバイダとの間で通信を行う必要があります。以下は一般的な接続手順です。\n\n1. **ISP（インターネットサービスプロバイダー）の選択**：インターネットを利用するには、まずISPを選択します。ISPはインターネットアクセスを提供する企業であり、様々なプランや速度オプションが用意されています。\n2. **機器の準備**：ISPから必要な機器（ルーター、モデム等）を受け取ります。これらの機器は通信プロトコルを通じてインターネットと接続します。\n3. **設定**：受け取った機器を自宅のネットワークに設置し、初期設定を行います。これには、ISPから提供されるユーザー名やパスワードを使用して機器を登録する必要があります。\n4. **デバイス接続**：コンピュータやスマートフォン等のデバイスをインターネットに接続します。Wi-Fiによる無線接続か、有線LANケーブルを使った有線接続を選択します。\n\n以上の手順により、自宅からでも世界中の情報を取得したり、様々なサービスを利用することが可能になります。",
+            "target_words": 300
+          },
+          {
+            "heading": "HTTPSの役割と重要性",
+            "role": "derivation",
+            "focus": "HTTPSは通信内容を暗号化し、パスワードやクレジットカード情報などの機密情報を保護する。",
+            "body": "### HTTPSの役割と重要性\n\nHTTPSはHyper Text Transfer Protocol Secureの略で、HTTP通信にSSL/TLSプロトコルを適用したセキュアな通信プロトコルです。HTTPSは主にウェブブラウジング時の通信内容を暗号化し、第三者による傍受や改ざんから保護します。\n\n- **暗号化**: HTTPSでは、送信データと受信データが非公開鍵暗号方式であるRSAや楕円曲線暗号（ECC）によって暗号化されます。これにより、通信内容は第三者には読めず、安全にやりとりできます。\n- **認証**: サーバーの正当性を確認するためのSSL/TLS証明書が使用されます。この証明書は信頼できる認証局（CA）によって発行され、サーバーとクライアント間で鍵交換が安全に行われます。\n- **データの整合性**: TLSでは通信内容にハッシュ値を付加し、送受信時のデータ改ざんを検出します。これにより、不正な変更や攻撃から情報を守ることができます。\n\nHTTPSは特にオンラインショッピングや銀行取引など、機密情報がやりとりされるウェブサイトで必須のセキュリティ機能であり、ユーザーからの信頼性向上にも寄与します。",
+            "target_words": 300
+          },
+          {
+            "heading": "インターネットセキュリティの基本",
+            "role": "application",
+            "focus": "ファイアウォールとゼロトラストアプローチが組織ネットワークのセキュリティをどのように強化するか。",
+            "body": "### インターネットセキュリティの基本\n\nインターネットセキュリティは、組織のネットワークとその情報資産を脅威から保護するための重要な要素です。これには、ファイアウォールやゼロトラストアプローチなどの防御メカニズムが含まれます。\n\n#### ファイアウォール\n\nファイアウォールは、組織ネットワークとインターネット間での通信を制御し、不必要なアクセスを遮断するための重要なセキュリティ対策です。ファイアウォールは内部ネットワークへの侵入者や外部からの攻撃を防ぎます。これにより、不要なトラフィックが組織のシステムに到達することを防止します。\n\n#### ゼロトラストアプローチ\n\nゼロトラストセキュリティモデルは、「信頼は無視する」原則に基づいています。つまり、ネットワーク内のどこからでもアクセスできるという前提を排除し、すべてのユーザーとデバイスに平等な権限を与えないことです。これにより、組織は内部攻撃や外部からの脅威に対しても強固な防御を維持できます。\n\nこれらのセキュリティ対策は、インターネット上で組織が直面するさまざまなリスクから保護するために必要不可欠です。",
+            "target_words": 300
+          },
+          {
+            "heading": "インターネット利用における注意点",
+            "role": "comparison",
+            "focus": "ランサムウェアなどのサイバー攻撃から身を守るための基本的な対策と、誤解を解く。",
+            "body": "### インターネット利用における注意点\n\nインターネットを利用する際には、ランサムウェアやフィッシング詐欺などのサイバー攻撃から身を守ることが重要です。これらの攻撃は、個人情報を盗み取ったり、デバイスに害を及ぼしたりする可能性があります。以下では、基本的なセキュリティ対策と誤解について説明します。\n\nまず、最新のソフトウェアアップデートやアンチウイルスソフトをインストールし、定期的に更新することが重要です。これらのツールは、新しい脅威に対応するための重要なバリアとなります。また、信頼できるソースからのみダウンロードを行い、未知のリンクをクリックしないようにすることも大切です。\n\n誤解として、多くの人々が「ウイルス対策ソフトがあれば大丈夫」と考えていますが、これは誤りです。最新の脅威に対応するためには、ユーザー自身が警戒心を持つことも必要です。例えば、不審なメールやメッセージを無視し、個人情報を共有しないことが重要です。\n\nさらに、パスワード管理も重要なセキュリティ対策の一つです。複数のサイトで同じパスワードを使用すると、一か所で情報が漏洩した際に他のアカウントも危険にさらされます。パスワードマネージャーを利用するなどして、強力なパスワードを生成し管理することが推奨されます。\n\nこれらの対策を講じることで、サイバー攻撃から身を守り、安心してインターネットを利用することができます。",
+            "target_words": 300
+          }
+        ],
+        "key_takeaway": "インターネットは世界中のコンピュータやサーバーが相互につながり、情報交換を行うシステムであり、セキュリティも重要な要素です。",
+        "focus": "インターネットの基本概念とその役割",
+        "role": "intro"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "侵入経路として多いのは、脆弱性が放置されたVPN機器や、フィッシングメールの添付ファイルです。\n一度社内ネットワークに侵入されると、境界型防御（社内は安全という前提）では被害が一気に社内全体へ広がります。\n\nこれを防ぐには、入り口を塞ぐファイアウォールやVPNの適切な管理に加え、\n「侵入されても被害を局所化する」ゼロトラストの考え方が近年重視されています。\n\n## よくある誤解\n\n「身代金を払えば"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\05_https.md",
+          "snippet": "途中で盗聴されても、暗号を解く鍵がなければ中身は読めません。\n\nだからこそ、パスワードやクレジットカード情報を扱う銀行サイトやログインページでは、HTTPSが必須なのです。\n\n## よくある誤解\n\n「HTTPSは通信を速くするための技術」という誤解があります。\n実際の目的は暗号化による安全性の確保であり、暗号化・復号の処理には多少のオーバーヘッドが伴います\n（現代の実装ではその差はほぼ無視できるレ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+          "snippet": "---\ntitle: インターネットとは何か\norder: 1\ntags: [internet, network-basics]\nstatus: reviewed\n---\n\n# 1. インターネットとは何か\n\n## この章のゴール\n\n- 「インターネット」が指す実体（ネットワークのネットワーク）を説明できる\n- 自分のPCが世界中のサーバーとどうつながっているかを図で説明できる\n- AI開発（AP"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\05_https.md",
+          "snippet": "○\n2. b\n3. 解答例: HTTPのままだとパスワードが平文で流れ、同じネットワーク経路上にいる第三者に盗聴されると即座に読み取られてしまう。HTTPSで暗号化すれば、途中で盗聴されても中身は読めないため、不正ログインのリスクを大きく減らせる。\n\n## AI開発ではここで使う\n\n- LLMのAPIキーを送信する通信は必ずHTTPS。平文（HTTP）で送るとAPIキーが盗まれる危険がある\n- 自"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "管理者専用の管理画面へのアクセス経路として最も適切なものはどれか。\n   a. 誰でもアクセスできるHTTP\n   b. VPN経由の限定されたアクセス\n   c. DNSに直接アクセス\n   d. ファイアウォールを完全に無効化する\n\n**記述問題**\n3. あなた自身が作りたいAIサービスを1つ想定し、この章のMermaid図を参考に、\n   必要な構成要素（DNS/Firewall/VPN/"
+        }
+      ],
+      "metadata": {
+        "subsection_count": 5,
+        "outline_target_words": 1000,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 68277
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277411.8207858
+    },
+    {
+      "id": "blk_ca8d873c79",
+      "type": "figure",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ],
+        "variant": "diagram",
+        "focus": "TCP/IPモデルの構造と機能"
+      },
+      "payload": {
+        "render_type": "svg",
+        "code": {
+          "language": "svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\">\n    <defs>\n        <marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.5\"/></marker>\n    </defs>\n\n    <!-- Application Layer -->\n    <g class=\"c-teal\">\n        <rect x=\"40\" y=\"30\" width=\"260\" height=\"80\" rx=\"10\"/>\n        <text x=\"170\" y=\"65\" class=\"th\" text-anchor=\"middle\">アプリケーション層</text>\n    </g>\n\n    <!-- Transport Layer -->\n    <g class=\"c-coral\">\n        <rect x=\"40\" y=\"130\" width=\"260\" height=\"80\" rx=\"10\"/>\n        <text x=\"170\" y=\"165\" class=\"th\" text-anchor=\"middle\">トランスポート層</text>\n    </g>\n\n    <!-- Internet Layer -->\n    <g class=\"c-amber\">\n        <rect x=\"40\" y=\"230\" width=\"260\" height=\"80\" rx=\"10\"/>\n        <text x=\"170\" y=\"265\" class=\"th\" text-anchor=\"middle\">インターネット層</text>\n    </g>\n\n    <!-- Link Layer -->\n    <g class=\"c-green\">\n        <rect x=\"40\" y=\"330\" width=\"260\" height=\"80\" rx=\"10\"/>\n        <text x=\"170\" y=\"365\" class=\"th\" text-anchor=\"middle\">リンク層</text>\n    </g>\n\n    <!-- Data Flow -->\n    <line x1=\"340\" y1=\"65\" x2=\"480\" y2=\"65\" stroke-width=\"2\" stroke=\"context-stroke\" marker-end=\"url(#arrow)\"/>\n    <line x1=\"340\" y1=\"165\" x2=\"480\" y2=\"165\" stroke-width=\"2\" stroke=\"context-stroke\" marker-end=\"url(#arrow)\"/>\n    <line x1=\"340\" y1=\"265\" x2=\"480\" y2=\"265\" stroke-width=\"2\" stroke=\"context-stroke\" marker-end=\"url(#arrow)\"/>\n\n    <!-- Home/Office Network -->\n    <g class=\"c-blue\">\n        <rect x=\"530\" y=\"100\" width=\"260\" height=\"80\" rx=\"10\"/>\n        <text x=\"700\" y=\"145\" class=\"th\" text-anchor=\"end\">家庭/会社ネットワーク</text>\n    </g>\n\n    <!-- World Servers -->\n    <g class=\"c-red\">\n        <rect x=\"530\" y=\"280\" width=\"260\" height=\"80\" rx=\"10\"/>\n        <text x=\"700\" y=\"325\" class=\"th\" text-anchor=\"end\">世界のサーバー</text>\n    </g>\n\n    <!-- Data Flow from Home/Office to World Servers -->\n    <line x1=\"690\" y1=\"145\" x2=\"690\" y2=\"325\" stroke-width=\"2\" stroke=\"context-stroke\" marker-end=\"url(#arrow)\"/>\n</svg>"
+        },
+        "description": "图示应展示TCP/IP模型的结构和功能，帮助学习者理解互联网的基本概念以及如何从家庭或公司网络连接到世界上的服务器。",
+        "chart_type": "",
+        "bridge_text": "インターネットの基本的な概念について理解したら、次にはその働き方を詳細に見ていくために、TCP/IPモデルについて学びましょう。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "インターネットがどのように通信を行うかを理解するために、TCP/IP モデルに焦点を当てる必要があります。",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 34761
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277448.582463
+    },
+    {
+      "id": "blk_9b1b541485",
+      "type": "text",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ],
+        "focus": "IPアドレスの役割と構造"
+      },
+      "payload": {
+        "format": "markdown",
+        "body": "## インターネットの仕組み\n\nインターネットは、単一の巨大なコンピュータではなく、「ネットワーク同士をつなぐネットワーク」です。あなたのスマートフォンやパソコンからニュースサイトを開くとき、データは「スマホ → 自宅/会社のWi-Fiルーター → ISP（プロバイダ） → インターネットのバックボーン網 → ニュース会社のサーバー」という経路をたどります。この中継点を経由することで、世界中の情報を瞬時に受け取ることができます。\n\nインターネットは物理的な線で全ての端末を直接つなぐことは不可能であり、その代わりに「ネットワーク同士をつなぐ」仕組みが存在します。これは郵便制度に例えると分かりやすいでしょう。あなたの家（PC）から地域の郵便局（ルーター）、さらに全国の配送網（ISP）を通じて、相手の家（サーバー）へデータが届きます。\n\nこの「中継の連続」はインターネットの基本的な構造であり、その仕組みを理解することで自宅や会社から世界中のサーバーにどのようにつながるのかを把握することができます。",
+        "role": "explanation",
+        "bridge_text": "インターネットの基本概念を理解した後で、次はネットワーク上で各デバイスを識別するためのシステムについて詳しく見ていきましょう。"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+          "snippet": "ブラウザの機能の一つ\n\n**記述問題**\n3. 自分のスマホからWebページが表示されるまでに、データがどのような経路をたどるか、3つ以上の中継点を挙げて説明せよ。\n\n## 解答例\n\n1. ×（特定の1社が管理する単一のコンピュータではなく、無数のネットワークが相互接続した集合体）\n2. b\n3. 解答例: スマホ → 自宅/会社のWi-Fiルーター → ISP（プロバイダ） → インターネットの"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+          "snippet": "---\ntitle: インターネットとは何か\norder: 1\ntags: [internet, network-basics]\nstatus: reviewed\n---\n\n# 1. インターネットとは何か\n\n## この章のゴール\n\n- 「インターネット」が指す実体（ネットワークのネットワーク）を説明できる\n- 自分のPCが世界中のサーバーとどうつながっているかを図で説明できる\n- AI開発（AP"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+          "snippet": "スマホの中でしょうか？ それとも別の場所でしょうか？\n\n（利用者に考えさせてから、次に進む）\n\n## 図解\n\n```\nあなたのPC/スマホ (クライアント)\n        │\n        ▼\n   ルーター（自宅・会社）\n        │\n        ▼\n  プロバイダ（ISP）\n        │\n        ▼\n     インターネット（無数のネットワークの集合体）\n     "
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+          "snippet": "すべてのアクセスを毎回検証する\n   c. VPNさえあれば検証は不要\n   d. ファイアウォールだけで十分\n\n**記述問題**\n3. 境界型防御とゼロトラストの違いを、具体的なシナリオを使って説明せよ。\n\n## 解答例\n\n1. ×（ゼロトラストは境界の内外を問わず誰も信用しないという前提に立つ）\n2. b\n3. 解答例: 境界型防御では、社内オフィスのLANに一度繋がれば以降は追加の確認なしに"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+          "snippet": "しかし、在宅勤務やクラウド利用が広がり、「社内・社外」という境界そのものが曖昧になりました。\n\nさらに、社内にウイルスが侵入してしまえば、境界型防御は無力です。\nそこでゼロトラストは、「社内・社外を問わず、誰も・何も最初から信用しない」という前提に立ち、\nアクセスのたびに毎回、本人確認やデバイスの安全性を検証します。\n\n## よくある誤解\n\n「ゼロトラスト＝VPNを使わなくなること」という誤解があ"
+        }
+      ],
+      "metadata": {
+        "transition_in": "次に重要なのは、通信における唯一のIDであるIPアドレスです。",
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 11065
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277461.4733555
+    },
+    {
+      "id": "blk_c02718bc72",
+      "type": "callout",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ],
+        "focus": "パケットスイッチングは、ネットワーク効率を最大化する"
+      },
+      "payload": {
+        "variant": "key_idea",
+        "label": "Key Idea",
+        "body": "キー・アイデア：インターネットは世界中のコンピューターがつながった巨大なネットワークで、自宅のパソコンからウェブサイトにアクセスするにはISPを通じて全世界のサーバーと通信する必要がある。",
+        "bridge_text": "インターネットを理解した今、次にはどのように情報が正確な宛先に届くのかを探求していきましょう。そのためにまずはIPアドレスの役割から見ていきましょう。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "IPアドレスの理解に続いて、データ送信の仕組みについても見てみましょう。",
+        "generation_ms": 2401
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277465.8407812
+    },
+    {
+      "id": "blk_47367d0782",
+      "type": "interactive",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ],
+        "focus": "パケットスイッチングとルーティングプロセス"
+      },
+      "payload": {
+        "render_type": "html",
+        "code": {
+          "language": "html",
+          "content": "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>インターネットとは何か</title>\n    <style>\n        body { max-width: 100%; box-sizing: border-box; }\n        .container { padding: 20px; }\n        .network-diagram { width: 600px; height: 400px; margin: auto; }\n        .controls { text-align: center; margin-top: 20px; }\n    </style>\n</head>\n<body>\n<div class=\"container\">\n    <div id=\"networkDiagram\"></div>\n    <div class=\"controls\">\n        <button onclick=\"startDemo()\">デモを開始する</button>\n        <button onclick=\"sendPrompt('次のステップへ進むには？')\">次へ</button>\n    </div>\n</div>\n\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n<script>\nlet diagram = document.getElementById(\"networkDiagram\");\ndiagram.innerHTML = `<canvas id=\"netCanvas\" width=\"600\" height=\"400\"></canvas>`;\nconst ctx = diagram.querySelector('#netCanvas').getContext('2d');\n\n// Initialize network diagram\nfunction drawNetwork() {\n    const chart = new Chart(ctx, {\n        type: 'line',\n        data: {\n            labels: [\"コンピュータ\", \"ルーター1\", \"ルーター2\", \"サーバー\"],\n            datasets: [{\n                label: 'パケットの移動',\n                data: [],\n                borderColor: 'rgba(75, 192, 192, 0.6)',\n                backgroundColor: 'rgba(75, 192, 192, 0.4)',\n            }]\n        },\n        options: {\n            scales: {\n                yAxes: [{\n                    ticks: { beginAtZero: true }\n                }]\n            }\n        }\n    });\n}\n\n// Start demo\nfunction startDemo() {\n    drawNetwork();\n    // Add logic for step-by-step demonstration here\n}\n</script>\n</body>\n</html>"
+        },
+        "description": "构建一个互动式的HTML页面，以帮助学习者理解互联网的基本概念以及如何从家庭/公司网络连接到世界上的服务器。该页面应包括拖放控件、点击控制和逐步演示，以便于学习者掌握包交换与路由过程的概念。",
+        "chart_type": "interactive",
+        "bridge_text": "インターネットの基本概念について理解した後で、次はその動作原理を実感を通して学んでいきましょう。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "理論的な理解だけでなく、実際にどのようにデータが送られるかを体験的に学びましょう。",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 23302
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277490.7461174
+    },
+    {
+      "id": "blk_29936403fb",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ],
+        "role": "analysis",
+        "target_words": 1500,
+        "focus": "インターネット通信のセキュリティと信頼性"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "インターネットは世界中のコンピューターやデバイスが相互につながる巨大なネットワークです。しかし、その通信はセキュリティと信頼性を確保することが重要です。",
+        "subsections": [
+          {
+            "heading": "ファイアウォールの役割",
+            "role": "core",
+            "focus": "インターネット通信におけるファイアウォールの機能と誤解について説明する。",
+            "body": "### ファイアウォールの役割\n\nインターネット通信において、セキュリティを確保するために重要な役割を果たすのがファイアウォールです。ファイアウォールはネットワークトラフィックを監視し、適切なルールに基づいて接続を許可または拒否することで、外部からの攻撃や不要なアクセスからシステムを保護します。\n\nしかし、ファイアウォールの機能と誤解が存在します。例えば、一部の人々はファイアウォールが全てのセキュリティ問題を解決すると考えていますが、これは誤りです。ファイアウォールは外部からの攻撃に対して有効ですが、内部からの脅威やマルウェア感染には対処できません。\n\nまた、ファイアウォールは通信の速度とパフォーマンスに影響を及ぼす可能性があります。過度なルール設定や高度な検査機能により、ネットワーク遅延が生じることがあります。そのため、最適化されたルールセットと適切な性能調整が必要です。\n\nファイアウォールはインターネット通信のセキュリティを強化する重要なツールですが、その限界も理解しておくことが重要です。",
+            "target_words": 320
+          },
+          {
+            "heading": "ゼロトラストアーキテクチャ",
+            "role": "example",
+            "focus": "具体的なシナリオを用いて、境界型防御とゼロトラストの違いを説明する。",
+            "body": "### ゼロトラストアーキテクチャ\n\nインターネット上では、データやサービスに対するアクセスを適切に制御し、不正なアクセスを防ぐためのセキュリティ対策が不可欠です。従来は「境界型防御」と呼ばれる手法が一般的でした。これは、ネットワーク内と外という概念に基づいて、外部からの攻撃から内部システムを保護するアプローチです。\n\nしかし、これだけでは十分なセキュリティを確保することは難しくなっています。例えば、リモートアクセスやクラウドサービスの利用が増えるにつれて、従来の「内部」と「外部」の境界は曖昧になり、攻撃者に容易に侵入されるリスクがあります。\n\nそこで登場したのが「ゼロトラストアーキテクチャ」です。これは、ネットワーク内でも外でも関係なく、すべてのアクセス要求に対して疑いの目で接するという考え方を採用しています。つまり、どのデバイスやユーザーであっても、その正当性を常に確認し、適切な認証と権限管理を行うことで、セキュリティを強化します。\n\n具体的なシナリオを考えると、従来の境界型防御では、社内のネットワーク内にいるユーザーは信頼されていて、自由にデータにアクセスできるという考え方があります。しかし、ゼロトラストアーキテクチャでは、そのユーザーも初めて接続するシステムに対して同じレベルの認証が必要になります。\n\nこのように、ゼロトラストアーキテクチャはネットワーク全体に対する信頼を一掃し、すべてのアクセス要求に対して疑いの目で見ることで、より強固なセキュリティ環境を構築します。",
+            "target_words": 300
+          },
+          {
+            "heading": "インターネット通信のセキュリティ対策",
+            "role": "derivation",
+            "focus": "ファイアウォール以外にも必要なセキュリティ対策とその理由を説明する。",
+            "body": "### インターネット通信のセキュリティ対策\n\nインターネット上で安全に情報交換を行うためには、ファイアウォールだけではなく多層防御が不可欠です。これにはウイルス対策ソフトウェアや不正アクセス防止システムなども含まれます。これらのツールは、外部からの攻撃からネットワークを保護し、内部のデータ漏洩を防ぐ役割を果たします。\n\n**1. ウイルス対策ソフトウェア**\nウイルス対策ソフトウェアは、ファイルやメールに潜むマルウェアを検出・隔離することで、システムの健全性を保ちます。これにより、感染したプログラムがネットワーク全体に拡散するのを防ぐことができます。\n\n**2. 不正アクセス防止システム**\n不正アクセス防止システムは、異常なログイン試行やデータへのアクセスパターンを検知し、攻撃者を遮断します。これは内部からの脅威にも効果的で、権限のないユーザーが機密情報を得られないようにします。\n\n**3. データ暗号化**\n通信経路でのデータ保護は非常に重要です。データ暗号化技術を使用することで、送信されている情報が第三者によって読み取られるリスクを低減できます。SSL/TLSプロトコルやHTTPSの利用が一般的です。\n\nこれらの対策により、インターネットを通じたコミュニケーションのセキュリティと信頼性が向上します。",
+            "target_words": 320
+          },
+          {
+            "heading": "AI開発におけるゼロトラストの適用",
+            "role": "application",
+            "focus": "AIエージェントがツールやAPIキーにアクセスする際のセキュリティ対策を説明する。",
+            "body": "### AI開発におけるゼロトラストの適用\n\nAIエージェントがツールやAPIキーにアクセスする際、セキュリティを確保するためにゼロトラストアーキテクチャが効果的に利用されます。ゼロトラストでは、ネットワーク内外問わずすべてのデバイスとユーザーに対して信頼は初期には与えられず、常に認証と承認が必要となります。\n\n1. **APIキー管理**  \n   AIエージェントが他のシステムやサービスにアクセスする場合、その接続を安全にするためにAPIキーを使用します。これらのキーは厳重に管理され、必要最低限の権限しか与えられません。また、定期的なレビューと更新を行うことで、不正利用を防ぎます。\n\n2. **多段階認証**  \n   エージェントが重要なリソースにアクセスする際には、単一の認証方法だけではなく、複数の識別要素を使用します。これにより、攻撃者が単一の情報源から不正アクセスすることを防ぎます。\n\n3. **監視とログ記録**  \n   AIエージェントの活動は継続的に監視され、異常なパターンが検出された場合にアラートが発生します。これにより迅速に対応し、潜在的な脅威を早期に把握することができます。\n\nゼロトラストアーキテクチャを通じて、AIエージェントは信頼性とセキュリティの高い通信環境で動作することが可能となります。",
+            "target_words": 340
+          }
+        ],
+        "key_takeaway": "インターネット通信においては、ファイアウォールだけでなく、マルウェア対策やユーザー教育など多層防御が重要である。",
+        "focus": "インターネット通信のセキュリティと信頼性",
+        "role": "analysis",
+        "bridge_text": "インターネットの基本的な概念と機能について学んだ後で、次にはその安全性に関する重要な側面に焦点を当てていきます。"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+          "snippet": "すべてのアクセスを毎回検証する\n   c. VPNさえあれば検証は不要\n   d. ファイアウォールだけで十分\n\n**記述問題**\n3. 境界型防御とゼロトラストの違いを、具体的なシナリオを使って説明せよ。\n\n## 解答例\n\n1. ×（ゼロトラストは境界の内外を問わず誰も信用しないという前提に立つ）\n2. b\n3. 解答例: 境界型防御では、社内オフィスのLANに一度繋がれば以降は追加の確認なしに"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\09_firewall.md",
+          "snippet": "すべての通信を無条件に受け入れると、社内システムが不正アクセスやウイルスに晒されてしまいます。\nファイアウォールは、必要な通信だけを選んで通すことで、この危険を大幅に減らします。\n\n## よくある誤解\n\n「ファイアウォールを設置すればウイルス感染や不正アクセスを完全に防げる」という誤解があります。\nファイアウォールはあくまで「通信の出入り」をルールで制御するものであり、許可された通信に紛れ込むマル"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+          "snippet": "---\ntitle: インターネットとは何か\norder: 1\ntags: [internet, network-basics]\nstatus: reviewed\n---\n\n# 1. インターネットとは何か\n\n## この章のゴール\n\n- 「インターネット」が指す実体（ネットワークのネットワーク）を説明できる\n- 自分のPCが世界中のサーバーとどうつながっているかを図で説明できる\n- AI開発（AP"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "これにより、全員に無駄なデータを送りつける（ブロードキャストし続ける）非効率を避け、\n通信の衝突や渋滞を減らすことができます。\n\n## よくある誤解\n\n「スイッチとハブは同じもの」という誤解があります。ハブは受け取ったデータを繋がっている全ポートにそのまま垂れ流すのに対し、\nスイッチは各機器のMACアドレスを学習し、宛先の機器が繋がっているポートにだけデータを送ります。\nこの違いにより、スイッチは"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "管理者専用の管理画面へのアクセス経路として最も適切なものはどれか。\n   a. 誰でもアクセスできるHTTP\n   b. VPN経由の限定されたアクセス\n   c. DNSに直接アクセス\n   d. ファイアウォールを完全に無効化する\n\n**記述問題**\n3. あなた自身が作りたいAIサービスを1つ想定し、この章のMermaid図を参考に、\n   必要な構成要素（DNS/Firewall/VPN/"
+        }
+      ],
+      "metadata": {
+        "transition_in": "インターネット通信はセキュリティ上の課題も多く、それらを理解することが重要です。",
+        "subsection_count": 4,
+        "outline_target_words": 1500,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 56697
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277549.044006
+    },
+    {
+      "id": "blk_40dce4bfaf",
+      "type": "flash_cards",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ]
+      },
+      "payload": {
+        "cards": [
+          {
+            "front": "インターネットとは何ですか？",
+            "back": "インターネットは、世界中にあるコンピュータやデバイスが情報を交換し合うことのできる大規模なネットワークです。",
+            "hint": "情報交換"
+          },
+          {
+            "front": "インターネットに接続するにはどのような装置が必要ですか？",
+            "back": "モデムやルーターなどの通信機器と、インターネットプロバイダーからのサービス契約が必要です。",
+            "hint": "通信機器"
+          },
+          {
+            "front": "IPアドレスとは何ですか？",
+            "back": "IPアドレスは、インターネット上の各デバイスを一意に識別するための番号です。",
+            "hint": "一意の番号"
+          },
+          {
+            "front": "DNSとは何ですか？",
+            "back": "ドメインネームシステム（DNS）は、人間が理解しやすいドメイン名とIPアドレスを照会するサービスです。",
+            "hint": "ドメイン名とIPアドレス"
+          },
+          {
+            "front": "インターネットの通信プロトコルは何ですか？",
+            "back": "TCP/IP（Transmission Control Protocol/Internet Protocol）は、インターネットにおけるデータ送受信のための規約体系です。",
+            "hint": "データ送受信"
+          }
+        ],
+        "bridge_text": "インターネットの基礎知識が分かったところで、次にその安全性と信"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "インターネット通信のセキュリティと信頼性に関する重要な概念をマスターしましょう。",
+        "generation_ms": 9076
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277559.3633604
+    },
+    {
+      "id": "blk_2896f355a8",
+      "type": "figure",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ],
+        "variant": "illustration",
+        "focus": "ファイアウォールとゼロトラストセキュリティの役割"
+      },
+      "payload": {
+        "render_type": "svg",
+        "code": {
+          "language": "svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\">\n    <defs>\n        <marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.5\"/></marker>\n    </defs>\n    \n    <!-- Local Network -->\n    <g class=\"box c-teal\" transform=\"translate(100, 50)\">\n        <rect width=\"360\" height=\"240\"/>\n        <text x=\"180\" y=\"90\" text-anchor=\"middle\" class=\"th\">家庭/公司局域网</text>\n    </g>\n\n    <!-- Internet -->\n    <g class=\"box c-amber\" transform=\"translate(500, 50)\">\n        <rect width=\"240\" height=\"180\"/>\n        <text x=\"120\" y=\"90\" text-anchor=\"middle\" class=\"th\">インターネット</text>\n    </g>\n\n    <!-- External Server -->\n    <g class=\"box c-coral\" transform=\"translate(500, 300)\">\n        <rect width=\"240\" height=\"180\"/>\n        <text x=\"120\" y=\"90\" text-anchor=\"middle\" class=\"th\">外部サーバー</text>\n    </g>\n\n    <!-- Firewall -->\n    <g class=\"box c-purple\" transform=\"translate(300, 250)\">\n        <rect width=\"160\" height=\"80\"/>\n        <text x=\"80\" y=\"40\" text-anchor=\"middle\" class=\"th\">ファイアウォール</text>\n    </g>\n\n    <!-- Zero Trust Access Control -->\n    <g class=\"box c-green\" transform=\"translate(300, 150)\">\n        <rect width=\"160\" height=\"80\"/>\n        <text x=\"80\" y=\"40\" text-anchor=\"middle\" class=\"th\">ゼロトラストアクセス制御</text>\n    </g>\n\n    <!-- Connections -->\n    <line x1=\"230\" y1=\"250\" x2=\"360\" y2=\"250\" stroke-width=\"2\" class=\"arr\"/>\n    <line x1=\"490\" y1=\"80\" x2=\"730\" y2=\"80\" stroke-width=\"2\" class=\"arr\"/>\n    <line x1=\"490\" y1=\"260\" x2=\"730\" y2=\"260\" stroke-width=\"2\" class=\"arr\"/>\n\n    <!-- Zero Trust to Firewall -->\n    <line x1=\"380\" y1=\"150\" x2=\"380\" y2=\"240\" stroke-width=\"2\" class=\"arr\"/>\n</svg>"
+        },
+        "description": "展示一个网络环境中的防火墙和零信任安全模型的概念图，帮助学习者理解它们在保护网络安全方面的作用。",
+        "chart_type": "",
+        "bridge_text": "インターネットの基本概念を学んだところで、次にその安全性確保に関する重要な要素であるファイアウォールとゼロトラUSTセキュリティについて理解を深めていきましょう。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "インターネット通信における最も重要なセキュリティ機能の一つ、ファイアウォールとゼロトラストセキュリティについて詳しく見ていきましょう。",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 28846
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277590.451689
+    },
+    {
+      "id": "blk_b27747b003",
+      "type": "quiz",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "インターネットとは何か",
+        "chapter_summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "objectives": [
+          "インターネットの基本概念を理解する",
+          "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "internet_what_is_it",
+            "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+          }
+        ]
+      },
+      "payload": {
+        "questions": [
+          {
+            "question_id": "q_1",
+            "question": "インターネットは、自宅や会社から世界中のサーバーに接続するためにどのようなプロトコルを使用しますか？",
+            "question_type": "short_answer",
+            "options": {},
+            "correct_answer": "true",
+            "explanation": "インターネットでは、TCP/IP（Transmission Control Protocol/Internet Protocol）というプロトコルが主に使用されます。このプロトコルは、データを送受信するための規則や手順を定義し、異なるネットワーク間で通信を行うことができます。",
+            "difficulty": "medium",
+            "concentration": "インターネットはどのように世界中の人々や組織とつながるか説明する"
+          },
+          {
+            "question_id": "q_2",
+            "question": "インターネットは、世界中のコンピュータやデバイスを接続し、情報を交換するためのグローバルな通信ネットワークである。",
+            "question_type": "written",
+            "options": {},
+            "correct_answer": "true",
+            "explanation": "インターネットは、全世界のユーザーが情報を共有したり、コミュニケーションを取り合うことができる大規模な通信ネットワークです。",
+            "difficulty": "medium",
+            "concentration": "インターネットの基本概念を定義し、その役割について説明する"
+          },
+          {
+            "question_id": "q_3",
+            "question": "自宅や会社から世界中のサーバーに接続するためのプロセスは、インターネット経由でTCP/IPプロトコルを使用して行われます。",
+            "question_type": "concept",
+            "options": {},
+            "correct_answer": "true",
+            "explanation": "自宅や会社のネットワークは、インターネットを通じて世界中のサーバーと接続するためにTCP/IP（Transmission Control Protocol/Internet Protocol）という通信プロトコルを利用します。",
+            "difficulty": "medium",
+            "concentration": "自宅や会社から世界中のサーバーに接続するためのプロセスを概要で説明する"
+          }
+        ],
+        "topic": "インターネットとは何か\n\n[Chapter context: インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。; インターネットの基本概念を理解する; 自宅/会社のネットワークと世界中のサーバーとの接続方法]",
+        "bridge_text": "図を使ってインターネットの仕組みと歴史について学んできましたので、次にその理解を深めるために簡単なクイズをお届けします。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "最後に、インターネットの基本概念を確認するためのクイズを用意しました。",
+        "completed": 3,
+        "failed": 0,
+        "kb": "network",
+        "generation_ms": 83632
+      },
+      "error": "",
+      "created_at": 1784277343.534838,
+      "updated_at": 1784277676.1578698
+    }
+  ],
+  "links": [],
+  "parent_page_id": "",
+  "error": "",
+  "created_at": 1784277323.3336086,
+  "updated_at": 1784277676.1648705
+}

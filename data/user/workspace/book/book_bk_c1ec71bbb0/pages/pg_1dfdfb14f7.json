@@ -1,0 +1,343 @@
+{
+  "id": "pg_1dfdfb14f7",
+  "book_id": "bk_c1ec71bbb0",
+  "chapter_id": "ch_2e4038bd81",
+  "title": "How to read this book",
+  "learning_objectives": [
+    "See the full chapter map at a glance",
+    "Understand how concepts depend on each other",
+    "Pick the reading path that fits your goals"
+  ],
+  "content_type": "overview",
+  "status": "ready",
+  "order": 0,
+  "blocks": [
+    {
+      "id": "blk_f60ec584ba",
+      "type": "text",
+      "status": "ready",
+      "title": "How to read this book",
+      "params": {
+        "role": "overview_intro"
+      },
+      "payload": {
+        "content": "# ネットワークの基礎：AI開発とMCP開発への応用\n\nこの本は、ネットワーク技術を理解し、その知識を使ってAIやMCPプロジェクトに活かすための入門書です。\n\nThe diagram below maps the 5 core concepts in this book and how they depend on each other. The chapter index that follows lists all 5 chapters — read top-to-bottom for the recommended path, or jump straight to whatever you're most curious about.",
+        "format": "markdown"
+      },
+      "source_anchors": [],
+      "metadata": {},
+      "error": "",
+      "created_at": 1784277323.3666146,
+      "updated_at": 1784277323.3666146
+    },
+    {
+      "id": "blk_fc9986cdf7",
+      "type": "concept_graph",
+      "status": "ready",
+      "title": "Concept map",
+      "params": {
+        "concept_graph": {
+          "nodes": [
+            {
+              "id": "インターネットとは何か",
+              "label": "インターネットとは何か",
+              "chapter_id": "ch_30d20377e4",
+              "description": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+              "weight": 1.0
+            },
+            {
+              "id": "tcp_ipの仕組み",
+              "label": "TCP/IPの仕組み",
+              "chapter_id": "ch_ceea91e737",
+              "description": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+              "weight": 1.0
+            },
+            {
+              "id": "セキュリティの基礎",
+              "label": "セキュリティの基礎",
+              "chapter_id": "ch_5736a6855f",
+              "description": "ネットワークセキュリティの基本概念とファイアウォールの役割を学ぶ。",
+              "weight": 1.0
+            },
+            {
+              "id": "http_httpsの違い",
+              "label": "HTTP/HTTPSの違い",
+              "chapter_id": "ch_36f28d77a0",
+              "description": "HTTPとHTTPSの違いと、それぞれが持つ利点や欠点について学ぶ。",
+              "weight": 1.0
+            },
+            {
+              "id": "ネットワークデバイス",
+              "label": "ネットワークデバイス",
+              "chapter_id": "ch_fadba5f6d7",
+              "description": "ネットワークデバイスについて詳しく学び、データ伝送方法の比較を行う。",
+              "weight": 1.0
+            }
+          ],
+          "edges": [
+            {
+              "src": "インターネットとは何か",
+              "dst": "tcp_ipの仕組み",
+              "relation": "depends_on",
+              "rationale": ""
+            },
+            {
+              "src": "tcp_ipの仕組み",
+              "dst": "セキュリティの基礎",
+              "relation": "depends_on",
+              "rationale": ""
+            },
+            {
+              "src": "セキュリティの基礎",
+              "dst": "http_httpsの違い",
+              "relation": "depends_on",
+              "rationale": ""
+            },
+            {
+              "src": "http_httpsの違い",
+              "dst": "ネットワークデバイス",
+              "relation": "depends_on",
+              "rationale": ""
+            }
+          ]
+        },
+        "chapter_index": [
+          {
+            "id": "ch_30d20377e4",
+            "title": "インターネットとは何か",
+            "summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+            "objectives": [
+              "インターネットの基本概念を理解する",
+              "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+            ],
+            "order": 1,
+            "content_type": "theory",
+            "page_id": "pg_5f05b16acd"
+          },
+          {
+            "id": "ch_ceea91e737",
+            "title": "TCP/IPの仕組み",
+            "summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+            "objectives": [
+              "TCPとIPの役割を理解する",
+              "TCP/IPプロトコルの階層構造"
+            ],
+            "order": 2,
+            "content_type": "theory",
+            "page_id": "pg_e60ae42fa4"
+          },
+          {
+            "id": "ch_5736a6855f",
+            "title": "セキュリティの基礎",
+            "summary": "ネットワークセキュリティの基本概念とファイアウォールの役割を学ぶ。",
+            "objectives": [
+              "ゼロトラストセキュリティの概念",
+              "ファイアウォールの役割"
+            ],
+            "order": 3,
+            "content_type": "theory",
+            "page_id": "pg_42b201bf84"
+          },
+          {
+            "id": "ch_36f28d77a0",
+            "title": "HTTP/HTTPSの違い",
+            "summary": "HTTPとHTTPSの違いと、それぞれが持つ利点や欠点について学ぶ。",
+            "objectives": [
+              "HTTPとHTTPSの機能",
+              "データ送受信速度の影響"
+            ],
+            "order": 4,
+            "content_type": "theory",
+            "page_id": "pg_843002d1f1"
+          },
+          {
+            "id": "ch_fadba5f6d7",
+            "title": "ネットワークデバイス",
+            "summary": "ネットワークデバイスについて詳しく学び、データ伝送方法の比較を行う。",
+            "objectives": [
+              "スイッチとハブの役割",
+              "データ伝送方法の比較"
+            ],
+            "order": 5,
+            "content_type": "theory",
+            "page_id": "pg_41eced771b"
+          }
+        ]
+      },
+      "payload": {
+        "render_type": "concept_graph",
+        "code": {
+          "language": "mermaid",
+          "content": "graph TD\n  インターネットとは何か[\"01 · インターネットとは何か\"]\n  tcp_ipの仕組み[\"02 · TCP/IPの仕組み\"]\n  セキュリティの基礎[\"03 · セキュリティの基礎\"]\n  http_httpsの違い[\"04 · HTTP/HTTPSの違い\"]\n  ネットワークデバイス[\"05 · ネットワークデバイス\"]\n  インターネットとは何か --> tcp_ipの仕組み\n  tcp_ipの仕組み --> セキュリティの基礎\n  セキュリティの基礎 --> http_httpsの違い\n  http_httpsの違い --> ネットワークデバイス"
+        },
+        "graph": {
+          "nodes": [
+            {
+              "id": "インターネットとは何か",
+              "label": "インターネットとは何か",
+              "chapter_id": "ch_30d20377e4",
+              "description": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+              "weight": 1.0
+            },
+            {
+              "id": "tcp_ipの仕組み",
+              "label": "TCP/IPの仕組み",
+              "chapter_id": "ch_ceea91e737",
+              "description": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+              "weight": 1.0
+            },
+            {
+              "id": "セキュリティの基礎",
+              "label": "セキュリティの基礎",
+              "chapter_id": "ch_5736a6855f",
+              "description": "ネットワークセキュリティの基本概念とファイアウォールの役割を学ぶ。",
+              "weight": 1.0
+            },
+            {
+              "id": "http_httpsの違い",
+              "label": "HTTP/HTTPSの違い",
+              "chapter_id": "ch_36f28d77a0",
+              "description": "HTTPとHTTPSの違いと、それぞれが持つ利点や欠点について学ぶ。",
+              "weight": 1.0
+            },
+            {
+              "id": "ネットワークデバイス",
+              "label": "ネットワークデバイス",
+              "chapter_id": "ch_fadba5f6d7",
+              "description": "ネットワークデバイスについて詳しく学び、データ伝送方法の比較を行う。",
+              "weight": 1.0
+            }
+          ],
+          "edges": [
+            {
+              "src": "インターネットとは何か",
+              "dst": "tcp_ipの仕組み",
+              "relation": "depends_on",
+              "rationale": ""
+            },
+            {
+              "src": "tcp_ipの仕組み",
+              "dst": "セキュリティの基礎",
+              "relation": "depends_on",
+              "rationale": ""
+            },
+            {
+              "src": "セキュリティの基礎",
+              "dst": "http_httpsの違い",
+              "relation": "depends_on",
+              "rationale": ""
+            },
+            {
+              "src": "http_httpsの違い",
+              "dst": "ネットワークデバイス",
+              "relation": "depends_on",
+              "rationale": ""
+            }
+          ]
+        },
+        "index": {
+          "chapters": [
+            {
+              "id": "ch_30d20377e4",
+              "title": "インターネットとは何か",
+              "summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+              "objectives": [
+                "インターネットの基本概念を理解する",
+                "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+              ],
+              "order": 1,
+              "content_type": "theory",
+              "page_id": "pg_5f05b16acd"
+            },
+            {
+              "id": "ch_ceea91e737",
+              "title": "TCP/IPの仕組み",
+              "summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+              "objectives": [
+                "TCPとIPの役割を理解する",
+                "TCP/IPプロトコルの階層構造"
+              ],
+              "order": 2,
+              "content_type": "theory",
+              "page_id": "pg_e60ae42fa4"
+            },
+            {
+              "id": "ch_5736a6855f",
+              "title": "セキュリティの基礎",
+              "summary": "ネットワークセキュリティの基本概念とファイアウォールの役割を学ぶ。",
+              "objectives": [
+                "ゼロトラストセキュリティの概念",
+                "ファイアウォールの役割"
+              ],
+              "order": 3,
+              "content_type": "theory",
+              "page_id": "pg_42b201bf84"
+            },
+            {
+              "id": "ch_36f28d77a0",
+              "title": "HTTP/HTTPSの違い",
+              "summary": "HTTPとHTTPSの違いと、それぞれが持つ利点や欠点について学ぶ。",
+              "objectives": [
+                "HTTPとHTTPSの機能",
+                "データ送受信速度の影響"
+              ],
+              "order": 4,
+              "content_type": "theory",
+              "page_id": "pg_843002d1f1"
+            },
+            {
+              "id": "ch_fadba5f6d7",
+              "title": "ネットワークデバイス",
+              "summary": "ネットワークデバイスについて詳しく学び、データ伝送方法の比較を行う。",
+              "objectives": [
+                "スイッチとハブの役割",
+                "データ伝送方法の比較"
+              ],
+              "order": 5,
+              "content_type": "theory",
+              "page_id": "pg_41eced771b"
+            }
+          ],
+          "node_to_chapter": {
+            "インターネットとは何か": "ch_30d20377e4",
+            "tcp_ipの仕組み": "ch_ceea91e737",
+            "セキュリティの基礎": "ch_5736a6855f",
+            "http_httpsの違い": "ch_36f28d77a0",
+            "ネットワークデバイス": "ch_fadba5f6d7"
+          }
+        }
+      },
+      "source_anchors": [],
+      "metadata": {
+        "node_count": 5,
+        "edge_count": 4
+      },
+      "error": "",
+      "created_at": 1784277323.3666146,
+      "updated_at": 1784277323.3666146
+    },
+    {
+      "id": "blk_c7dd0f6c6a",
+      "type": "text",
+      "status": "ready",
+      "title": "Chapter index",
+      "params": {
+        "role": "chapter_index"
+      },
+      "payload": {
+        "content": "## Chapter index\n\n- **インターネットとは何か** — インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。\n- **TCP/IPの仕組み** — TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。\n- **セキュリティの基礎** — ネットワークセキュリティの基本概念とファイアウォールの役割を学ぶ。\n- **HTTP/HTTPSの違い** — HTTPとHTTPSの違いと、それぞれが持つ利点や欠点について学ぶ。\n- **ネットワークデバイス** — ネットワークデバイスについて詳しく学び、データ伝送方法の比較を行う。",
+        "format": "markdown"
+      },
+      "source_anchors": [],
+      "metadata": {},
+      "error": "",
+      "created_at": 1784277323.3666146,
+      "updated_at": 1784277323.3666146
+    }
+  ],
+  "links": [],
+  "parent_page_id": "",
+  "error": "",
+  "created_at": 1784277323.328108,
+  "updated_at": 1784277323.328108
+}

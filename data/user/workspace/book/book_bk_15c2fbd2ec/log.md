@@ -1,0 +1,8 @@
+- `2026-07-17T03:58:17Z` **create** — created (status=draft, title='Network Fundamentals and Beyond')
+- `2026-07-17T04:00:52Z` **spine** — spine generated (5 chapters, 5 concepts)
+- `2026-07-17T04:09:19Z` **confirm_spine** — spine confirmed (6 page shells, auto_compile=True)
+- `2026-07-17T04:14:07Z` **compile_page** — page pg_031b137db6 → partial (7/8 blocks ready)
+- `2026-07-17T04:21:28Z` **compile_page** — page pg_262c08c438 → partial (8/9 blocks ready)
+- `2026-07-17T04:28:03Z` **compile_page** — page pg_96a4302c57 → ready (9/9 blocks ready)
+- `2026-07-17T04:35:26Z` **compile_page** — page pg_5688bd8c9f → ready (9/9 blocks ready)
+- `2026-07-17T04:41:18Z` **compile_page** — page pg_3fdfe31c9b → ready (9/9 blocks ready)

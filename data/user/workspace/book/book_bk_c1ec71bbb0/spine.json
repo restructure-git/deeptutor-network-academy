@@ -1,0 +1,228 @@
+{
+  "book_id": "bk_c1ec71bbb0",
+  "chapters": [
+    {
+      "id": "ch_2e4038bd81",
+      "title": "How to read this book",
+      "learning_objectives": [
+        "See the full chapter map at a glance",
+        "Understand how concepts depend on each other",
+        "Pick the reading path that fits your goals"
+      ],
+      "content_type": "overview",
+      "source_anchors": [],
+      "prerequisites": [],
+      "page_ids": [
+        "pg_1dfdfb14f7"
+      ],
+      "summary": "Auto-generated overview of the book's concept graph and chapter index.",
+      "order": 0,
+      "auto_overview": true
+    },
+    {
+      "id": "ch_30d20377e4",
+      "title": "インターネットとは何か",
+      "learning_objectives": [
+        "インターネットの基本概念を理解する",
+        "自宅/会社のネットワークと世界中のサーバーとの接続方法"
+      ],
+      "content_type": "theory",
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "internet_what_is_it",
+          "snippet": "インターネットは無数のネットワークが相互接続した集合体である"
+        }
+      ],
+      "prerequisites": [],
+      "page_ids": [
+        "pg_5f05b16acd"
+      ],
+      "summary": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+      "order": 1,
+      "covers": [
+        "tcp_ip",
+        "ip_address",
+        "http_https"
+      ]
+    },
+    {
+      "id": "ch_ceea91e737",
+      "title": "TCP/IPの仕組み",
+      "learning_objectives": [
+        "TCPとIPの役割を理解する",
+        "TCP/IPプロトコルの階層構造"
+      ],
+      "content_type": "theory",
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "tcp_ip_protocol",
+          "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+        }
+      ],
+      "prerequisites": [
+        "インターネットとは何か"
+      ],
+      "page_ids": [
+        "pg_e60ae42fa4"
+      ],
+      "summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+      "order": 2,
+      "covers": [
+        "tcp_ip",
+        "ip_address"
+      ]
+    },
+    {
+      "id": "ch_5736a6855f",
+      "title": "セキュリティの基礎",
+      "learning_objectives": [
+        "ゼロトラストセキュリティの概念",
+        "ファイアウォールの役割"
+      ],
+      "content_type": "theory",
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "security_fundamentals",
+          "snippet": "ゼロトラストセキュリティは、常に誰も信用しないというアプローチ。"
+        }
+      ],
+      "prerequisites": [
+        "TCP/IPの仕組み"
+      ],
+      "page_ids": [
+        "pg_42b201bf84"
+      ],
+      "summary": "ネットワークセキュリティの基本概念とファイアウォールの役割を学ぶ。",
+      "order": 3,
+      "covers": [
+        "zero_trust_security",
+        "firewall"
+      ]
+    },
+    {
+      "id": "ch_36f28d77a0",
+      "title": "HTTP/HTTPSの違い",
+      "learning_objectives": [
+        "HTTPとHTTPSの機能",
+        "データ送受信速度の影響"
+      ],
+      "content_type": "theory",
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "http_vs_https",
+          "snippet": "HTTPSはデータを暗号化して安全に送る。"
+        }
+      ],
+      "prerequisites": [
+        "セキュリティの基礎"
+      ],
+      "page_ids": [
+        "pg_843002d1f1"
+      ],
+      "summary": "HTTPとHTTPSの違いと、それぞれが持つ利点や欠点について学ぶ。",
+      "order": 4,
+      "covers": [
+        "http_https"
+      ]
+    },
+    {
+      "id": "ch_fadba5f6d7",
+      "title": "ネットワークデバイス",
+      "learning_objectives": [
+        "スイッチとハブの役割",
+        "データ伝送方法の比較"
+      ],
+      "content_type": "theory",
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "network_devices",
+          "snippet": "スイッチは宛先を学習して効率的に通信を行う。"
+        }
+      ],
+      "prerequisites": [
+        "HTTP/HTTPSの違い"
+      ],
+      "page_ids": [
+        "pg_41eced771b"
+      ],
+      "summary": "ネットワークデバイスについて詳しく学び、データ伝送方法の比較を行う。",
+      "order": 5,
+      "covers": [
+        "switch_hub"
+      ]
+    }
+  ],
+  "version": 1,
+  "updated_at": 1784277302.1892493,
+  "concept_graph": {
+    "nodes": [
+      {
+        "id": "インターネットとは何か",
+        "label": "インターネットとは何か",
+        "chapter_id": "ch_30d20377e4",
+        "description": "インターネットとは何かを理解し、自宅や会社から世界中のサーバーにどのようにつながるかを説明する。",
+        "weight": 1.0
+      },
+      {
+        "id": "tcp_ipの仕組み",
+        "label": "TCP/IPの仕組み",
+        "chapter_id": "ch_ceea91e737",
+        "description": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "weight": 1.0
+      },
+      {
+        "id": "セキュリティの基礎",
+        "label": "セキュリティの基礎",
+        "chapter_id": "ch_5736a6855f",
+        "description": "ネットワークセキュリティの基本概念とファイアウォールの役割を学ぶ。",
+        "weight": 1.0
+      },
+      {
+        "id": "http_httpsの違い",
+        "label": "HTTP/HTTPSの違い",
+        "chapter_id": "ch_36f28d77a0",
+        "description": "HTTPとHTTPSの違いと、それぞれが持つ利点や欠点について学ぶ。",
+        "weight": 1.0
+      },
+      {
+        "id": "ネットワークデバイス",
+        "label": "ネットワークデバイス",
+        "chapter_id": "ch_fadba5f6d7",
+        "description": "ネットワークデバイスについて詳しく学び、データ伝送方法の比較を行う。",
+        "weight": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "src": "インターネットとは何か",
+        "dst": "tcp_ipの仕組み",
+        "relation": "depends_on",
+        "rationale": ""
+      },
+      {
+        "src": "tcp_ipの仕組み",
+        "dst": "セキュリティの基礎",
+        "relation": "depends_on",
+        "rationale": ""
+      },
+      {
+        "src": "セキュリティの基礎",
+        "dst": "http_httpsの違い",
+        "relation": "depends_on",
+        "rationale": ""
+      },
+      {
+        "src": "http_httpsの違い",
+        "dst": "ネットワークデバイス",
+        "relation": "depends_on",
+        "rationale": ""
+      }
+    ]
+  },
+  "exploration_summary": "ネットワーク理論の基本概念からTCP/IPの仕組みやIPアドレス、インターネットの概要までが網羅されています。特に、ゼロトラストセキュリティとファイアウォールの役割についても詳しく解説されており、AI開発やMCP開発におけるネットワーク利用方法にも言及しています。また、HTTPとHTTPSの違いやデータ送受信の速度を左右する要素なども重要なトピックとして取り上げられています。"
+}

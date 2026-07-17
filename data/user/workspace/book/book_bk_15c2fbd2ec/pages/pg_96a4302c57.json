@@ -1,0 +1,564 @@
+{
+  "id": "pg_96a4302c57",
+  "book_id": "bk_15c2fbd2ec",
+  "chapter_id": "ch_68a97e1a3b",
+  "title": "Networking Devices: Switches vs Hubs",
+  "learning_objectives": [
+    "Understand the differences between switches and hubs.",
+    "Learn how they impact network performance."
+  ],
+  "content_type": "theory",
+  "status": "ready",
+  "order": 3,
+  "blocks": [
+    {
+      "id": "blk_e436514457",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "role": "intro",
+        "target_words": 500,
+        "focus": "Introduction to Networking Devices"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "This section introduces networking devices, focusing on switches and hubs. It explains their roles in network design and how they impact performance within a local network.",
+        "subsections": [
+          {
+            "heading": "Understanding Switches",
+            "role": "core",
+            "focus": "Switches efficiently manage traffic within the same network by directing data to specific devices using MAC addresses.",
+            "body": "### Understanding Switches\n\nSwitches are fundamental components in local area networks (LANs) that enhance performance and security compared to their predecessors, hubs. A switch operates at the data link layer (Layer 2) of the OSI model, managing network traffic by directing data packets only to the intended recipient device based on its MAC address.\n\n#### How Switches Work\nSwitches maintain a table of devices connected to them, storing each device’s MAC address and corresponding port number. When a switch receives a frame from any device, it reads the destination MAC address in the frame header and forwards the data to the correct port where that MAC address is registered. This process minimizes unnecessary network traffic because only the intended recipient receives the information.\n\n#### Benefits of Using Switches\n- **Efficiency**: By sending packets directly to their destinations, switches reduce congestion on the network.\n- **Security**: Unlike hubs, which broadcast all data across every connected device, switches ensure that sensitive information is not exposed to unauthorized devices.\n- **Speed**: Full-duplex communication allows simultaneous transmission and reception of data, increasing overall throughput.\n\nSwitches are critical for modern networking needs due to their ability to improve network performance and enhance security measures.",
+            "target_words": 300
+          },
+          {
+            "heading": "The Role of Hubs in Networking",
+            "role": "comparison",
+            "focus": "Hubs broadcast all incoming data to every connected device, leading to potential collisions and inefficiencies.",
+            "body": "### The Role of Hubs in Networking\n\nHubs serve as simple networking devices that connect multiple computers within a local area network (LAN). They operate at the physical layer of the OSI model, facilitating communication between connected devices. When a hub receives data from one device, it broadcasts this information to all other devices connected to its ports, regardless of whether they are intended recipients.\n\nThis broadcasting mechanism leads to several limitations and inefficiencies:\n- **Data Collisions**: Since all devices receive every transmitted packet, multiple transmissions can overlap, causing collisions that require retransmission.\n- **Broadcast Domains**: All devices within a hub-based network share the same broadcast domain, increasing the likelihood of broadcast storms during high traffic periods.\n\nDue to these limitations, hubs are less common in modern networks compared to switches. Switches offer more efficient data handling by sending information only to its intended destination, reducing collisions and improving overall performance.",
+            "target_words": 280
+          },
+          {
+            "heading": "Impact on Network Performance",
+            "role": "application",
+            "focus": "Switches improve network performance by reducing unnecessary broadcasts and collisions compared to hubs.",
+            "body": "### Impact on Network Performance\n\nSwitches play a pivotal role in enhancing network performance over traditional hubs. Unlike hubs, which broadcast data across all connected devices, switches are capable of directing traffic more intelligently. This means that instead of sending data to every device in the network (as a hub does), a switch sends packets only to the intended recipient.\n\nThis intelligent routing reduces unnecessary broadcasts and collisions, significantly improving performance. In large networks with many devices, hubs can become overwhelmed by the volume of broadcast traffic, leading to slower communication speeds and reduced reliability. Switches mitigate these issues by maintaining a table that maps MAC addresses to ports, ensuring efficient data delivery directly to the destination device.\n\nMoreover, switches support full-duplex communication, allowing simultaneous sending and receiving of data packets between two devices connected via Ethernet cables. This feature further enhances network performance compared to half-duplex hubs, which can only transmit or receive at any given time but not both simultaneously.\n\nIn summary, by reducing broadcast traffic and improving data delivery efficiency, switches provide a more reliable and faster communication environment than hubs in local networks.",
+            "target_words": 340
+          }
+        ],
+        "key_takeaway": "Switches are more efficient than hubs for managing local network traffic, improving speed and security.",
+        "focus": "Introduction to Networking Devices",
+        "role": "intro"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "---\ntitle: Switch（スイッチ）\norder: 8\ntags: [switch, hardware]\nstatus: reviewed\n---\n\n# 8. Switch（スイッチ）\n\n## この章のゴール\n\n- スイッチとルーターの役割の違いを説明できる\n- 同一ネットワーク内の通信がどう振り分けられるかを理解する\n\n## ソクラテス式導入\n\nQ. オフィスに10台のPCがあり、それ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "---\ntitle: ネットワーク設計\norder: 17\ntags: [network-design, architecture]\nstatus: reviewed\n---\n\n# 17. ネットワーク設計\n\n## この章のゴール\n\n- これまで学んだ要素（IP・DNS・Router・Switch・Firewall・VPN・Cloud等）を統合的に理解する\n- シンプルなAIエージェント/Webサ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "×（異なるネットワーク間を繋ぐのはルーターの役割。スイッチは同一ネットワーク内の交通整理を行う）\n2. c\n3. 解答例: 全端末が同じ信号を受け取ってしまうため、複数の端末が同時に送信するとデータの衝突（コリジョン）が頻発し、通信速度が大きく低下する。またセキュリティ的にも他の端末宛の通信が見えてしまう。\n\n## AI開発ではここで使う\n\n- 社内でGPUサーバーを使った分散学習を行う際、高速な"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "管理者専用の管理画面へのアクセス経路として最も適切なものはどれか。\n   a. 誰でもアクセスできるHTTP\n   b. VPN経由の限定されたアクセス\n   c. DNSに直接アクセス\n   d. ファイアウォールを完全に無効化する\n\n**記述問題**\n3. あなた自身が作りたいAIサービスを1つ想定し、この章のMermaid図を参考に、\n   必要な構成要素（DNS/Firewall/VPN/"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "これにより、全員に無駄なデータを送りつける（ブロードキャストし続ける）非効率を避け、\n通信の衝突や渋滞を減らすことができます。\n\n## よくある誤解\n\n「スイッチとハブは同じもの」という誤解があります。ハブは受け取ったデータを繋がっている全ポートにそのまま垂れ流すのに対し、\nスイッチは各機器のMACアドレスを学習し、宛先の機器が繋がっているポートにだけデータを送ります。\nこの違いにより、スイッチは"
+        }
+      ],
+      "metadata": {
+        "transition_in": "In this chapter, we will explore two common networking devices: switches and hubs.",
+        "subsection_count": 3,
+        "outline_target_words": 500,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 31084
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262139.3074048
+    },
+    {
+      "id": "blk_d3d4f0d811",
+      "type": "figure",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "variant": "illustration",
+        "focus": "Basic Network Topology with a Hub"
+      },
+      "payload": {
+        "render_type": "svg",
+        "code": {
+          "language": "svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 400\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.5\"/></marker></defs><g class=\"c-teal\"><rect x=\"300\" y=\"40\" width=\"100\" height=\"60\" rx=\"10\"/><text x=\"350\" y=\"72\" text-anchor=\"middle\" class=\"th\">Hub</text></g><g class=\"c-amber\"><rect x=\"180\" y=\"140\" width=\"100\" height=\"60\" rx=\"10\"/><text x=\"230\" y=\"172\" text-anchor=\"middle\" class=\"th\">Computer A</text></g><g class=\"c-amber\"><rect x=\"420\" y=\"140\" width=\"100\" height=\"60\" rx=\"10\"/><text x=\"470\" y=\"172\" text-anchor=\"middle\" class=\"th\">Computer B</text></g><g class=\"c-amber\"><rect x=\"180\" y=\"300\" width=\"100\" height=\"60\" rx=\"10\"/><text x=\"230\" y=\"332\" text-anchor=\"middle\" class=\"th\">Computer C</text></g><g class=\"c-amber\"><rect x=\"420\" y=\"300\" width=\"100\" height=\"60\" rx=\"10\"/><text x=\"470\" y=\"332\" text-anchor=\"middle\" class=\"th\">Computer D</text></g><g class=\"c-amber\"><line x1=\"290\" y1=\"85\" x2=\"290\" y2=\"165\" stroke-width=\"2\"/><line x1=\"310\" y1=\"85\" x2=\"310\" y2=\"165\" stroke-width=\"2\"/><line x1=\"290\" y1=\"225\" x2=\"290\" y2=\"305\" stroke-width=\"2\"/><line x1=\"310\" y1=\"225\" x2=\"310\" y2=\"305\" stroke-width=\"2\"/></g><g class=\"c-amber\"><line x1=\"420\" y1=\"85\" x2=\"420\" y2=\"165\" stroke-width=\"2\"/><line x1=\"440\" y1=\"85\" x2=\"440\" y2=\"165\" stroke-width=\"2\"/><line x1=\"420\" y1=\"225\" x2=\"420\" y2=\"305\" stroke-width=\"2\"/><line x1=\"440\" y1=\"225\" x2=\"440\" y2=\"305\" stroke-width=\"2\"/></g><g class=\"c-amber\"><path d=\"M290,85H310V65L370,65V45L430,45V65L490,65V85H510\" stroke-width=\"2\"/></g><g class=\"c-amber\"><path d=\"M290,225H310V205L370,205V185L430,185V205L490,205V225H510\" stroke-width=\"2\"/></g><g class=\"c-amber\"><path d=\"M180,85H160V65L220,65V45L280,45V65L340,65V85H360\" stroke-width=\"2\"/></g><g class=\"c-amber\"><path d=\"M180,225H160V205L220,205V185L280,185V205L340,205V225H360\" stroke-width=\"2\"/></g><g class=\"c-amber\"><path d=\"M420,85H440V65L500,65V45L560,45V65L620,65V85H640\" stroke-width=\"2\"/></g><g class=\"c-amber\"><path d=\"M420,225H440V205L500,205V185L560,185V205L620,205V225H640\" stroke-width=\"2\"/></g></svg>"
+        },
+        "description": "An illustration focusing on a basic network topology with a hub, showing how devices connect through the hub.",
+        "chart_type": "",
+        "bridge_text": "Now that we've explored the differences between switches and hubs, let's delve into how these devices fit into a basic network topology to better understand their roles in data transmission."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Understanding the basic network topology helps us appreciate how data flows in a hub-based system.",
+        "review_changed": true,
+        "review_notes": "Wrapped all SVG elements into a single root <svg> element with the required xmlns and camelCase viewBox attribute.",
+        "generation_ms": 85463
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262226.798551
+    },
+    {
+      "id": "blk_6796622ed8",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "role": "core",
+        "target_words": 1000,
+        "focus": "How Hubs Work and their Impact on Network Performance"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "This section delves into how hubs operate within a network and their impact on performance. Unlike switches, hubs broadcast all incoming data to every port connected to it, leading to inefficiencies.",
+        "subsections": [
+          {
+            "heading": "How Hubs Function",
+            "role": "core",
+            "focus": "Hubs function by broadcasting all data received from one device to all other devices on the network.",
+            "body": "### How Hubs Function\n\nHubs operate at the physical layer of the OSI model, primarily functioning as simple repeaters that amplify and broadcast incoming electrical signals to all connected devices. When a device sends data through one port, the hub receives this signal and forwards it out every other port on its network segment. This means that each device attached to a hub must continuously monitor all traffic for intended messages, filtering out irrelevant information based on destination addresses.\n\nThis broadcasting mechanism can lead to inefficiencies in several ways:\n- **Collisions:** Since multiple devices may attempt to send data simultaneously and the hub forwards everything it receives, collisions occur when two or more devices transmit at once. This results in lost packets that must be retransmitted, slowing down network performance.\n- **Broadcast Storms:** In scenarios with high traffic volumes, hubs can exacerbate congestion by flooding each device with unnecessary broadcasts. Each device processes these messages, even if they are not intended recipients, which consumes bandwidth and processing power.\n\nIn summary, while hubs provide a straightforward way to connect multiple devices in a network, their broadcast nature limits scalability and performance as the number of users and data traffic increases. This inefficiency underscores why switches have largely replaced hubs in modern networking environments due to their ability to direct traffic more intelligently using MAC address tables.",
+            "target_words": 300
+          },
+          {
+            "heading": "Impact of Hubs on Network Performance",
+            "role": "application",
+            "focus": "The broadcast nature of hubs leads to increased traffic and potential collisions, reducing overall network efficiency.",
+            "body": "### Impact of Hubs on Network Performance\n\nHubs operate by broadcasting all incoming data packets to every connected device, regardless of whether they are intended recipients. This behavior significantly impacts network performance in several ways.\n\n#### Increased Traffic\nWhen a single device sends data through a hub, the hub forwards that data to all other devices attached to it. Even if only one device needs the information, each port receives and processes the data. As more devices communicate over the same hub, this broadcast traffic increases exponentially, leading to higher network congestion.\n\n#### Potential Collisions\nIn addition to increased traffic, hubs are prone to collisions. A collision occurs when two or more devices attempt to send data simultaneously through the hub. Since all connected devices receive broadcasts indiscriminately, multiple devices may try to transmit at once, causing interference and requiring retransmission of collided packets. This process consumes additional bandwidth and delays communication.\n\n#### Reduced Efficiency\nDue to constant broadcasting and potential collisions, hubs reduce network efficiency. Devices spend more time waiting for transmission opportunities rather than exchanging data effectively. As the number of connected devices grows, performance degrades further because each device must contend with greater traffic levels and collision risks.\n\nIn contrast, switches maintain better performance by directing data packets only to their intended recipients based on MAC addresses. This targeted approach minimizes unnecessary broadcasts and reduces the likelihood of collisions, thereby improving overall network efficiency and reliability.",
+            "target_words": 320
+          },
+          {
+            "heading": "Comparison with Switches",
+            "role": "comparison",
+            "focus": "Switches improve upon the limitations of hubs by directing data only to its intended destination based on MAC addresses.",
+            "body": "### Comparison with Switches\n\nHubs and switches both serve as central connection points for network devices, but they differ fundamentally in how they handle data transmission. Unlike hubs, which broadcast all incoming data to every port connected to it, switches are designed to improve network performance by directing data only to its intended destination based on the MAC (Media Access Control) addresses of the devices involved.\n\nWhen a device sends data through a hub, this information is sent out to all other connected devices. This means that even if a message is intended for one specific recipient, every device attached to the hub must process it. As a result, hubs can become bottlenecks in busy networks, especially when multiple devices are sending and receiving data simultaneously.\n\nIn contrast, switches operate by learning the MAC addresses of all devices connected to them and then only forwarding packets to the specific port that corresponds with the destination address. This targeted approach eliminates unnecessary traffic on the network, reducing congestion and improving overall performance. Additionally, switches can support full-duplex communication, allowing simultaneous sending and receiving of data between two ports without collision.\n\nThe key differences in functionality lead to significant impacts on network efficiency:\n- **Data Traffic Management:** Switches manage data traffic more effectively by only transmitting packets that need to reach a specific device, whereas hubs transmit all packets to every connected port.\n- **Bandwidth Utilization:** Since switches direct data directly to the recipient rather than broadcasting it across multiple devices, they utilize bandwidth more efficiently and reduce network congestion.\n- **Collision Domains:** Hubs create large collision domains where any transmission by one device must wait until others finish transmitting. Switches minimize this issue by creating separate collision domains for each port.\n\nIn summary, while hubs provide a simple method of connecting devices in a network, their broadcasting nature limits scalability and performance. Switches offer advanced features such as intelligent data routing based on MAC addresses, full-duplex communication support, and better management of bandwidth and collisions, making them the preferred choice for modern networking environments.",
+            "target_words": 310
+          }
+        ],
+        "key_takeaway": "Hubs broadcast all network traffic, leading to inefficiencies and security risks. Switches are a more efficient alternative that direct traffic specifically.",
+        "focus": "How Hubs Work and their Impact on Network Performance",
+        "role": "core",
+        "bridge_text": "Having visualized the differences between switches and hubs, we can now explore in detail how hubs function and understand their effect on network performance."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "---\ntitle: Switch（スイッチ）\norder: 8\ntags: [switch, hardware]\nstatus: reviewed\n---\n\n# 8. Switch（スイッチ）\n\n## この章のゴール\n\n- スイッチとルーターの役割の違いを説明できる\n- 同一ネットワーク内の通信がどう振り分けられるかを理解する\n\n## ソクラテス式導入\n\nQ. オフィスに10台のPCがあり、それ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "---\ntitle: ネットワーク設計\norder: 17\ntags: [network-design, architecture]\nstatus: reviewed\n---\n\n# 17. ネットワーク設計\n\n## この章のゴール\n\n- これまで学んだ要素（IP・DNS・Router・Switch・Firewall・VPN・Cloud等）を統合的に理解する\n- シンプルなAIエージェント/Webサ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "×（異なるネットワーク間を繋ぐのはルーターの役割。スイッチは同一ネットワーク内の交通整理を行う）\n2. c\n3. 解答例: 全端末が同じ信号を受け取ってしまうため、複数の端末が同時に送信するとデータの衝突（コリジョン）が頻発し、通信速度が大きく低下する。またセキュリティ的にも他の端末宛の通信が見えてしまう。\n\n## AI開発ではここで使う\n\n- 社内でGPUサーバーを使った分散学習を行う際、高速な"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "管理者専用の管理画面へのアクセス経路として最も適切なものはどれか。\n   a. 誰でもアクセスできるHTTP\n   b. VPN経由の限定されたアクセス\n   c. DNSに直接アクセス\n   d. ファイアウォールを完全に無効化する\n\n**記述問題**\n3. あなた自身が作りたいAIサービスを1つ想定し、この章のMermaid図を参考に、\n   必要な構成要素（DNS/Firewall/VPN/"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+          "snippet": "---\ntitle: インターネットとは何か\norder: 1\ntags: [internet, network-basics]\nstatus: reviewed\n---\n\n# 1. インターネットとは何か\n\n## この章のゴール\n\n- 「インターネット」が指す実体（ネットワークのネットワーク）を説明できる\n- 自分のPCが世界中のサーバーとどうつながっているかを図で説明できる\n- AI開発（AP"
+        }
+      ],
+      "metadata": {
+        "transition_in": "Now that we have seen the basic layout, let's delve into how hubs operate and their impact on network efficiency.",
+        "subsection_count": 3,
+        "outline_target_words": 1000,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 40102
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262268.5082128
+    },
+    {
+      "id": "blk_7f89909630",
+      "type": "callout",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "variant": "common_pitfall",
+        "focus": "Common Pitfall: Hubs Can Create Performance Bottlenecks"
+      },
+      "payload": {
+        "variant": "common_pitfall",
+        "label": "Watch Out",
+        "body": "Watch out for assuming that hubs and switches perform similarly—they don’t. While hubs broadcast data to all ports, switches send data directly to the intended recipient, significantly improving speed and security.",
+        "bridge_text": "While hubs can be simpler and less expensive than switches, they come with significant drawbacks that network designers often overlook, leading to suboptimal network performance."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "It's important to note a common mistake when designing networks with hubs.",
+        "generation_ms": 1973
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262272.1181722
+    },
+    {
+      "id": "blk_210de50727",
+      "type": "figure",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "variant": "illustration",
+        "focus": "Basic Network Topology with a Switch"
+      },
+      "payload": {
+        "render_type": "svg",
+        "code": {
+          "language": "svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 700\">\n</svg>"
+        },
+        "description": "An illustration focusing on the basic network topology with a switch, showing how data packets are directed to specific devices rather than being broadcasted to all connected devices as in a hub.",
+        "chart_type": "",
+        "bridge_text": "Having explored how hubs operate in a network, we now turn our attention to understanding the differences when switches are used instead."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Now let's compare this with the network topology when using switches instead of hubs.",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 39160
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262312.9380662
+    },
+    {
+      "id": "blk_7a63ec78fd",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "role": "core",
+        "target_words": 1000,
+        "focus": "How Switches Work and their Advantages Over Hubs"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "This section delves into how switches operate within a network and highlights their advantages over hubs. We will explore the key differences in functionality that make switches more efficient for managing data traffic.",
+        "subsections": [
+          {
+            "heading": "How Switches Operate",
+            "role": "core",
+            "focus": "Switches use MAC addresses to direct traffic efficiently within a network, unlike hubs which broadcast all data indiscriminately.",
+            "body": "### Understanding How Switches Operate\n\nSwitches operate by intelligently managing and directing data packets between devices on a local area network (LAN) based on the Media Access Control (MAC) addresses of each device. When a switch receives a packet, it reads the source MAC address to build its internal switching table, which maps these addresses to their corresponding ports. This process allows the switch to learn the location of every device connected to it.\n\nWhen another device sends data intended for a specific recipient, the switch looks up the destination MAC address in its switching table and forwards the packet only to the appropriate port where the recipient is located. This method ensures that each piece of information reaches its designated target without unnecessary broadcasting across all ports, which significantly reduces network congestion and increases security.\n\nUnlike hubs, switches do not broadcast data packets to every connected device indiscriminately. Instead, they use their switching table to filter traffic, ensuring that only relevant devices receive the transmitted data. This targeted approach minimizes interference from unwanted broadcasts and enhances overall network performance by reducing latency and improving bandwidth utilization.\n\nIn summary, switches operate more efficiently than hubs by using MAC addresses to direct traffic accurately within a LAN, thereby providing better management of data flow and improved security.",
+            "target_words": 300
+          },
+          {
+            "heading": "Impact on Network Performance",
+            "role": "application",
+            "focus": "Understanding how switches enhance performance by reducing collisions and improving bandwidth utilization compared to hubs.",
+            "body": "### Enhancing Network Performance Through Switches\n\nSwitches play a crucial role in boosting network efficiency, particularly when contrasted against hubs. A hub operates on a broadcast model where data sent by one device is received and transmitted to all other devices connected to it, regardless of whether they are the intended recipients. This approach leads to significant inefficiencies, as every machine must process each incoming packet, even if it’s not meant for them.\n\nIn contrast, switches utilize a more intelligent method known as store-and-forward switching. When a switch receives data from one device, it first reads and stores the entire frame before forwarding it only to the intended recipient based on the destination MAC address. This targeted delivery reduces unnecessary traffic and minimizes collisions, which are common in hub environments due to their indiscriminate broadcasting.\n\nFurthermore, switches can support full-duplex communication between devices, allowing simultaneous sending and receiving of data without interference. In a full-duplex environment, there is no need for collision detection or avoidance mechanisms like those used in hubs or half-duplex connections. This capability significantly increases the effective bandwidth available to each device.\n\nThe ability of switches to manage multiple concurrent connections also enhances performance by optimizing resource allocation. Each port on a switch can handle its own dedicated data stream, providing better isolation and reducing congestion compared to the shared medium approach of hubs where all devices compete for limited bandwidth.\n\nIn summary, switches improve network performance through reduced collisions, efficient use of bandwidth via full-duplex communication, and enhanced isolation of traffic between connected devices. These features make switches a superior choice over hubs in modern networking environments.",
+            "target_words": 320
+          },
+          {
+            "heading": "Key Differences Between Switches and Hubs",
+            "role": "comparison",
+            "focus": "Exploring the distinctions in functionality, efficiency, and security between switches and hubs.",
+            "body": "### Key Differences Between Switches and Hubs\n\nSwitches and hubs play crucial roles in network infrastructure but differ significantly in their operational principles and effectiveness. A hub operates as a simple repeater, broadcasting data to all connected devices without distinguishing between intended recipients. In contrast, switches operate by learning the MAC addresses of devices on each port and directing traffic only to the specific device it is intended for.\n\n#### Functionality\n\n- **Hub:** When a device sends information through a hub, the hub forwards that data to every other node in the network. This means all connected devices receive the same data stream, regardless of whether they are the intended recipients.\n  \n- **Switch:** A switch maintains a table of MAC addresses and their corresponding ports. It intelligently directs packets only to the port where the destination device is located, reducing unnecessary traffic.\n\n#### Efficiency\n\nSwitches enhance network efficiency by minimizing collisions. Since hubs broadcast all data indiscriminately, multiple devices transmitting simultaneously can lead to data collisions, requiring retransmission of corrupted data packets. Switches prevent such collisions by isolating communication between individual devices on separate channels (full-duplex mode), allowing simultaneous sending and receiving without interference.\n\n#### Security\n\nSwitches offer better security compared to hubs due to their ability to limit access to specific devices based on MAC address filtering. This reduces the risk of unauthorized devices intercepting data packets, as switches do not broadcast data indiscriminately like hubs do.\n\nIn summary, while both switches and hubs facilitate communication within a network, switches provide significant advantages in terms of functionality, efficiency, and security by intelligently managing data traffic rather than simply broadcasting it to all connected devices.",
+            "target_words": 340
+          }
+        ],
+        "key_takeaway": "Switches provide a more efficient network management solution compared to hubs by directing traffic based on MAC addresses, reducing collisions, and enhancing performance.",
+        "focus": "How Switches Work and their Advantages Over Hubs",
+        "role": "core",
+        "bridge_text": "Now that we've visually compared switches and hubs, let's delve into why switches are preferred for managing network traffic more effectively."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "---\ntitle: Switch（スイッチ）\norder: 8\ntags: [switch, hardware]\nstatus: reviewed\n---\n\n# 8. Switch（スイッチ）\n\n## この章のゴール\n\n- スイッチとルーターの役割の違いを説明できる\n- 同一ネットワーク内の通信がどう振り分けられるかを理解する\n\n## ソクラテス式導入\n\nQ. オフィスに10台のPCがあり、それ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "---\ntitle: ネットワーク設計\norder: 17\ntags: [network-design, architecture]\nstatus: reviewed\n---\n\n# 17. ネットワーク設計\n\n## この章のゴール\n\n- これまで学んだ要素（IP・DNS・Router・Switch・Firewall・VPN・Cloud等）を統合的に理解する\n- シンプルなAIエージェント/Webサ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "×（異なるネットワーク間を繋ぐのはルーターの役割。スイッチは同一ネットワーク内の交通整理を行う）\n2. c\n3. 解答例: 全端末が同じ信号を受け取ってしまうため、複数の端末が同時に送信するとデータの衝突（コリジョン）が頻発し、通信速度が大きく低下する。またセキュリティ的にも他の端末宛の通信が見えてしまう。\n\n## AI開発ではここで使う\n\n- 社内でGPUサーバーを使った分散学習を行う際、高速な"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "管理者専用の管理画面へのアクセス経路として最も適切なものはどれか。\n   a. 誰でもアクセスできるHTTP\n   b. VPN経由の限定されたアクセス\n   c. DNSに直接アクセス\n   d. ファイアウォールを完全に無効化する\n\n**記述問題**\n3. あなた自身が作りたいAIサービスを1つ想定し、この章のMermaid図を参考に、\n   必要な構成要素（DNS/Firewall/VPN/"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "これにより、全員に無駄なデータを送りつける（ブロードキャストし続ける）非効率を避け、\n通信の衝突や渋滞を減らすことができます。\n\n## よくある誤解\n\n「スイッチとハブは同じもの」という誤解があります。ハブは受け取ったデータを繋がっている全ポートにそのまま垂れ流すのに対し、\nスイッチは各機器のMACアドレスを学習し、宛先の機器が繋がっているポートにだけデータを送ります。\nこの違いにより、スイッチは"
+        }
+      ],
+      "metadata": {
+        "transition_in": "Switches offer a more efficient way to manage data traffic in networks. Let's explore how they do this.",
+        "subsection_count": 3,
+        "outline_target_words": 1000,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 38902
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262353.3691914
+    },
+    {
+      "id": "blk_53d1fd8ea3",
+      "type": "callout",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "variant": "key_idea",
+        "focus": "Key Idea: Switches Use MAC Addresses for Data Delivery"
+      },
+      "payload": {
+        "variant": "key_idea",
+        "label": "Key Idea",
+        "body": "Switches direct data to specific devices, enhancing privacy and efficiency, while hubs broadcast data to all connected devices, potentially slowing down networks.",
+        "bridge_text": "Switches offer a significant advantage over hubs by utilizing MAC addresses to direct data packets only to their intended recipients, enhancing efficiency and security in network communications."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "One of the main advantages of switches is their ability to use MAC addresses for precise data delivery.",
+        "generation_ms": 1525
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262356.555037
+    },
+    {
+      "id": "blk_e17e7eae55",
+      "type": "quiz",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "num_questions": 5,
+        "difficulty": "mixed",
+        "focus": "Understanding Network Devices: Quiz on Switches and Hubs"
+      },
+      "payload": {
+        "questions": [
+          {
+            "question_id": "q_1",
+            "question": "Which of the following is a key difference between switch and hub functionality?\nA) Hubs forward data to all connected devices, while switches send it only to its intended destination.\nB) Switches broadcast all incoming packets, whereas hubs use MAC addresses for targeted delivery.\nC) Hubs operate at Layer 3 of the OSI model, while switches work at Layer 2.\nD) Switches rely on IP addresses instead of MAC addresses.",
+            "question_type": "choice",
+            "options": {
+              "A": "Hubs forward data to all connected devices, while switches send it only to its intended destination.",
+              "B": "Switches broadcast all incoming packets, whereas hubs use MAC addresses for targeted delivery.",
+              "C": "Hubs operate at Layer 3 of the OSI model, while switches work at Layer 2.",
+              "D": "Switches rely on IP addresses instead of MAC addresses."
+            },
+            "correct_answer": "A",
+            "explanation": "The correct answer is A. Hubs are simple devices that broadcast all incoming data to every connected device, whereas switches use a table of MAC addresses to send packets directly to their intended destination port. This targeted delivery reduces network congestion and improves performance.",
+            "difficulty": "medium",
+            "concentration": "Identify a key difference between switch and hub functionality."
+          },
+          {
+            "question_id": "q_2",
+            "question": "Describe the role of switches in network traffic management.",
+            "question_type": "short_answer",
+            "options": {},
+            "correct_answer": "Switches use MAC addresses for intelligent packet forwarding, reducing unnecessary broadcast traffic compared to hubs which send all data to every connected device regardless of destination. This allows switches to improve performance and security by isolating network segments and ensuring only targeted communication occurs between devices.",
+            "explanation": "The correct answer explains how switches enhance network efficiency and security through smart routing based on MAC addresses, contrasting with the indiscriminate broadcasting behavior of hubs.",
+            "difficulty": "medium",
+            "concentration": "Describe the role of switches in network traffic management."
+          },
+          {
+            "question_id": "q_3",
+            "question": "In a hub-based network, data transmission collisions are handled by ____, whereas in a switch-based network, each device's traffic is isolated and managed separately.",
+            "question_type": "fill_in_blank",
+            "options": {},
+            "correct_answer": "broadcasting all packets to every connected node",
+            "explanation": "Hubs operate at the physical layer of the OSI model and broadcast incoming data frames to all ports. This can lead to collisions when multiple devices transmit simultaneously. Switches, on the other hand, use MAC addresses to direct traffic only to its intended destination, reducing or eliminating collision issues.",
+            "difficulty": "medium",
+            "concentration": "Compare how hubs handle data transmission collisions versus switches."
+          },
+          {
+            "question_id": "q_4",
+            "question": "Is using a switch instead of a hub in a network likely to improve performance?",
+            "question_type": "concept",
+            "options": {},
+            "correct_answer": "true",
+            "explanation": "Switches reduce collisions and increase bandwidth efficiency by creating direct point-to-point connections between devices, unlike hubs which broadcast data to all connected devices.",
+            "difficulty": "medium",
+            "concentration": "Determine the impact of using a switch over a hub on network performance."
+          },
+          {
+            "question_id": "q_5",
+            "question": "Explain the concept of port-based addressing in switches and its benefits.",
+            "question_type": "written",
+            "options": {},
+            "correct_answer": "Port-based addressing, also known as MAC address table, is a mechanism used by switches to manage network traffic. Each switch maintains a mapping between MAC addresses (of devices) and their corresponding ports (connections). When a frame arrives at the switch from a specific port, it checks its MAC address table to determine which port should receive the frame. This method reduces unnecessary broadcast of data across all ports, improving bandwidth efficiency and security by ensuring that only intended recipients receive the traffic.",
+            "explanation": "Port-based addressing allows switches to efficiently direct network traffic based on destination addresses, reducing congestion and enhancing privacy compared to hubs.",
+            "difficulty": "medium",
+            "concentration": "Explain the concept of port-based addressing in switches and its benefits."
+          }
+        ],
+        "topic": "Networking Devices: Switches vs Hubs\n\n[Chapter context: This chapter compares switches and hubs, explaining their roles in network design.; Understand the differences between switches and hubs.; Learn how they impact network performance.]",
+        "bridge_text": "Now that we've explored the differences between switches and hubs, let's see how well you understand their unique features and functions."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Let's test your understanding of switches versus hubs with a short quiz.",
+        "completed": 5,
+        "failed": 0,
+        "kb": "network",
+        "generation_ms": 117067
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262475.3911178
+    },
+    {
+      "id": "blk_b9b628b28e",
+      "type": "text",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Networking Devices: Switches vs Hubs",
+        "chapter_summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "objectives": [
+          "Understand the differences between switches and hubs.",
+          "Learn how they impact network performance."
+        ],
+        "anchors": [],
+        "focus": "Conclusion and Next Steps"
+      },
+      "payload": {
+        "format": "markdown",
+        "body": "### Differences Between Switches and Hubs\n\nSwitches and hubs both serve to connect multiple devices within a network, but they operate quite differently. A hub acts as a simple repeater that forwards all incoming data to every port, which means any device connected can receive data intended for others on the same network segment. This leads to potential collisions when two or more devices try to send data simultaneously and reduces overall network efficiency.\n\nIn contrast, a switch is smarter. It learns the MAC addresses of each device connected to it and uses this information to direct traffic only to its intended recipient. By doing so, switches prevent unnecessary broadcasts and reduce collision issues, leading to improved performance and security within the local network.",
+        "role": "explanation",
+        "bridge_text": "With a solid understanding of how switches and hubs function in networking, let's explore their roles in more complex network designs."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "---\ntitle: Switch（スイッチ）\norder: 8\ntags: [switch, hardware]\nstatus: reviewed\n---\n\n# 8. Switch（スイッチ）\n\n## この章のゴール\n\n- スイッチとルーターの役割の違いを説明できる\n- 同一ネットワーク内の通信がどう振り分けられるかを理解する\n\n## ソクラテス式導入\n\nQ. オフィスに10台のPCがあり、それ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "---\ntitle: ネットワーク設計\norder: 17\ntags: [network-design, architecture]\nstatus: reviewed\n---\n\n# 17. ネットワーク設計\n\n## この章のゴール\n\n- これまで学んだ要素（IP・DNS・Router・Switch・Firewall・VPN・Cloud等）を統合的に理解する\n- シンプルなAIエージェント/Webサ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+          "snippet": "×（異なるネットワーク間を繋ぐのはルーターの役割。スイッチは同一ネットワーク内の交通整理を行う）\n2. c\n3. 解答例: 全端末が同じ信号を受け取ってしまうため、複数の端末が同時に送信するとデータの衝突（コリジョン）が頻発し、通信速度が大きく低下する。またセキュリティ的にも他の端末宛の通信が見えてしまう。\n\n## AI開発ではここで使う\n\n- 社内でGPUサーバーを使った分散学習を行う際、高速な"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "管理者専用の管理画面へのアクセス経路として最も適切なものはどれか。\n   a. 誰でもアクセスできるHTTP\n   b. VPN経由の限定されたアクセス\n   c. DNSに直接アクセス\n   d. ファイアウォールを完全に無効化する\n\n**記述問題**\n3. あなた自身が作りたいAIサービスを1つ想定し、この章のMermaid図を参考に、\n   必要な構成要素（DNS/Firewall/VPN/"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+          "snippet": "---\ntitle: インターネットとは何か\norder: 1\ntags: [internet, network-basics]\nstatus: reviewed\n---\n\n# 1. インターネットとは何か\n\n## この章のゴール\n\n- 「インターネット」が指す実体（ネットワークのネットワーク）を説明できる\n- 自分のPCが世界中のサーバーとどうつながっているかを図で説明できる\n- AI開発（AP"
+        }
+      ],
+      "metadata": {
+        "transition_in": "Now that we have covered the basics of switching and hubbing in network design, it's time to look ahead.",
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 6490
+      },
+      "error": "",
+      "created_at": 1784262108.2137103,
+      "updated_at": 1784262483.4663794
+    }
+  ],
+  "links": [],
+  "parent_page_id": "",
+  "error": "",
+  "created_at": 1784261359.3697462,
+  "updated_at": 1784262483.4733794
+}

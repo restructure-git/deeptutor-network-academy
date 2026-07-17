@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+
+# regenerable frontend/runtime build artifacts
+data/user/runtime/
+
+# logs and process state
+data/user/logs/
+deeptutor.pid
+deeptutor_start.log
+deeptutor_start_err.log
+
+# regenerable RAG index (rebuild with: deeptutor kb create network --docs-dir knowledge/network)
+data/knowledge_bases/
+
+# ephemeral chat/session logs and trace history (not meaningful project content)
+data/user/chat_history.db
+data/user/workspace/chat/
+data/memory/trace/

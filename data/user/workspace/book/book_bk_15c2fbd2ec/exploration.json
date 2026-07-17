@@ -1,0 +1,163 @@
+{
+  "book_id": "bk_15c2fbd2ec",
+  "queries": [
+    "ネットワークの基本的な概念",
+    "TCP/IPプロトコルスタックの仕組み",
+    "代表的なネットワークセキュリティリスク",
+    "クラウドネットワーキングの特徴",
+    "ネットワーク設計における課題と解決策"
+  ],
+  "chunks": [
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+      "text": "侵入経路として多いのは、脆弱性が放置されたVPN機器や、フィッシングメールの添付ファイルです。\n一度社内ネットワークに侵入されると、境界型防御（社内は安全という前提）では被害が一気に社内全体へ広がります。\n\nこれを防ぐには、入り口を塞ぐファイアウォールやVPNの適切な管理に加え、\n「侵入されても被害を局所化する」ゼロトラストの考え方が近年重視されています。\n\n## よくある誤解\n\n「身代金を払えば",
+      "score": 0.0311,
+      "query": "ネットワークの基本的な概念",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+      "text": "アプリサーバーがリクエストを処理し、必要ならデータベースや外部LLM APIと通信する\n4. 管理者だけがVPN経由で内部管理画面にアクセスできる\n\nこのように、各部品の役割を理解していれば、「なぜこの構成なのか」を説明しながら設計できるようになります。\nこれがまさに、資格試験の暗記ではなく「AIエージェントを設計できる」レベルの理解です。\n\n## よくある誤解\n\n「ネットワーク設計は一度作れば完",
+      "score": 0.0306,
+      "query": "ネットワークの基本的な概念",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+      "text": "しかし、在宅勤務やクラウド利用が広がり、「社内・社外」という境界そのものが曖昧になりました。\n\nさらに、社内にウイルスが侵入してしまえば、境界型防御は無力です。\nそこでゼロトラストは、「社内・社外を問わず、誰も・何も最初から信用しない」という前提に立ち、\nアクセスのたびに毎回、本人確認やデバイスの安全性を検証します。\n\n## よくある誤解\n\n「ゼロトラスト＝VPNを使わなくなること」という誤解があ",
+      "score": 0.0167,
+      "query": "ネットワークの基本的な概念",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+      "text": "○\n2. b\n3. 解答例（自由回答）: 例えば「学習アプリ」なら、利用者→DNS→HTTPS→Firewall→アプリサーバー→データベース（学習履歴）→外部LLM API（AIチューター応答）という流れになり、管理者用のダッシュボードはVPN経由でのみアクセス可能にする、といった構成が考えられる。\n\n## AI開発ではここで使う\n\n- MCPサーバー・AIエージェント・RAGナレッジベースを組",
+      "score": 0.0167,
+      "query": "ネットワークの基本的な概念",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+      "text": "そこでTCPは、パケットが届いたことを確認（ACK）し、抜けていれば再送し、順番がずれていれば並べ替える役割を担います。\nまるで、宅配便の「再配達」や「番号順に並べる仕分け作業」のような働きです。\n\nTCP/IPが階層構造になっているのは、それぞれの層が「自分の仕事」だけに集中できるようにするためです。\nIPは道案内、TCPは確実な配達、という役割分担によって、複雑な通信を管理しやすくしています。",
+      "score": 0.0331,
+      "query": "TCP/IPプロトコルスタックの仕組み",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+      "text": "---\ntitle: TCP/IP\norder: 6\ntags: [tcp, ip, protocol]\nstatus: reviewed\n---\n\n# 6. TCP/IP\n\n## この章のゴール\n\n- TCPが「確実に届ける」ための仕組みであることを理解する\n- TCP/IPが階層構造（積み重ね）になっている理由を説明できる\n\n## ソクラテス式導入\n\nQ. 手紙を10通に分けて送ったとき、途中",
+      "score": 0.0331,
+      "query": "TCP/IPプロトコルスタックの仕組み",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+      "text": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み",
+      "score": 0.032,
+      "query": "TCP/IPプロトコルスタックの仕組み",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\02_ip.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\02_ip.md",
+      "text": "一方、インターネットに出るときは、ルーターが「グローバルIP」に変換（NAT）して送り出します。\nこれは、限られたグローバルIPアドレス（IPv4は約43億個しかない）を節約するための仕組みです。\n\nIPv4のアドレス枯渇問題を根本的に解決するために、桁違いに広い空間を持つIPv6が作られましたが、\n既存システムとの互換性のため、現在も両方が併存しています。\n\n## よくある誤解\n\n「グローバルI",
+      "score": 0.0161,
+      "query": "TCP/IPプロトコルスタックの仕組み",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\01_internet.md",
+      "text": "世界中の全てのPCを直接1本の線でつなぐことは物理的に不可能だからです。\nそこで、近くのネットワーク同士だけをつなぎ、それをどんどん束ねていくことで、間接的に全世界とつながる仕組みが生まれました。\n\n## よくある誤解\n\n「Wi-Fiとインターネットは同じもの」という誤解がよくあります。Wi-Fiは機器同士を無線でつなぐ技術（スイッチの無線版）に過ぎず、\nインターネットに接続していなくても、Wi-",
+      "score": 0.0167,
+      "query": "代表的なネットワークセキュリティリスク",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\08_switch.md",
+      "text": "これにより、全員に無駄なデータを送りつける（ブロードキャストし続ける）非効率を避け、\n通信の衝突や渋滞を減らすことができます。\n\n## よくある誤解\n\n「スイッチとハブは同じもの」という誤解があります。ハブは受け取ったデータを繋がっている全ポートにそのまま垂れ流すのに対し、\nスイッチは各機器のMACアドレスを学習し、宛先の機器が繋がっているポートにだけデータを送ります。\nこの違いにより、スイッチは",
+      "score": 0.0164,
+      "query": "代表的なネットワークセキュリティリスク",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+      "text": "○\n2. c\n3. 解答例: HTTPという共通ルールがあるおかげで、ChromeやSafariなどどのブラウザからでも、Apache/Nginxなどどんなサーバーソフトにアクセスしても、同じ手順でページを取得できる（相互運用性が保たれる）。\n\n## AI開発ではここで使う\n\n- OpenAI APIやAnthropic APIの呼び出しは、すべてHTTPのPOSTリクエストで行われる\n- Fas",
+      "score": 0.0167,
+      "query": "クラウドネットワーキングの特徴",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+      "text": "すべてのアクセスを毎回検証する\n   c. VPNさえあれば検証は不要\n   d. ファイアウォールだけで十分\n\n**記述問題**\n3. 境界型防御とゼロトラストの違いを、具体的なシナリオを使って説明せよ。\n\n## 解答例\n\n1. ×（ゼロトラストは境界の内外を問わず誰も信用しないという前提に立つ）\n2. b\n3. 解答例: 境界型防御では、社内オフィスのLANに一度繋がれば以降は追加の確認なしに",
+      "score": 0.0292,
+      "query": "ネットワーク設計における課題と解決策",
+      "metadata": {}
+    },
+    {
+      "chunk_id": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+      "kb_name": "network",
+      "source": "kb",
+      "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+      "text": "このルールが世界共通だからこそ、どんなブラウザからでもどんなWebサーバーにもアクセスできるのです。\n\n## よくある誤解\n\n「HTTPはファイルをそのままコピーして送るだけの仕組み」という誤解があります。\n実際には、毎回「メソッド（GET/POSTなど）」「ヘッダー」「ステータスコード」を伴うリクエスト/レスポンスの往復であり、\nファイル転送だけでなく、フォーム送信やAPI呼び出しなど多様なやり",
+      "score": 0.0164,
+      "query": "ネットワーク設計における課題と解決策",
+      "metadata": {}
+    }
+  ],
+  "summary": "The learner's source material covers fundamental aspects of network architecture, including TCP/IP protocol stack functionality and hierarchical division. It also delves into security protocols such as zero-trust models against common misconceptions like equating Wi-Fi with the internet or assuming switches are equivalent to hubs. The sources emphasize understanding roles in network design through hypothetical scenarios and practical examples but may lack detailed coverage on specific hardware components or coding practices, aligning with the proposal's scope.",
+  "coverage": {
+    "kb": 13
+  },
+  "candidate_concepts": [
+    "TCP/IP",
+    "protocol stack",
+    "IP address",
+    "network security",
+    "zero-trust model",
+    "firewall",
+    "switches vs. hubs",
+    "NAT (Network Address Translation)",
+    "HTTP requests",
+    "IPv4/IPv6"
+  ],
+  "notes": [
+    "The material focuses on conceptual understanding rather than hands-on coding or hardware specifics.",
+    "There is a need to clarify common misconceptions about network infrastructure components."
+  ],
+  "created_at": 1784260766.2879004
+}

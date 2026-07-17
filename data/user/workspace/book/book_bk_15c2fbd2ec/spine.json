@@ -1,0 +1,208 @@
+{
+  "book_id": "bk_15c2fbd2ec",
+  "chapters": [
+    {
+      "id": "ch_781b238c01",
+      "title": "How to read this book",
+      "learning_objectives": [
+        "See the full chapter map at a glance",
+        "Understand how concepts depend on each other",
+        "Pick the reading path that fits your goals"
+      ],
+      "content_type": "overview",
+      "source_anchors": [],
+      "prerequisites": [],
+      "page_ids": [
+        "pg_1d2c9188aa"
+      ],
+      "summary": "Auto-generated overview of the book's concept graph and chapter index.",
+      "order": 0,
+      "auto_overview": true
+    },
+    {
+      "id": "ch_94b6aede93",
+      "title": "Zero-Trust Security Model",
+      "learning_objectives": [
+        "Understand the principles behind zero-trust.",
+        "Learn how it differs from traditional approaches."
+      ],
+      "content_type": "theory",
+      "source_anchors": [],
+      "prerequisites": [
+        "Network Security Basics"
+      ],
+      "page_ids": [
+        "pg_031b137db6"
+      ],
+      "summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+      "order": 1,
+      "covers": [
+        "zero_trust_model"
+      ]
+    },
+    {
+      "id": "ch_300777875a",
+      "title": "Network Security Basics",
+      "learning_objectives": [
+        "Learn about fundamental concepts of network security.",
+        "Understand the importance of firewalls and NAT."
+      ],
+      "content_type": "theory",
+      "source_anchors": [],
+      "prerequisites": [
+        "Introduction to Networking"
+      ],
+      "page_ids": [
+        "pg_262c08c438"
+      ],
+      "summary": "This chapter covers the basics of network security and introduces firewalls and NAT.",
+      "order": 2,
+      "covers": [
+        "network_security",
+        "firewall"
+      ]
+    },
+    {
+      "id": "ch_68a97e1a3b",
+      "title": "Networking Devices: Switches vs Hubs",
+      "learning_objectives": [
+        "Understand the differences between switches and hubs.",
+        "Learn how they impact network performance."
+      ],
+      "content_type": "theory",
+      "source_anchors": [],
+      "prerequisites": [
+        "Introduction to Networking"
+      ],
+      "page_ids": [
+        "pg_96a4302c57"
+      ],
+      "summary": "This chapter compares switches and hubs, explaining their roles in network design.",
+      "order": 3,
+      "covers": [
+        "switches_vs_hubs"
+      ]
+    },
+    {
+      "id": "ch_f33ad1e5e3",
+      "title": "HTTP Requests and Responses",
+      "learning_objectives": [
+        "Understand the structure of HTTP requests.",
+        "Learn how web pages are served using HTTP."
+      ],
+      "content_type": "theory",
+      "source_anchors": [],
+      "prerequisites": [
+        "Introduction to Networking"
+      ],
+      "page_ids": [
+        "pg_5688bd8c9f"
+      ],
+      "summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+      "order": 4,
+      "covers": [
+        "http_requests"
+      ]
+    },
+    {
+      "id": "ch_2ab0610fd9",
+      "title": "Introduction to Networking",
+      "learning_objectives": [
+        "Understand basic network architecture.",
+        "Learn about the role of IP addressing in routing data packets."
+      ],
+      "content_type": "theory",
+      "source_anchors": [],
+      "prerequisites": [],
+      "page_ids": [
+        "pg_3fdfe31c9b"
+      ],
+      "summary": "This chapter introduces the TCP/IP protocol stack and its role in network communication.",
+      "order": 5,
+      "covers": [
+        "tcp_ip",
+        "ip_addressing"
+      ]
+    }
+  ],
+  "version": 1,
+  "updated_at": 1784260852.9674702,
+  "concept_graph": {
+    "nodes": [
+      {
+        "id": "zero_trust_security_model",
+        "label": "Zero-Trust Security Model",
+        "chapter_id": "ch_94b6aede93",
+        "description": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "weight": 1.0
+      },
+      {
+        "id": "network_security_basics",
+        "label": "Network Security Basics",
+        "chapter_id": "ch_300777875a",
+        "description": "This chapter covers the basics of network security and introduces firewalls and NAT.",
+        "weight": 1.0
+      },
+      {
+        "id": "networking_devices_switches_vs_hubs",
+        "label": "Networking Devices: Switches vs Hubs",
+        "chapter_id": "ch_68a97e1a3b",
+        "description": "This chapter compares switches and hubs, explaining their roles in network design.",
+        "weight": 1.0
+      },
+      {
+        "id": "http_requests_and_responses",
+        "label": "HTTP Requests and Responses",
+        "chapter_id": "ch_f33ad1e5e3",
+        "description": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "weight": 1.0
+      },
+      {
+        "id": "introduction_to_networking",
+        "label": "Introduction to Networking",
+        "chapter_id": "ch_2ab0610fd9",
+        "description": "This chapter introduces the TCP/IP protocol stack and its role in network communication.",
+        "weight": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "src": "zero_trust_security_model",
+        "dst": "network_security_basics",
+        "relation": "depends_on",
+        "rationale": "Zero-trust model complements traditional network security practices and builds upon them."
+      },
+      {
+        "src": "http_requests_and_responses",
+        "dst": "introduction_to_networking",
+        "relation": "depends_on",
+        "rationale": "HTTP uses TCP/IP for establishing connections and transmitting data."
+      },
+      {
+        "src": "network_security_basics",
+        "dst": "zero_trust_security_model",
+        "relation": "depends_on",
+        "rationale": ""
+      },
+      {
+        "src": "introduction_to_networking",
+        "dst": "network_security_basics",
+        "relation": "depends_on",
+        "rationale": ""
+      },
+      {
+        "src": "introduction_to_networking",
+        "dst": "networking_devices_switches_vs_hubs",
+        "relation": "depends_on",
+        "rationale": ""
+      },
+      {
+        "src": "introduction_to_networking",
+        "dst": "http_requests_and_responses",
+        "relation": "depends_on",
+        "rationale": ""
+      }
+    ]
+  },
+  "exploration_summary": "The learner's source material covers fundamental aspects of network architecture, including TCP/IP protocol stack functionality and hierarchical division. It also delves into security protocols such as zero-trust models against common misconceptions like equating Wi-Fi with the internet or assuming switches are equivalent to hubs. The sources emphasize understanding roles in network design through hypothetical scenarios and practical examples but may lack detailed coverage on specific hardware components or coding practices, aligning with the proposal's scope."
+}

@@ -1,0 +1,574 @@
+{
+  "id": "pg_e60ae42fa4",
+  "book_id": "bk_c1ec71bbb0",
+  "chapter_id": "ch_ceea91e737",
+  "title": "TCP/IPの仕組み",
+  "learning_objectives": [
+    "TCPとIPの役割を理解する",
+    "TCP/IPプロトコルの階層構造"
+  ],
+  "content_type": "theory",
+  "status": "partial",
+  "order": 2,
+  "blocks": [
+    {
+      "id": "blk_ae7ebc1fc6",
+      "type": "text",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "focus": "TCP/IPプロトコルの重要な役割と基本的な概念を理解するための導入"
+      },
+      "payload": {
+        "format": "markdown",
+        "body": "### TCP/IPの役割と階層構造\n\nTCPはパケットの再送や順序整理を行い、「確実に届ける」仕組みを提供します。一方、IPは「宛先の管理」として働きます。このようにTCPとIPが異なる役割を持ち、それぞれが専門分野に特化することで、通信全体の効率性と信頼性を高めます。\n\nTCP/IPプロトコルは4階層構造になっており、各層が特定の機能に集中します。具体的には次のようになります：\n\n- **アプリケーション層**：HTTP、DNSなど、直接ユーザーが利用するサービス。\n- **トランスポート層**：TCPやUDPといった確実な通信を担うプロトコル。\n- **インターネット層**：IPアドレスによるデータの転送とルーティング。\n- **ネットワークインターフェース層**：物理的な配線やWi-Fiなどの通信手段。\n\nこの階層構造は、各レイヤーが独立して動作できるように設計されており、技術の進化に柔軟に対応します。",
+        "role": "explanation"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "そこでTCPは、パケットが届いたことを確認（ACK）し、抜けていれば再送し、順番がずれていれば並べ替える役割を担います。\nまるで、宅配便の「再配達」や「番号順に並べる仕分け作業」のような働きです。\n\nTCP/IPが階層構造になっているのは、それぞれの層が「自分の仕事」だけに集中できるようにするためです。\nIPは道案内、TCPは確実な配達、という役割分担によって、複雑な通信を管理しやすくしています。"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "---\ntitle: TCP/IP\norder: 6\ntags: [tcp, ip, protocol]\nstatus: reviewed\n---\n\n# 6. TCP/IP\n\n## この章のゴール\n\n- TCPが「確実に届ける」ための仕組みであることを理解する\n- TCP/IPが階層構造（積み重ね）になっている理由を説明できる\n\n## ソクラテス式導入\n\nQ. 手紙を10通に分けて送ったとき、途中"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\02_ip.md",
+          "snippet": "一方、インターネットに出るときは、ルーターが「グローバルIP」に変換（NAT）して送り出します。\nこれは、限られたグローバルIPアドレス（IPv4は約43億個しかない）を節約するための仕組みです。\n\nIPv4のアドレス枯渇問題を根本的に解決するために、桁違いに広い空間を持つIPv6が作られましたが、\n既存システムとの互換性のため、現在も両方が併存しています。\n\n## よくある誤解\n\n「グローバルI"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "これまで学んだ「インターネット」「IP」「DNS」「HTTP/HTTPS」「Firewall」「VPN」「Cloud」…\n　これらを組み合わせて、あなた自身のAIサービスを世界に公開するとしたら、\n　どんな構成図になると思いますか？ 一度、自分の言葉で描いてみましょう。\n\n## 図解\n\n```mermaid\ngraph TD\n  U[利用者のブラウザ] -->|HTTPS| DNS[DNS: ドメ"
+        }
+      ],
+      "metadata": {
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 10511
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784277708.508795
+    },
+    {
+      "id": "blk_60718eb388",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "role": "intro",
+        "target_words": 1200,
+        "focus": "TCP/IPプロトコルについて深く学び、その役割と階層構造を詳細に解説します。"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解します。データの送受信において確実性と効率性を両立させるための仕組みを解説します。",
+        "subsections": [
+          {
+            "heading": "TCP/IPプロトコルの基本概念",
+            "role": "core",
+            "focus": "TCP/IPが1つのプロトコルではなく、複数のプロトコルと階層構造を持つシステムであることを理解する。",
+            "body": "### TCP/IP プロトコルの基本概念\n\nTCP/IP (Transmission Control Protocol/Internet Protocol) は、インターネット通信において最も重要なプロトコルシステムであり、複数のプロトコルと階層構造から成り立っています。このシステムはOSIモデルとは異なり、4つの主要な層（アプリケーション層、トランスポート層、ネットワーク層、リンク層）で構成されます。\n\nまず、TCP/IPが単一のプロトコルではなく、複数のプロトコルと階層からなるシステムであることを理解することが重要です。この階層構造は、通信プロセスを効率的に管理し、異なるネットワーク間でのデータ伝送を可能にします。\n\n- **アプリケーション層**：HTTP, FTP, SMTPなどの上位レベルのプロトコルが動作するレイヤーで、具体的なユーザーサービスを提供します。\n- **トランスポート層**：TCPやUDPといったプロトコルが含まれ、データの送受信を確実に行います。TCPは接続指向型であり、データの整合性と信頼性を保証します。一方、UDPは非接続型で速度重視です。\n- **ネットワーク層**：IP（Internet Protocol）が主に動作し、異なるネットワーク間でのパケット転送を管理します。IPアドレスを使用してデータの目的地を特定します。\n- **リンク層**：物理的な通信媒体上でデータを送受信するためのプロトコル群で、具体的にはEthernetやWi-Fiなどの物理的ネットワーク接続に関連する機能が含まれます。\n\nこれらの各層は相互に独立かつ協力して動作し、エンドツーエンドの通信を可能とします。TCP/IPプロトコルシステムは柔軟性と拡張性が高い設計となっており、異なる種類のネットワークやデバイス間での通信を容易にします。",
+            "target_words": 300
+          },
+          {
+            "heading": "IPとTCPの役割分担",
+            "role": "core",
+            "focus": "IPは宛先を管理し、TCPはパケットの再送や順序整理を行うという役割分担について説明する。",
+            "body": "### IPとTCPの役割分担\n\nTCP/IPプロトコルは、インターネット通信において重要な役割を果たす。IP (Internet Protocol) と TCP (Transmission Control Protocol) の役割は明確に分かれている。\n\n- **IP**:\n  - パケットが送信元から目的地までの経路を決定する。\n  - IPアドレスを使用してパケットの宛先を特定し、ネットワーク上の異なるデバイス間でデータをルーティングする。\n  - データグラム（パケット）に分割され、それぞれが個別に送信される。このため、パケットは順序通りに到着しない可能性がある。\n\n- **TCP**:\n  - IPによって転送されたパケットの再送や順序整理を行う。\n  - TCPセグメントを受信するたびに、その順序を確認し、必要であればパケットを再送要求する。\n  - 受信したデータの整合性を保つために、チェックサムを使用する。\n\nIPとTCPは協力して、接続の確立からデータの転送までを管理する。TCP/IPプロトコルスタックでは、各層が特定の機能を持つことで、ネットワーク通信の効率と信頼性を向上させる。",
+            "target_words": 300
+          },
+          {
+            "heading": "TCP/IPの階層構造とそのメリット",
+            "role": "derivation",
+            "focus": "各層が専門性を持つことで、システム全体の保守や開発が容易になる理由を解説する。",
+            "body": "### TCP/IPの階層構造とそのメリット\n\nTCP/IPプロトコルは、ネットワーク通信において重要な役割を果たす。その中でも、TCP/IPの階層構造は各レイヤーが特定の機能に特化することで、システム全体の保守や開発を容易にする大きな利点がある。\n\nまず、物理層（Physical Layer）では、電気信号や光信号を通じてデータを伝送する。このレイヤーは、ネットワークカードやケーブルなどのハードウェアと直接対応しているため、物理的な通信媒体に特化した専門性を持つ。\n\n次いでデータリンク層（Data Link Layer）では、物理層からの信号をフレームという単位で扱い、エラー検出や修正を行う。これにより、ネットワーク上の機器間の直接通信を確実にする役割を果たす。\n\nネットワーク層（Network Layer）は、データリンク層を通じて送信されたパケットをルーティングし、最適な経路を選択する。IPアドレスを使用して異なるネットワーク間での通信を行うための重要な機能を持つ。\n\nトランスポート層（Transport Layer）では、アプリケーション間でデータを確実に転送するためにTCPやUDPなどのプロトコルが使用される。このレイヤーは、エンドツーエンドの通信における信頼性と効率性を保証する。\n\n最後に、アプリケーション層（Application Layer）では、具体的な利用者向けサービスや機能を提供する。HTTP、FTP、SMTPなどのプロトコルがこのレイヤーで動作し、ユーザーや他のアプリケーションに対して直接的なインタラクションを行う。\n\n各レイヤーが特定の役割に特化することで、システム全体はより効率的かつ保守性が高まる。例えば、物理層の問題を調査する際は、上位のレイヤーの詳細な知識は必要としない。また、新しいアプリケーションを開発する場合も、下位レイヤーの知識に頼らずに開発を進めることができる。\n\nこのようにTCP/IPの階層構造は、各レイヤーが専門性を持つことでシステム全体の保守や開発を容易にする。また、各レイヤー間での明確な役割分担により、ネットワーク通信における信頼性と効率性を同時に向上させることが可能となる。",
+            "target_words": 300
+          },
+          {
+            "heading": "IPアドレスとNATの役割",
+            "role": "application",
+            "focus": "グローバルIPアドレスの枯渇問題や、プライベートIPアドレスの利用方法について説明する。",
+            "body": "### IPアドレスとNATの役割\n\nインターネット上のすべてのデバイスは、他のネットワークデバイスと通信するためにIPアドレスを使用します。IPアドレスはデバイスを特定し、パケットが正しい宛先に送られるようにするためのアドレスです。\n\n#### IPアドレスの枯渇問題\n世界中のデバイスが増え続けるにつれて、IPv4形式の32ビットアドレス空間は急速に枯渇しています。これにより、新規にインターネット接続を希望する組織や個人がIPアドレスを確保することが困難になっています。この問題に対処するために、複数の対策が講じられています。\n\n#### プライベートIPアドレス\n一部のデバイスはプライベートIPアドレスを使用して通信を行うことが許可されています。これはIANAによって指定された範囲内の特別なIPアドレスで、以下のように分類されます。\n- 10.0.0.0 - 10.255.255.255\n- 172.16.0.0 - 172.31.255.255\n- 192.168.0.0 - 192.168.255.255\n\nこれらのアドレスは、組織内のネットワーク内で使用されるプライベートアドレスであり、インターネット上では直接通信が可能です。\n\n#### ネットワーク地址変換（NAT）\nデバイス間で通信を行うためには、プライベートIPアドレスを持つ内部ネットワークとグローバルインターネットを接続する必要があります。この役割を果たすのがNATです。NATは内部ネットワークのプライベートIPアドレスと外部ネットワークのパブリックIPアドレス間で通信を行う際に、アドレス変換を行います。\n\nNATはまた、外部からのアクセスに対して単一の外部IPアドレスを使用することで、組織が複数のデバイスをインターネットに接続する際のIPアドレスの節約にも寄与します。これにより、IPアドレスの枯渇問題に対処し、プライベートネットワークとパブリックネットワーク間での通信を可能にしています。\n\nこれらの機能を通じて、NATはIPアドレスの効率的な利用とインターネットセキュリティの強化に重要な役割を果たしています。",
+            "target_words": 300
+          },
+          {
+            "heading": "TCP/IPプロトコルの誤解と実際",
+            "role": "comparison",
+            "focus": "一般的な誤解を洗い出し、正しい理解を得るための具体的な説明を行う。",
+            "body": "### TCP/IPプロトコルの誤解と実際\n\nTCP/IPプロトコルはインターネット通信を支える中心的な役割を果たしています。しかし、その機能や構造についての誤解が存在します。ここでは、一般的な誤解を洗い出し、正しい理解を得るための具体的な説明を行います。\n\n- **誤解1: TCP/IPは単一のプロトコルである**\n  - 実際には、TCP（Transmission Control Protocol）とIP（Internet Protocol）が組み合わさったものであり、これらに加えてUDPやARPなど多数のプロトコルが含まれます。\n  \n- **誤解2: TCP/IPはOSIモデルと同じ階層構造を持っている**\n  - TCP/IPは4つのレイヤーで構成されますが、OSIモデルは7つのレイヤーを持っています。TCP/IPのレイヤーは「アプリケーション層」「トランスポート層」「インターネット層」「ネットワークアクセス層」です。\n\n- **誤解3: IPがデータを直接送受信する**\n  - 実際にはIPはパケットのルーティングとアドレス指定を行う役割を持ち、データ自体の確実な伝達はTCPなどの上位プロトコルが担います。\n  \n- **誤解4: TCP/IPは安全な通信を保証する**\n  - 安全性は主にTLSやSSLといった暗号化プロトコルによって確保されます。TCP/IP自体はデータの整合性と伝送確実性を重視しています。\n\nこれらの誤解を正しく理解することで、TCP/IPプロトコルの機能と構造についてより深く理解することができます。",
+            "target_words": 300
+          }
+        ],
+        "key_takeaway": "TCP/IPプロトコルは、データ通信における確実性と効率性を確保するための階層構造を持つシステムであり、各層が特定の役割に特化することで柔軟性と保守性を高めている。",
+        "focus": "TCP/IPプロトコルについて深く学び、その役割と階層構造を詳細に解説します。",
+        "role": "intro",
+        "bridge_text": "TCP/IPがどのようにデータを効率的に送受信する仕組みを持っているのか、次にその詳細について解説します。"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "そこでTCPは、パケットが届いたことを確認（ACK）し、抜けていれば再送し、順番がずれていれば並べ替える役割を担います。\nまるで、宅配便の「再配達」や「番号順に並べる仕分け作業」のような働きです。\n\nTCP/IPが階層構造になっているのは、それぞれの層が「自分の仕事」だけに集中できるようにするためです。\nIPは道案内、TCPは確実な配達、という役割分担によって、複雑な通信を管理しやすくしています。"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "---\ntitle: TCP/IP\norder: 6\ntags: [tcp, ip, protocol]\nstatus: reviewed\n---\n\n# 6. TCP/IP\n\n## この章のゴール\n\n- TCPが「確実に届ける」ための仕組みであることを理解する\n- TCP/IPが階層構造（積み重ね）になっている理由を説明できる\n\n## ソクラテス式導入\n\nQ. 手紙を10通に分けて送ったとき、途中"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\02_ip.md",
+          "snippet": "一方、インターネットに出るときは、ルーターが「グローバルIP」に変換（NAT）して送り出します。\nこれは、限られたグローバルIPアドレス（IPv4は約43億個しかない）を節約するための仕組みです。\n\nIPv4のアドレス枯渇問題を根本的に解決するために、桁違いに広い空間を持つIPv6が作られましたが、\n既存システムとの互換性のため、現在も両方が併存しています。\n\n## よくある誤解\n\n「グローバルI"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "これまで学んだ「インターネット」「IP」「DNS」「HTTP/HTTPS」「Firewall」「VPN」「Cloud」…\n　これらを組み合わせて、あなた自身のAIサービスを世界に公開するとしたら、\n　どんな構成図になると思いますか？ 一度、自分の言葉で描いてみましょう。\n\n## 図解\n\n```mermaid\ngraph TD\n  U[利用者のブラウザ] -->|HTTPS| DNS[DNS: ドメ"
+        }
+      ],
+      "metadata": {
+        "transition_in": "ネットワーク通信において、TCP/IPは不可欠な存在です。では、このプロトコルの具体的な働きは何なのでしょうか？",
+        "subsection_count": 5,
+        "outline_target_words": 1200,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 86659
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784277796.8746305
+    },
+    {
+      "id": "blk_5a801eda80",
+      "type": "figure",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "variant": "comparison",
+        "focus": "OSIモデルとTCP/IPモデルを比較"
+      },
+      "payload": {
+        "render_type": "svg",
+        "code": {
+          "language": "svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 850 400\">\n    <defs>\n        <marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M2 1L8 5L2 9\" fill=\"none\" stroke=\"context-stroke\" stroke-width=\"1.5\"/></marker>\n    </defs>\n\n    <!-- OSI Model -->\n    <g class=\"c-teal\">\n        <rect x=\"50\" y=\"30\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"170\" y=\"69\" class=\"th\" text-anchor=\"middle\">OSIモデル</text>\n    </g>\n\n    <!-- OSI Model Layers -->\n    <g class=\"c-teal\">\n        <rect x=\"50\" y=\"30\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"170\" y=\"99\" class=\"t\" text-anchor=\"middle\">アプリケーション</text>\n        <text x=\"170\" y=\"115\" class=\"ts\" text-anchor=\"middle\">通信の実行</text>\n    </g>\n\n    <!-- TCP/IP Model -->\n    <g class=\"c-purple\">\n        <rect x=\"380\" y=\"30\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"510\" y=\"69\" class=\"th\" text-anchor=\"middle\">TCP/IPモデル</text>\n    </g>\n\n    <!-- TCP/IP Model Layers -->\n    <g class=\"c-purple\">\n        <rect x=\"380\" y=\"30\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"510\" y=\"99\" class=\"t\" text-anchor=\"middle\">アプリケーション</text>\n        <text x=\"510\" y=\"115\" class=\"ts\" text-anchor=\"middle\">プロトコルの定義</text>\n    </g>\n\n    <!-- OSI Model Layers -->\n    <g class=\"c-teal\">\n        <rect x=\"50\" y=\"90\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"170\" y=\"129\" class=\"t\" text-anchor=\"middle\">プレゼンテーション</text>\n        <text x=\"170\" y=\"145\" class=\"ts\" text-anchor=\"middle\">データ形式の変換</text>\n    </g>\n\n    <!-- TCP/IP Model Layers -->\n    <g class=\"c-purple\">\n        <rect x=\"380\" y=\"90\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"510\" y=\"129\" class=\"t\" text-anchor=\"middle\">トランスポート</text>\n        <text x=\"510\" y=\"145\" class=\"ts\" text-anchor=\"middle\">TCP/UDP</text>\n    </g>\n\n    <!-- OSI Model Layers -->\n    <g class=\"c-teal\">\n        <rect x=\"50\" y=\"150\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"170\" y=\"189\" class=\"t\" text-anchor=\"middle\">セッション</text>\n        <text x=\"170\" y=\"205\" class=\"ts\" text-anchor=\"middle\">通信の管理</text>\n    </g>\n\n    <!-- TCP/IP Model Layers -->\n    <g class=\"c-purple\">\n        <rect x=\"380\" y=\"150\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"510\" y=\"189\" class=\"t\" text-anchor=\"middle\">ネットワーク</text>\n        <text x=\"510\" y=\"205\" class=\"ts\" text-anchor=\"middle\">IPパケットのルーティング</text>\n    </g>\n\n    <!-- OSI Model Layers -->\n    <g class=\"c-teal\">\n        <rect x=\"50\" y=\"210\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"170\" y=\"249\" class=\"t\" text-anchor=\"middle\">トランスポート</text>\n        <text x=\"170\" y=\"265\" class=\"ts\" text-anchor=\"middle\">TCP/UDP</text>\n    </g>\n\n    <!-- TCP/IP Model Layers -->\n    <g class=\"c-purple\">\n        <rect x=\"380\" y=\"210\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"510\" y=\"249\" class=\"t\" text-anchor=\"middle\">ホスト-トランスポート</text>\n        <text x=\"510\" y=\"265\" class=\"ts\" text-anchor=\"middle\">TCP/UDP</text>\n    </g>\n\n    <!-- OSI Model Layers -->\n    <g class=\"c-teal\">\n        <rect x=\"50\" y=\"270\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"170\" y=\"309\" class=\"t\" text-anchor=\"middle\">ネットワーク</text>\n        <text x=\"170\" y=\"325\" class=\"ts\" text-anchor=\"middle\">IPパケットのルーティング</text>\n    </g>\n\n    <!-- TCP/IP Model Layers -->\n    <g class=\"c-purple\">\n        <rect x=\"380\" y=\"270\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"510\" y=\"309\" class=\"t\" text-anchor=\"middle\">インターネット</text>\n        <text x=\"510\" y=\"325\" class=\"ts\" text-anchor=\"middle\">IPパケットのルーティング</text>\n    </g>\n\n    <!-- OSI Model Layers -->\n    <g class=\"c-teal\">\n        <rect x=\"50\" y=\"330\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"170\" y=\"369\" class=\"t\" text-anchor=\"middle\">リンク</text>\n        <text x=\"170\" y=\"385\" class=\"ts\" text-anchor=\"middle\">フレームの転送</text>\n    </g>\n\n    <!-- TCP/IP Model Layers -->\n    <g class=\"c-purple\">\n        <rect x=\"380\" y=\"330\" width=\"240\" height=\"60\" rx=\"8\"/>\n        <text x=\"510\" y=\"369\" class=\"t\" text-anchor=\"middle\">ネットワークアクセス</text>\n        <text x=\"510\" y=\"385\" class=\"ts\" text-anchor=\"middle\">フレームの転送</text>\n    </g>\n</svg>"
+        },
+        "description": "图示应展示OSIモデルとTCP/IPモデルの比較，帮助学习者理解两者的层级结构和核心关系。",
+        "chart_type": "",
+        "bridge_text": "TCP/IPの基本的な仕組みについて学んだ後は、その構造をよりよく理解するために、OSIモデルとどのように対応しているかを考察していきましょう。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "TCP/IPプロトコルの理解を深めるために、まずOSIモデルとの関係を見ていきましょう。",
+        "review_changed": true,
+        "review_notes": "修复了SVG代码中的语法错误，删除了导致XML解析失败的多余文本。",
+        "generation_ms": 91817
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784277890.9377325
+    },
+    {
+      "id": "blk_95b7e3d5c2",
+      "type": "text",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "focus": "IPアドレスとMACアドレスの違いと役割について解説"
+      },
+      "payload": {
+        "format": "markdown",
+        "body": "### TCP/IPの役割と階層構造\n\nTCP/IPは、インターネット通信において重要なプロトコルスタックで、データ送信を確実に行うための仕組みです。TCP（Transmission Control Protocol）はパケットの再送や順序整理を行い、IP（Internet Protocol）は宛先管理を行います。これらが役割分担することで、複雑な通信も効率的に管理できます。\n\n### 階層構造\n\nTCP/IPは4つの階層からなります：\n1. **アプリケーション層**：HTTP, DNSなど。\n2. **トランスポート層**：TCP（確実に届ける仕組み）。\n3. **インターネット層**：IP（住所をつけて届け先を決める）。\n4. **ネットワークインターフェース層**：物理的な配線やWi-Fi。\n\n各階層が「自分の仕事」だけに集中できるため、開発・保守が容易になります。また、新たな技術の導入も柔軟に対応できます。\n\n### 理解度チェック\n\n- TCPはパケットの再送や順序整理を行う。\n- IPの主な役割は「宛先の管理（住所の割り当て）」です。",
+        "role": "explanation",
+        "bridge_text": "図を用いてTCP/IPの基本的な構造と機能を理解した後で、次はネットワーク通信において重要なアドレス体系に焦点を当てましょう。"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "そこでTCPは、パケットが届いたことを確認（ACK）し、抜けていれば再送し、順番がずれていれば並べ替える役割を担います。\nまるで、宅配便の「再配達」や「番号順に並べる仕分け作業」のような働きです。\n\nTCP/IPが階層構造になっているのは、それぞれの層が「自分の仕事」だけに集中できるようにするためです。\nIPは道案内、TCPは確実な配達、という役割分担によって、複雑な通信を管理しやすくしています。"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "---\ntitle: TCP/IP\norder: 6\ntags: [tcp, ip, protocol]\nstatus: reviewed\n---\n\n# 6. TCP/IP\n\n## この章のゴール\n\n- TCPが「確実に届ける」ための仕組みであることを理解する\n- TCP/IPが階層構造（積み重ね）になっている理由を説明できる\n\n## ソクラテス式導入\n\nQ. 手紙を10通に分けて送ったとき、途中"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\02_ip.md",
+          "snippet": "一方、インターネットに出るときは、ルーターが「グローバルIP」に変換（NAT）して送り出します。\nこれは、限られたグローバルIPアドレス（IPv4は約43億個しかない）を節約するための仕組みです。\n\nIPv4のアドレス枯渇問題を根本的に解決するために、桁違いに広い空間を持つIPv6が作られましたが、\n既存システムとの互換性のため、現在も両方が併存しています。\n\n## よくある誤解\n\n「グローバルI"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "これまで学んだ「インターネット」「IP」「DNS」「HTTP/HTTPS」「Firewall」「VPN」「Cloud」…\n　これらを組み合わせて、あなた自身のAIサービスを世界に公開するとしたら、\n　どんな構成図になると思いますか？ 一度、自分の言葉で描いてみましょう。\n\n## 図解\n\n```mermaid\ngraph TD\n  U[利用者のブラウザ] -->|HTTPS| DNS[DNS: ドメ"
+        }
+      ],
+      "metadata": {
+        "transition_in": "次に、具体的な通信に欠かせないIPアドレスやMACアドレスについて学びます。",
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 9928
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784277902.8471482
+    },
+    {
+      "id": "blk_44bf29cd21",
+      "type": "interactive",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "interaction": "simulation",
+        "focus": "パケット送信のシミュレーションを通じてTCP/IPプロトコルを理解する"
+      },
+      "payload": {
+        "render_type": "html",
+        "code": {
+          "language": "html",
+          "content": "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>パケット送信のシミュレーション</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            box-sizing: border-box;\n            max-width: 100%;\n            padding: 20px;\n            margin: auto;\n        }\n        .container {\n            text-align: center;\n        }\n        .controls {\n            display: inline-block;\n            vertical-align: middle;\n            margin-top: 20px;\n        }\n        button {\n            font-size: 16px;\n            padding: 10px 20px;\n            cursor: pointer;\n        }\n    </style>\n</head>\n<body>\n<div class=\"container\">\n    <h1>パケット送信のシミュレーション</h1>\n    <div id=\"simulation\"></div>\n    <div class=\"controls\">\n        <button onclick=\"sendPacket()\">パケットを送信</button>\n        <button onclick=\"receivePacket()\">パケットを受け取る</button>\n        <button onclick=\"nextStep()\">次のステップへ</button>\n    </div>\n</div>\n\n<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n<script>\nlet step = 0;\nconst steps = [\n    { title: \"送信準備\", description: \"データをTCPに渡す\" },\n    { title: \"IPヘッダー追加\", description: \"IPヘッダーをパケットに追加する\" },\n    { title: \"ネットワーク伝播\", description: \"パケットがネットワーク上を移動する\" },\n    { title: \"受信準備\", description: \"データを受信する\" }\n];\n\nfunction updateUI() {\n    const simulationDiv = document.getElementById('simulation');\n    if (step < steps.length) {\n        simulationDiv.innerHTML = `<h2>${steps[step].title}</h2><p>${steps[step].description}</p>`;\n    } else {\n        simulationDiv.innerHTML = '<h2>シミュレーション完了</h2>';\n    }\n}\n\nfunction sendPacket() {\n    step = 0;\n    updateUI();\n}\n\nfunction receivePacket() {\n    if (step === steps.length - 1) {\n        alert('パケットは既に受信されました');\n    } else {\n        step++;\n        updateUI();\n    }\n}\n\nfunction nextStep() {\n    if (step < steps.length - 1) {\n        step++;\n        updateUI();\n    } else {\n        alert('最後のステップです');\n    }\n}\n</script>\n</body>\n</html>"
+        },
+        "description": "创建一个互动式的HTML页面，用于模拟TCP/IP协议中的数据包传输过程。用户可以通过拖拽控件、点击按钮或逐步进行演示来理解TCP和IP的角色以及TCP/IP的层次结构。",
+        "chart_type": "interactive",
+        "bridge_text": "TCP/IPの動作原理について学んだ後で、次は実際にどのようにデータが送受信されるかを見てみましょう。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "理論的な説明だけではなく、実際の通信過程をシミュレートすることでより深く理解できます。",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 25758
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784277930.2580156
+    },
+    {
+      "id": "blk_820ced71cb",
+      "type": "callout",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "variant": "insight",
+        "focus": "TCPとUDPの違いとそれぞれの利点"
+      },
+      "payload": {
+        "variant": "insight",
+        "label": "Key Idea",
+        "body": "TCP/IPはインターネット通信の基盤となる。TCPが信頼性のあるデータ送受信を、IPがパケットのルーティングを担当する。",
+        "bridge_text": "TCP/IPプロトコルスタックにおけるデータ送信の流れについて理解した後で、次には主要な通信プロトコルの一つであるUDPについて学びます。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "通信プロトコルとして、TCPだけでなくUDPも重要な役割を果たします。",
+        "generation_ms": 1893
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784277934.0551867
+    },
+    {
+      "id": "blk_f54bb33eb2",
+      "type": "quiz",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "num_questions": 5,
+        "difficulty": "mixed",
+        "focus": "TCP/IPに関する知識を確認するためのクイズ"
+      },
+      "payload": {
+        "questions": [
+          {
+            "question_id": "q_1",
+            "question": "在TCP/IP模型中，IP地址的作用是什么？\nA. 确定数据传输的物理路径\nB. 标识网络中的主机位置\nC. 控制数据包在网络层的传输速率\nD. 保证应用层协议的数据完整性",
+            "question_type": "choice",
+            "options": {
+              "A": "确定数据传输的物理路径",
+              "B": "标识网络中的主机位置",
+              "C": "控制数据包在网络层的传输速率",
+              "D": "保证应用层协议的数据完整性"
+            },
+            "correct_answer": "B",
+            "explanation": "IP地址在TCP/IP模型中用于标识网络中的特定主机的位置，以便进行通信。其他选项描述的功能与TCP/IP模型的不同层次相关，但不是IP地址的主要功能。",
+            "difficulty": "medium",
+            "concentration": "IP地址在TCP/IP模型中的作用"
+          },
+          {
+            "question_id": "q_2",
+            "question": "TCP协议在网络通信中的角色是____。",
+            "question_type": "fill_in_blank",
+            "options": {},
+            "correct_answer": "确保数据传输的可靠性和顺序性",
+            "explanation": "N/A",
+            "difficulty": "medium",
+            "concentration": "TCP协议的特性及其在网络通信中的角色"
+          },
+          {
+            "question_id": "q_3",
+            "question": "请简述TCP/IP模型中的应用层、传输层、互联网层和网络接口层各自的主要功能。",
+            "question_type": "short_answer",
+            "options": {},
+            "correct_answer": "在TCP/IP模型中，应用层负责提供应用程序的接口；传输层（如TCP）确保数据可靠地从源端口发送到目的端口；互联网层（IP协议）处理路由选择及分组交换；而网络接口层则涉及物理连接和硬件地址。",
+            "explanation": "N/A",
+            "difficulty": "medium",
+            "concentration": "描述TCP/IP模型中各层的主要功能"
+          },
+          {
+            "question_id": "q_4",
+            "question": "请解释 IP 协议与传输层（如 TCP 或 UDP）协议的区别和联系。包括它们各自在网络通信中的角色、功能及相互之间的关系。",
+            "question_type": "written",
+            "options": {},
+            "correct_answer": "IP 负责在互联网中转发数据包，而传输层负责端到端的数据传输；TCP 提供可靠的连接服务，保证数据的顺序性和完整性，UDP 则提供无连接的服务，适用于实时应用如视频流和语音通话。两者通过 IP 地址进行通信，并且 TCP 还使用端口号来标识特定的应用程序或进程。",
+            "explanation": "IP 协议处理网络层的功能，确保数据包在网络间的传输；而传输层协议则关注于在源主机与目的主机之间建立可靠的连接（对于 TCP）或者快速无连接的数据传递（对于 UDP）。TCP 和 IP 通过 IP 地址进行通信，并且 TCP 使用端口号来标识特定的应用程序或进程。",
+            "difficulty": "medium",
+            "concentration": "IP协议与传输层协议的区别和联系"
+          },
+          {
+            "question_id": "q_5",
+            "question": "编写一个TCP连接建立过程的三次握手机制的伪代码或简要描述：\n1. 客户端发送SYN（同步序列编号）报文给服务器，请求建立连接。\n2. 服务端收到客户端的SYN报文后回应ACK（确认），同时自己也发送一个SYN报文给客户端。\n3. 客户端收到服务端的SYN/ACK报文后再次回应ACK，表示已经准备好接收数据。此时连接正式建立完成。",
+            "question_type": "coding",
+            "options": {},
+            "correct_answer": "伪代码示例：\nc -> s: SYN\ns -> c: ACK, SYN\nc -> s: ACK",
+            "explanation": "TCP三次握手确保了双方都准备好了进行可靠的数据传输，并且通过交换SYN和ACK报文来同步序列号。",
+            "difficulty": "medium",
+            "concentration": "TCP连接建立过程的三次握手机制"
+          }
+        ],
+        "topic": "TCP/IPの仕組み\n\n[Chapter context: TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。; TCPとIPの役割を理解する; TCP/IPプロトコルの階層構造]",
+        "bridge_text": "TCP/IPの基本的な概念と機能について学んできましたが、次にこれらの知識を確認するためにいくつかの問題に取り組んでみましょう。"
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "これまで学んだ内容を振り返り、理解度をチェックしてみましょう。",
+        "completed": 5,
+        "failed": 0,
+        "kb": "network",
+        "generation_ms": 158412
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784278094.4792464
+    },
+    {
+      "id": "blk_388f490b44",
+      "type": "text",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "focus": "ゼロトラストセキュリティとファイアウォールの役割について説明"
+      },
+      "payload": {
+        "format": "markdown",
+        "body": "### TCP/IPの役割と階層構造\n\nTCP/IPは、インターネット通信において重要な役割を果たすプロトコル群です。TCP（Transmission Control Protocol）は、パケットが届いたことを確認し、必要な場合は再送したり並べ替えたりして確実な配達を行う仕組みです。一方、IP（Internet Protocol）は宛先の管理を行い、データが正しい目的地に届くように道案内します。\n\nTCP/IPは4つの階層構造を持っています。この階層構造により、各プロトコルが特定の役割だけを担当し、効率的に通信を管理できます。\n- **アプリケーション層**：HTTP, DNSなどの上位層プロトコル\n- **トランスポート層**：TCPによる確実なデータ転送\n- **インターネット層**：IPによる宛先の決定と配達\n- **ネットワークインターフェース層**：物理的な通信手段\n\nこの階層構造は、各層が独立して動作できるため、技術の進歩や変更にも柔軟に対応できます。",
+        "role": "explanation",
+        "bridge_text": "TCP/IPプロトコルについて理解した後で、次にはインターネットセキュリティの基本的な側面を調査していきます。"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "そこでTCPは、パケットが届いたことを確認（ACK）し、抜けていれば再送し、順番がずれていれば並べ替える役割を担います。\nまるで、宅配便の「再配達」や「番号順に並べる仕分け作業」のような働きです。\n\nTCP/IPが階層構造になっているのは、それぞれの層が「自分の仕事」だけに集中できるようにするためです。\nIPは道案内、TCPは確実な配達、という役割分担によって、複雑な通信を管理しやすくしています。"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "---\ntitle: TCP/IP\norder: 6\ntags: [tcp, ip, protocol]\nstatus: reviewed\n---\n\n# 6. TCP/IP\n\n## この章のゴール\n\n- TCPが「確実に届ける」ための仕組みであることを理解する\n- TCP/IPが階層構造（積み重ね）になっている理由を説明できる\n\n## ソクラテス式導入\n\nQ. 手紙を10通に分けて送ったとき、途中"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\02_ip.md",
+          "snippet": "一方、インターネットに出るときは、ルーターが「グローバルIP」に変換（NAT）して送り出します。\nこれは、限られたグローバルIPアドレス（IPv4は約43億個しかない）を節約するための仕組みです。\n\nIPv4のアドレス枯渇問題を根本的に解決するために、桁違いに広い空間を持つIPv6が作られましたが、\n既存システムとの互換性のため、現在も両方が併存しています。\n\n## よくある誤解\n\n「グローバルI"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "これまで学んだ「インターネット」「IP」「DNS」「HTTP/HTTPS」「Firewall」「VPN」「Cloud」…\n　これらを組み合わせて、あなた自身のAIサービスを世界に公開するとしたら、\n　どんな構成図になると思いますか？ 一度、自分の言葉で描いてみましょう。\n\n## 図解\n\n```mermaid\ngraph TD\n  U[利用者のブラウザ] -->|HTTPS| DNS[DNS: ドメ"
+        }
+      ],
+      "metadata": {
+        "transition_in": "最後に、ネットワークセキュリティに関する重要な概念を学びます。",
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 8901
+      },
+      "error": "",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784278105.2344167
+    },
+    {
+      "id": "blk_bde738cf9f",
+      "type": "animation",
+      "status": "error",
+      "title": "",
+      "params": {
+        "chapter_title": "TCP/IPの仕組み",
+        "chapter_summary": "TCP/IPプロトコルについて詳しく学び、その役割と階層構造を理解する。",
+        "objectives": [
+          "TCPとIPの役割を理解する",
+          "TCP/IPプロトコルの階層構造"
+        ],
+        "anchors": [
+          {
+            "kind": "kb",
+            "ref": "tcp_ip_protocol",
+            "snippet": "TCPは確実な通信を、IPは宛先の管理を行う。"
+          }
+        ],
+        "quality": "medium",
+        "focus": "TCP/IPプロトコルによるデータ送受信の過程"
+      },
+      "payload": {},
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "視覚的に理解するため、TCP/IPを通じたデータのやり取りを見ていきましょう。",
+        "failure": {
+          "kind": "generator_error",
+          "message": "AnimationGenerator requires the optional math-animator extras. Install with `pip install -e '.[math-animator]'` or `pip install -r requirements/math-animator.txt`.",
+          "retryable": true,
+          "source": "AnimationGenerator"
+        },
+        "generation_ms": 0
+      },
+      "error": "AnimationGenerator requires the optional math-animator extras. Install with `pip install -e '.[math-animator]'` or `pip install -r requirements/math-animator.txt`.",
+      "created_at": 1784277697.9889696,
+      "updated_at": 1784278105.2412555
+    }
+  ],
+  "links": [],
+  "parent_page_id": "",
+  "error": "1/9 blocks failed.",
+  "created_at": 1784277323.3406098,
+  "updated_at": 1784278105.2442536
+}

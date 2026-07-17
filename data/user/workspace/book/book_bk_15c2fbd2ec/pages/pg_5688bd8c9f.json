@@ -1,0 +1,557 @@
+{
+  "id": "pg_5688bd8c9f",
+  "book_id": "bk_15c2fbd2ec",
+  "chapter_id": "ch_f33ad1e5e3",
+  "title": "HTTP Requests and Responses",
+  "learning_objectives": [
+    "Understand the structure of HTTP requests.",
+    "Learn how web pages are served using HTTP."
+  ],
+  "content_type": "theory",
+  "status": "ready",
+  "order": 4,
+  "blocks": [
+    {
+      "id": "blk_d386823ede",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "role": "intro",
+        "target_words": 1000,
+        "focus": "Introduction to HTTP"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "This section introduces the basics of HTTP requests and responses, explaining how web pages are served over a network. We'll cover the structure of an HTTP request, including methods like GET and POST, headers, and status codes in responses.",
+        "subsections": [
+          {
+            "heading": "Understanding HTTP Requests",
+            "role": "core",
+            "focus": "HTTP requests consist of several parts: method (GET/POST), URI, headers, and body. The method specifies the action to be performed on the resource identified by the URI.",
+            "body": "### Understanding HTTP Requests\n\nTo understand how web pages are served over a network, we need to delve into the structure of an HTTP request. An HTTP request consists of several key components: method, URI, headers, and body.\n\nThe **method** specifies the action that needs to be performed on the resource identified by the URI. Common methods include `GET`, used for retrieving data from the server, and `POST`, which is typically employed when submitting a form or uploading data to the server. Other methods like `PUT` (update), `DELETE` (remove), and `PATCH` (modify) are also available but less frequently used.\n\nThe **URI** (Uniform Resource Identifier) is the address of the resource you want to access, such as a web page or file. It includes the scheme (`http://` or `https://`), domain name, port number if necessary, and path to the specific resource on the server.\n\nHeaders provide additional information about the request, including the client's capabilities (e.g., `Accept`, `User-Agent`) and any authentication details needed to access restricted resources. Headers are essential for negotiating content encoding, language preferences, and specifying the type of data being sent or received in the body.\n\nThe **body**, optional for methods like `GET` but required for others such as `POST`, contains the payload that needs to be processed by the server. This could include form data, file uploads, JSON objects, or any other structured information relevant to the request.\n\nUnderstanding these components is crucial because they dictate how requests are constructed and sent from a client (such as your web browser) to the server hosting the resource you wish to access. Each part of an HTTP request plays a specific role in ensuring that data is transmitted accurately and efficiently across the network, enabling seamless communication between clients and servers.\n\nHTTP's standardized structure allows for interoperability among various devices, browsers, and platforms, making it possible for developers to build applications that can communicate effectively regardless of their underlying technology stack.",
+            "target_words": 320
+          },
+          {
+            "heading": "Structure of an HTTP Response",
+            "role": "core",
+            "focus": "An HTTP response includes a status line indicating success or failure, headers providing metadata about the message, and an optional body containing the requested data.",
+            "body": "### Structure of an HTTP Response\n\nAn HTTP response is a message sent from a server to a client, such as a web browser, in response to an HTTP request. The structure of this response includes three main parts: the status line, headers, and an optional body.\n\n#### Status Line\nThe status line begins with an HTTP version number (e.g., `HTTP/1.1`), followed by a numeric status code indicating whether the request was successfully processed (`200 OK`) or if there were any issues (`404 Not Found`). This line succinctly communicates the outcome of the client's request.\n\n#### Headers\nHeaders in an HTTP response provide additional metadata about the message, such as content type, encoding, and caching instructions. They are key-value pairs separated by a colon `:`. For example:\n```\nContent-Type: text/html; charset=UTF-8\nCache-Control: max-age=604800\n```\n\n#### Body\nThe body of an HTTP response contains the actual data requested by the client, such as HTML content for a web page or JSON data from an API endpoint. The presence and size of this section depend on the request type; some requests might not require any payload (e.g., `HEAD` method).\n\nUnderstanding these components is crucial for developers working with HTTP protocols to ensure seamless communication between clients and servers, enabling features like dynamic content delivery and secure transactions over the internet.",
+            "target_words": 340
+          },
+          {
+            "heading": "HTTP in Serving Web Pages",
+            "role": "application",
+            "focus": "When you visit a webpage, your browser sends an HTTP GET request to the server hosting that page. The server responds with an HTTP response containing the requested HTML document.",
+            "body": "### HTTP in Serving Web Pages\n\nWhen you enter a web address into your browser, an HTTP GET request is sent to the server hosting that webpage. This process initiates a conversation between your device and the internet where data is exchanged according to predefined rules set by the Hypertext Transfer Protocol (HTTP).\n\n#### Structure of an HTTP Request\nAn HTTP request consists of several components:\n1. **Method**: Specifies the action to be performed, such as GET for retrieving information or POST for submitting data.\n2. **URL**: Identifies the resource being requested.\n3. **Headers**: Provide additional metadata about the request, including details like client type and preferred language.\n4. **Body (optional)**: Contains any data that needs to be sent with the request, such as form submissions.\n\n#### The Role of HTTP in Web Communication\nHTTP acts as a mediator between your browser and web servers:\n- It ensures compatibility across different browsers and servers through standardized protocols.\n- Allows seamless interaction by defining how requests should be structured and responded to.\n- Facilitates efficient data transfer over the internet, ensuring that resources are delivered accurately and quickly.\n\n#### HTTP Response Structure\nUpon receiving an HTTP request, a server responds with an HTTP response:\n1. **Status Line**: Contains the protocol version used (e.g., HTTP/1.1), followed by a status code indicating success or failure.\n2. **Headers**: Provide information about the response, such as content type and encoding details.\n3. **Body**: Holds the actual data being returned to the client, like HTML documents, images, videos, etc.\n\nUnderstanding how these components work together is crucial for developing web applications that communicate effectively over HTTP. This knowledge enables you to build robust systems capable of handling various types of requests and responses efficiently, improving user experience and system performance.",
+            "target_words": 360
+          }
+        ],
+        "key_takeaway": "HTTP is crucial for web communication, enabling clients and servers to exchange data reliably.",
+        "focus": "Introduction to HTTP",
+        "role": "intro"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "○\n2. b\n3. 解答例（自由回答）: 例えば「学習アプリ」なら、利用者→DNS→HTTPS→Firewall→アプリサーバー→データベース（学習履歴）→外部LLM API（AIチューター応答）という流れになり、管理者用のダッシュボードはVPN経由でのみアクセス可能にする、といった構成が考えられる。\n\n## AI開発ではここで使う\n\n- MCPサーバー・AIエージェント・RAGナレッジベースを組"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "○\n2. c\n3. 解答例: HTTPという共通ルールがあるおかげで、ChromeやSafariなどどのブラウザからでも、Apache/Nginxなどどんなサーバーソフトにアクセスしても、同じ手順でページを取得できる（相互運用性が保たれる）。\n\n## AI開発ではここで使う\n\n- OpenAI APIやAnthropic APIの呼び出しは、すべてHTTPのPOSTリクエストで行われる\n- Fas"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "このルールが世界共通だからこそ、どんなブラウザからでもどんなWebサーバーにもアクセスできるのです。\n\n## よくある誤解\n\n「HTTPはファイルをそのままコピーして送るだけの仕組み」という誤解があります。\n実際には、毎回「メソッド（GET/POSTなど）」「ヘッダー」「ステータスコード」を伴うリクエスト/レスポンスの往復であり、\nファイル転送だけでなく、フォーム送信やAPI呼び出しなど多様なやり"
+        }
+      ],
+      "metadata": {
+        "transition_in": "To understand how web pages are served over the internet, we first need to explore the basics of the Hypertext Transfer Protocol (HTTP).",
+        "subsection_count": 3,
+        "outline_target_words": 1000,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 45704
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262547.798399
+    },
+    {
+      "id": "blk_672dc12bd0",
+      "type": "figure",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "variant": "flowchart",
+        "focus": "HTTP request-response cycle"
+      },
+      "payload": {
+        "render_type": "mermaid",
+        "code": {
+          "language": "mermaid",
+          "content": "flowchart LR\n    Client[Client] -->|HTTP Request| NetworkLayer(Network Layer)\n    NetworkLayer --> WebServer(Web Server)\n    WebServer -->|Process Request| Response(HTTP Response)\n    Response --> NetworkLayer\n    NetworkLayer --> Client"
+        },
+        "description": "A flowchart depicting the HTTP request-response cycle, showing how a client sends an HTTP request to a server and receives an HTTP response.",
+        "chart_type": "flowchart",
+        "bridge_text": "Understanding how HTTP requests and responses work is crucial for grasping the dynamics of web communication. Visualizing this process as an exchange of messages helps clarify the interaction between clients and servers."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "The interaction between a client and server in web communication can be visualized as an exchange of HTTP messages.",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 9843
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262559.9624066
+    },
+    {
+      "id": "blk_24a7a87aae",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "role": "core",
+        "target_words": 1500,
+        "focus": "Structure of HTTP Requests"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "This section delves into the structure of HTTP requests, explaining how web browsers communicate with servers to retrieve and send data. Understanding this process is crucial for grasping how web pages are served over the internet.",
+        "subsections": [
+          {
+            "heading": "HTTP Request Structure",
+            "role": "core",
+            "focus": "An overview of the components that make up an HTTP request, including method, URI, headers, and body.",
+            "body": "### HTTP Request Structure\n\nAn HTTP request is a message sent by a client, typically a web browser, to a server. This message follows a specific structure that includes several key components:\n\n1. **Method**: The method indicates the action the client wants the server to perform on a specified resource. Common methods include `GET` (for retrieving data), `POST` (for submitting data to be processed), and `PUT` or `PATCH` (for updating existing resources).\n\n2. **URI**: The Uniform Resource Identifier (URI) specifies the location of the resource that the client wants to access. For example, in a URL like `https://www.example.com/page`, `/page` is the URI.\n\n3. **Headers**: Headers provide additional information about the request and are used by both clients and servers for various purposes such as authentication, content negotiation, or specifying the expected format of the response. Each header consists of a name followed by its value, separated by a colon (e.g., `Content-Type: application/json`).\n\n4. **Body**: The body contains data that is sent to the server in addition to the URI and headers. This is particularly useful for methods like `POST`, which require sending form data or JSON objects to create new resources on the server.\n\nUnderstanding these components allows developers to craft requests tailored to specific needs, such as fetching a webpage with `GET` or submitting user information via `POST`. Each part of an HTTP request plays a crucial role in ensuring that web applications function correctly and efficiently.",
+            "target_words": 300
+          },
+          {
+            "heading": "Common HTTP Methods",
+            "role": "core",
+            "focus": "Detailed explanation of GET, POST, PUT, DELETE methods in the context of web page requests and form submissions.",
+            "body": "### Common HTTP Methods\n\nWhen interacting with web servers, various HTTP methods are used to specify the type of action a client intends to perform. The most common among these include GET, POST, PUT, and DELETE.\n\n- **GET**: This method is used for retrieving data from the server without making any changes to it. For example, when you click on a URL or submit a search query, your browser sends a GET request to retrieve the requested web page or information.\n  \n  - *Example*: A user clicking on `https://example.com/page` triggers a GET request.\n\n- **POST**: Unlike GET, POST is used for submitting data to be processed by the server. Common use cases include form submissions where sensitive information like passwords and credit card details are sent securely without appearing in the URL.\n  \n  - *Example*: When you submit a login form on `https://example.com/login`, your browser sends a POST request with your username and password.\n\n- **PUT**: PUT requests are used to update or replace existing resources on the server. It is idempotent, meaning that making multiple identical PUT requests has the same effect as making one.\n  \n  - *Example*: If you edit an article in a CMS (Content Management System) and click \"Save\", this typically sends a PUT request with the updated article data.\n\n- **DELETE**: As its name suggests, DELETE is used to remove resources from a server. This method is also idempotent since deleting something that doesn't exist has no effect.\n  \n  - *Example*: A user clicking on a button to delete an account triggers a DELETE request to remove their profile and associated data.\n\nEach HTTP method plays a distinct role in the communication between clients and servers, ensuring efficient and secure handling of web page requests and form submissions. Understanding these methods is essential for developing robust web applications that interact with server-side resources effectively.",
+            "target_words": 350
+          },
+          {
+            "heading": "HTTP Headers Explained",
+            "role": "core",
+            "focus": "Breakdown of various headers used in HTTP requests such as Accept, Content-Type, User-Agent, etc., with examples for each.",
+            "body": "### HTTP Headers Explained\n\nWhen making an HTTP request, headers play a crucial role in conveying metadata about the request and response. They provide essential information such as the type of data being sent, preferred content format, user agent details, and more. Here’s a breakdown of some commonly used headers:\n\n- **Accept**: This header specifies which media types the client can accept from the server. For example:\n  ```\n  Accept: application/json\n  ```\n  This tells the server that the client is expecting JSON data.\n\n- **Content-Type**: Indicates the type of content being sent in the body of the HTTP request or response. Common examples include:\n  - `application/x-www-form-urlencoded` for form submissions.\n  - `multipart/form-data` when sending files through a web form.\n  For instance, to upload an image file using `POST`, you might use:\n  ```\n  Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gWb\n  ```\n\n- **User-Agent**: Identifies the client software making the request. It includes details such as browser name, version, and operating system. A typical User-Agent might look like:\n  ```\n  User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36\n  ```\n\n- **Authorization**: Used to provide authentication information for the server to verify the client’s identity. Commonly seen in `Basic` or `Bearer Token` formats:\n  ```\n  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\n  ```\n\n- **Cache-Control**: Directs how long resources should be cached and under what conditions. This can prevent unnecessary network requests for frequently accessed data:\n  ```\n  Cache-Control: max-age=3600\n  ```\n  Here, the client instructs its cache to retain a copy of the resource for one hour before checking again.\n\nThese headers are just a few examples of how HTTP requests and responses are structured. Each serves a specific purpose in facilitating communication between clients and servers over the internet.",
+            "target_words": 400
+          },
+          {
+            "heading": "Example Request and Response Flow",
+            "role": "example",
+            "focus": "A step-by-step example of a complete HTTP request-response cycle from initiating a web page load to receiving the response.",
+            "body": "### Example Request and Response Flow\n\nWhen you enter a URL in your web browser to load a webpage, an HTTP request is sent from your client device to a server. This process involves several steps, each crucial for ensuring that information is transmitted accurately between devices over the internet.\n\n1. **Initiating the Request (Browser Action)**\n   - The user types `https://www.example.com` into their browser's address bar.\n   - The browser sends a DNS request to translate the domain name (`www.example.com`) into an IP address, such as `93.184.215.34`.\n\n2. **Sending the Request**\n   - Once the IP address is resolved, the browser constructs an HTTP GET request:\n     ```plaintext\n     GET /index.html HTTP/1.1\n     Host: www.example.com\n     User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36\n     Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8\n     ```\n   - The request is sent to the server at `http://93.184.215.34`.\n\n3. **Server Processing and Response**\n   - Upon receiving the HTTP GET request, the server processes it.\n   - If the requested resource (`/index.html`) exists on the server, a response is prepared:\n     ```plaintext\n     HTTP/1.1 200 OK\n     Date: Thu, 08 Jul 2021 15:43:27 GMT\n     Server: Apache/2.4.41 (Ubuntu)\n     Content-Type: text/html; charset=UTF-8\n     Content-Length: 612\n     Connection: close\n\n     <!DOCTYPE html>\n     <html lang=\"en\">\n       ...\n     </html>\n     ```\n   - The server sends back the HTML content of `index.html` to the client.\n\n4. **Receiving and Displaying the Response**\n   - Once the browser receives the HTTP response, it begins parsing the HTML content.\n   - The browser renders the HTML into a visual web page that you see in your browser window.\n\nThis sequence demonstrates how an HTTP request is initiated by the user’s action, processed by the server, and finally displayed to the user. Each part of this cycle adheres to standardized protocols like DNS for name resolution and HTTP/HTTPS for data transmission, ensuring seamless communication across the internet.",
+            "target_words": 350
+          }
+        ],
+        "key_takeaway": "Understanding the structure of HTTP requests is essential for comprehending how data is exchanged between clients and servers on the internet.",
+        "focus": "Structure of HTTP Requests",
+        "role": "core",
+        "bridge_text": "With a clear picture of how HTTP requests and responses flow between clients and servers, we can now explore the detailed structure of an HTTP request."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "○\n2. b\n3. 解答例（自由回答）: 例えば「学習アプリ」なら、利用者→DNS→HTTPS→Firewall→アプリサーバー→データベース（学習履歴）→外部LLM API（AIチューター応答）という流れになり、管理者用のダッシュボードはVPN経由でのみアクセス可能にする、といった構成が考えられる。\n\n## AI開発ではここで使う\n\n- MCPサーバー・AIエージェント・RAGナレッジベースを組"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "○\n2. c\n3. 解答例: HTTPという共通ルールがあるおかげで、ChromeやSafariなどどのブラウザからでも、Apache/Nginxなどどんなサーバーソフトにアクセスしても、同じ手順でページを取得できる（相互運用性が保たれる）。\n\n## AI開発ではここで使う\n\n- OpenAI APIやAnthropic APIの呼び出しは、すべてHTTPのPOSTリクエストで行われる\n- Fas"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "このルールが世界共通だからこそ、どんなブラウザからでもどんなWebサーバーにもアクセスできるのです。\n\n## よくある誤解\n\n「HTTPはファイルをそのままコピーして送るだけの仕組み」という誤解があります。\n実際には、毎回「メソッド（GET/POSTなど）」「ヘッダー」「ステータスコード」を伴うリクエスト/レスポンスの往復であり、\nファイル転送だけでなく、フォーム送信やAPI呼び出しなど多様なやり"
+        }
+      ],
+      "metadata": {
+        "transition_in": "Now that we have a basic understanding of the HTTP cycle, let's dive into the structure of HTTP requests.",
+        "subsection_count": 4,
+        "outline_target_words": 1500,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 67183
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262628.8066611
+    },
+    {
+      "id": "blk_8453b82fb7",
+      "type": "callout",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "variant": "key_idea",
+        "focus": "Key Idea: Headers in HTTP Requests"
+      },
+      "payload": {
+        "variant": "key_idea",
+        "label": "Key Idea",
+        "body": "Key Idea: Every time you load a webpage, your browser sends an HTTP request to a server, which then responds with the requested HTML document and any associated resources.",
+        "bridge_text": "Now that we have covered the basics of making HTTP requests and receiving responses, let's delve into the headers, which play a crucial role in providing additional context and metadata for these communications."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Headers are an essential part of HTTP messages, carrying important information about the request or response.",
+        "generation_ms": 1731
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262632.4117494
+    },
+    {
+      "id": "blk_ee2b2f2a28",
+      "type": "interactive",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "interaction": "guided exercise",
+        "focus": "Building a Basic HTTP Request"
+      },
+      "payload": {
+        "render_type": "html",
+        "code": {
+          "language": "html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>HTTP Request Builder</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            max-width: 100%;\n            box-sizing: border-box;\n            padding: 20px;\n        }\n        .step {\n            display: none;\n            margin-bottom: 40px;\n        }\n        .active {\n            display: block;\n        }\n        .controls {\n            text-align: center;\n        }\n    </style>\n</head>\n<body>\n<div class=\"step active\" id=\"step1\">\n    <h2>Step 1: Choose HTTP Method and URL</h2>\n    <label for=\"method\">HTTP Method:</label>\n    <select name=\"method\" id=\"method\">\n        <option value=\"GET\">GET</option>\n        <option value=\"POST\">POST</option>\n    </select><br><br>\n\n    <label for=\"url\">URL:</label>\n    <input type=\"text\" id=\"url\" placeholder=\"http://example.com\"><br><br>\n\n    <button onclick=\"nextStep()\">Next</button>\n</div>\n\n<div class=\"step\" id=\"step2\">\n    <h2>Step 2: Add Headers and Body (Optional)</h2>\n    <label for=\"header\">Header:</label>\n    <input type=\"text\" id=\"header\"><br><br>\n\n    <label for=\"body\">Body:</label>\n    <textarea rows=\"4\" cols=\"50\" id=\"body\"></textarea><br><br>\n\n    <button onclick=\"sendRequest()\">Send Request</button>\n</div>\n\n<div class=\"step\" id=\"step3\">\n    <h2>Step 3: View Response</h2>\n    <pre id=\"response\"><code></code></pre>\n    \n    <button onclick=\"nextStep()\">Next</button>\n</div>\n\n<div class=\"controls\">\n    <span id=\"steps\"></span>\n</div>\n\n<script>\nlet currentStep = 1;\n\nfunction nextStep() {\n    document.getElementById('step' + currentStep).classList.remove('active');\n    currentStep++;\n    if (currentStep > 3) currentStep = 1;\n    document.getElementById('step' + currentStep).classList.add('active');\n    updateSteps();\n}\n\nfunction sendRequest() {\n    const method = document.getElementById('method').value;\n    const url = document.getElementById('url').value;\n    const header = document.getElementById('header').value || '';\n    const body = document.getElementById('body').value || '';\n\n    fetch(url, {\n        method: method,\n        headers: new Headers({'Content-Type': 'application/json'}),\n        body: JSON.stringify({data: body})\n    })\n    .then(response => response.text())\n    .then(data => document.getElementById('response').innerText = data)\n    .catch(error => console.error('Error:', error));\n}\n\nfunction updateSteps() {\n    const steps = ['Step 1', 'Step 2', 'Step 3'];\n    let html = '';\n    for (let i = 0; i < steps.length; i++) {\n        if (i + 1 === currentStep) html += `<span class=\"active\">${steps[i]}</span>`;\n        else html += `<span onclick=\"nextStep()\">${steps[i]}</span>`;\n    }\n    document.getElementById('steps').innerHTML = html;\n}\n\nupdateSteps();\n</script>\n</body>\n</html>"
+        },
+        "description": "A guided exercise HTML page for the chapter 'HTTP Requests and Responses', focusing on building a basic HTTP request. The page should allow learners to manipulate state, drag/click controls, or step through a demo.",
+        "chart_type": "walkthrough",
+        "bridge_text": "Now that we've covered the basics of HTTP requests and responses, let's dive into constructing a simple GET request to see how it works in practice."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Let's construct a simple HTTP GET request to understand its components better.",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 31520
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262665.7087703
+    },
+    {
+      "id": "blk_830b59a1ef",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "role": "core",
+        "target_words": 1200,
+        "focus": "Serving Web Pages via HTTP Responses"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "This section delves into how web pages are served via HTTP responses, explaining the structure and components involved in this process.",
+        "subsections": [
+          {
+            "heading": "Understanding HTTP Responses",
+            "role": "core",
+            "focus": "HTTP responses include headers and a status code that indicate whether the request was successful or not.",
+            "body": "### Understanding HTTP Responses\n\nHTTP responses are more than just a simple file transfer; they include headers and a status code that provide information about whether the request was successful or not. The response structure is crucial for web pages to load correctly on any browser from any server, thanks to the universal rules of HTTP.\n\nWhen a client sends an HTTP request, such as a `GET` method to fetch data, the server responds with an HTTP response that includes several key components:\n\n- **Status Code**: This three-digit code indicates whether the request was successful or if there were issues. Common status codes include 200 OK (request succeeded), 404 Not Found (requested resource does not exist), and 500 Internal Server Error (server encountered an unexpected condition).\n\n- **Headers**: Headers provide additional information about both the message and the sender. They can inform the client of content type, encoding, server software, or caching directives.\n\n- **Body**: The body contains the actual data being transferred, such as HTML code for a web page, JSON objects from API calls, or binary files like images or videos.\n\nUnderstanding these components helps developers troubleshoot issues and optimize their applications. For instance, if a status code indicates an error, headers might offer clues about what went wrong. Similarly, knowing how to set proper content types in headers ensures that browsers render web pages correctly.\n\nIn summary, HTTP responses are structured messages that enable seamless communication between clients and servers, forming the backbone of web interactions.",
+            "target_words": 300
+          },
+          {
+            "heading": "Components of an HTTP Response",
+            "role": "example",
+            "focus": "An example of an HTTP response showing its components such as status line, headers, and message body.",
+            "body": "### Components of an HTTP Response\n\nConsider a scenario where a user clicks on a link to access a webpage. The browser sends an HTTP request for this resource, and in response, the web server delivers an HTTP response that includes several key components: the status line, headers, and message body.\n\nHere is an example of what an HTTP response might look like:\n\n- **Status Line:** This line specifies the protocol version, status code, and reason phrase. For a successful request to retrieve a page (HTTP GET method), it would typically be `HTTP/1.1 200 OK`.\n\n- **Headers:** These are key-value pairs that provide metadata about the response. Common headers include:\n  - `Content-Type`: Specifies the media type of the document, such as `text/html` for HTML pages.\n  - `Content-Length`: Indicates the size of the message body in bytes.\n  - `Server`: Identifies the server software used to handle the request.\n\n- **Message Body:** This is where the actual content requested by the client resides. For an HTML page, this would be the raw HTML code that gets rendered by the browser into a visible webpage.\n\nFor instance, if you were to inspect the HTTP response headers for a typical web page load, they might look like this:\n\n```\nHTTP/1.1 200 OK\nDate: Wed, 6 Jan 2023 09:00:00 GMT\nServer: Apache/2.4.5 (Unix)\nContent-Type: text/html; charset=UTF-8\nContent-Length: 7145\nConnection: close\n```\n\nThe message body would then contain the HTML content that corresponds to the URL requested by the user.\n\nUnderstanding these components is crucial for developing web applications and APIs, as it clarifies how data flows between a client and server in the context of HTTP communications.",
+            "target_words": 280
+          },
+          {
+            "heading": "HTTP Status Codes Explained",
+            "role": "core",
+            "focus": "Different types of HTTP status codes and what they signify in the context of web page serving.",
+            "body": "### HTTP Status Codes Explained\n\nHTTP status codes are crucial for understanding the outcome of an HTTP request. They provide information about whether a web page or resource was successfully retrieved, if there were errors in processing the request, or if the requested content does not exist. These codes fall into several categories, each with its own set of meanings and implications.\n\n#### Informational Responses (100-199)\n\nInformational responses are primarily used to indicate that a server has received and is continuing to process a client's request. For example:\n\n- **100 Continue**: The initial part of the request was successfully received, and the client should continue sending the rest.\n- **101 Switching Protocols**: The client has requested a change in protocol (e.g., from HTTP/1.1 to WebSocket), and the server is acknowledging this.\n\n#### Successful Responses (200-299)\n\nSuccessful responses indicate that the request was processed successfully, and the status code 200 OK is the most common:\n\n- **200 OK**: The request has succeeded, and the requested information is in the message body.\n- **201 Created**: A new resource has been created as a result of performing a POST or PUT operation.\n\n#### Redirection Messages (300-399)\n\nRedirection messages inform clients that further action needs to be taken to complete the request:\n\n- **301 Moved Permanently**: The requested resource has been permanently moved to another location.\n- **302 Found**: Similar to 301, but indicates a temporary redirect.\n\n#### Client Error Responses (400-499)\n\nClient error responses indicate that something is wrong with the client's request:\n\n- **400 Bad Request**: The server cannot process the request due to an apparent client error.\n- **404 Not Found**: The requested resource could not be found on the server.\n\n#### Server Error Responses (500-599)\n\nServer error responses indicate that something is wrong with the server:\n\n- **500 Internal Server Error**: A generic error message indicating a problem with the server.\n- **503 Service Unavailable**: The server cannot handle the request due to temporary issues.\n\nUnderstanding these status codes helps in debugging web applications, improving user experience, and ensuring smooth communication between clients and servers. For example, if a client receives a 404 Not Found response while trying to access a webpage, it indicates that either the URL is incorrect or the resource has been removed from the server without proper redirection.\n\nIn summary, HTTP status codes serve as essential feedback mechanisms for both developers and users, providing clear indications of what happened when a web page was requested. This knowledge allows for better troubleshooting and development practices in web technologies.",
+            "target_words": 360
+          }
+        ],
+        "key_takeaway": "Understanding how HTTP responses work is crucial for comprehending the mechanics behind web page delivery.",
+        "focus": "Serving Web Pages via HTTP Responses",
+        "role": "core",
+        "bridge_text": "Once you've sent an HTTP request to a server, it processes your request and sends back a response containing the requested information in a specific format."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "このルールが世界共通だからこそ、どんなブラウザからでもどんなWebサーバーにもアクセスできるのです。\n\n## よくある誤解\n\n「HTTPはファイルをそのままコピーして送るだけの仕組み」という誤解があります。\n実際には、毎回「メソッド（GET/POSTなど）」「ヘッダー」「ステータスコード」を伴うリクエスト/レスポンスの往復であり、\nファイル転送だけでなく、フォーム送信やAPI呼び出しなど多様なやり"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "○\n2. b\n3. 解答例（自由回答）: 例えば「学習アプリ」なら、利用者→DNS→HTTPS→Firewall→アプリサーバー→データベース（学習履歴）→外部LLM API（AIチューター応答）という流れになり、管理者用のダッシュボードはVPN経由でのみアクセス可能にする、といった構成が考えられる。\n\n## AI開発ではここで使う\n\n- MCPサーバー・AIエージェント・RAGナレッジベースを組"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "○\n2. c\n3. 解答例: HTTPという共通ルールがあるおかげで、ChromeやSafariなどどのブラウザからでも、Apache/Nginxなどどんなサーバーソフトにアクセスしても、同じ手順でページを取得できる（相互運用性が保たれる）。\n\n## AI開発ではここで使う\n\n- OpenAI APIやAnthropic APIの呼び出しは、すべてHTTPのPOSTリクエストで行われる\n- Fas"
+        }
+      ],
+      "metadata": {
+        "transition_in": "After sending an HTTP request, the server responds with data in a structured format.",
+        "subsection_count": 3,
+        "outline_target_words": 1200,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 49164
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262716.5694091
+    },
+    {
+      "id": "blk_1eff8ddd0c",
+      "type": "figure",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "variant": "illustration",
+        "focus": "Structure of an HTML document"
+      },
+      "payload": {
+        "render_type": "svg",
+        "code": {
+          "language": "svg",
+          "content": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='40 10 160 500'><defs><marker id='arrow' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M2 1L8 5L2 9' fill='none' stroke='context-stroke' stroke-width='1.5'/></marker></defs><g class='c-teal'><rect x='40' y='30' width='160' height='500' rx='8' ry='8'/><text x='120' y='70' text-anchor='middle' dy='.3em'>HTML Document</text></g><g class='c-amber'><rect x='60' y='90' width='120' height='50' rx='4' ry='4'/><text x='90' y='120' text-anchor='middle'>head</text></g><g class='c-blue'><rect x='70' y='130' width='80' height='30' rx='4' ry='4'/><text x='95' y='160' text-anchor='middle'>title</text></g><g class='c-amber'><rect x='70' y='200' width='80' height='30' rx='4' ry='4'/><text x='95' y='230' text-anchor='middle'>meta tags</text></g><g class='c-amber'><rect x='70' y='160' width='80' height='30' rx='4' ry='4'/><text x='95' y='190' text-anchor='middle'>link to CSS</text></g><g class='c-amber'><rect x='70' y='260' width='80' height='30' rx='4' ry='4'/><text x='95' y='290' text-anchor='middle'>link to JS</text></g><g class='c-teal'><rect x='60' y='310' width='120' height='180' rx='4' ry='4'/><text x='90' y='350' text-anchor='middle'>body</text></g><g class='c-coral'><rect x='75' y='360' width='60' height='30' rx='4' ry='4'/><text x='90' y='390' text-anchor='middle'>div</text></g><g class='c-red'><rect x='85' y='420' width='30' height='15' rx='2' ry='2'/><text x='97.5' y='440' text-anchor='middle'>script</text></g><g class='c-purple'><line x1='68' y1='130' x2='68' y2='160' stroke-width='2' marker-end='url(#arrow)'/><line x1='75' y1='190' x2='75' y2='230' stroke-width='2' marker-end='url(#arrow)'/><line x1='85' y1='260' x2='85' y2='290' stroke-width='2' marker-end='url(#arrow)'/><line x1='70' y1='310' x2='70' y2='410' stroke-width='2' marker-end='url(#arrow)'/></g></svg>"
+        },
+        "description": "An illustration focusing on the structure of an HTML document, highlighting key components such as head, body, title, meta tags, links to CSS/JS files, and a simple div element to help learners understand how web pages are structured.",
+        "chart_type": "",
+        "bridge_text": "Now that we understand how data is requested and transmitted over the internet using HTTP, let's explore the format of the content typically delivered in these responses: HTML."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "The content served by web servers is often formatted as HTML, which defines the structure and presentation of a webpage.",
+        "review_changed": true,
+        "review_notes": "Wrapped all elements in a single <svg> with xmlns and viewBox attributes.",
+        "generation_ms": 68045
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262786.4796102
+    },
+    {
+      "id": "blk_01723d1be0",
+      "type": "quiz",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "num_questions": 5,
+        "difficulty": "mixed",
+        "focus": "Understanding HTTP Requests and Responses"
+      },
+      "payload": {
+        "questions": [
+          {
+            "question_id": "q_1",
+            "question": "Which of the following are components of an HTTP request message?\nA) Method, URI, Protocol Version\nB) Cookies, Cache-Control, Content-Type\nC) Status Code, Reason Phrase, Headers\nD) Host, Accept-Language, User-Agent",
+            "question_type": "choice",
+            "options": {
+              "A": "Method, URI, Protocol Version",
+              "B": "Cookies, Cache-Control, Content-Type",
+              "C": "Status Code, Reason Phrase, Headers",
+              "D": "Host, Accept-Language, User-Agent"
+            },
+            "correct_answer": "A",
+            "explanation": "The correct answer is A. An HTTP request message includes the method (such as GET or POST), URI (Uniform Resource Identifier) specifying the resource being requested, and protocol version indicating which version of HTTP is used.",
+            "difficulty": "medium",
+            "concentration": "Identify the components of an HTTP request message."
+          },
+          {
+            "question_id": "q_2",
+            "question": "Is a web page served over HTTPS by default?",
+            "question_type": "concept",
+            "options": {},
+            "correct_answer": "false",
+            "explanation": "Web pages are not typically served over HTTPS by default unless the website explicitly enables and configures it.",
+            "difficulty": "medium",
+            "concentration": "Determine if a web page is served over HTTPS by default."
+          },
+          {
+            "question_id": "q_3",
+            "question": "Explain the purpose of HTTP headers in request and response messages.",
+            "question_type": "short_answer",
+            "options": {},
+            "correct_answer": "HTTP headers provide metadata about the request or response, such as specifying the type of data being transmitted (Content-Type), indicating whether a cached copy is acceptable (Cache-Control), setting security parameters like authentication credentials (Authorization), and more. They help in negotiating the communication between client and server.",
+            "explanation": "HTTP headers are essential for conveying additional information about the request or response beyond just the body content, such as specifying data types, caching preferences, security settings, and other control mechanisms.",
+            "difficulty": "medium",
+            "concentration": "Explain the purpose of HTTP headers in request and response messages."
+          },
+          {
+            "question_id": "q_4",
+            "question": "The ____ method is used to retrieve a resource from a server.",
+            "question_type": "fill_in_blank",
+            "options": {},
+            "correct_answer": "GET",
+            "explanation": "The GET method in HTTP requests is specifically designed for retrieving resources from the server. It is the most common and basic request type.",
+            "difficulty": "medium",
+            "concentration": "Fill in the blank: The ___ method is used to retrieve a resource from a server."
+          },
+          {
+            "question_id": "q_5",
+            "question": "How does a web browser interact with a web server using HTTP? Describe the process in detail.",
+            "question_type": "written",
+            "options": {},
+            "correct_answer": "When a user enters a URL or clicks on a link, the web browser sends an HTTP request to the specified web server. The request includes information such as the method (e.g., GET), URI, and protocol version. The server responds with an HTTP response containing status code, headers, and the requested resource if appropriate. This exchange allows for the retrieval of web pages and resources over the internet.",
+            "explanation": "The interaction involves sending a structured request from the client to the server and receiving a corresponding response that enables the delivery of web content.",
+            "difficulty": "medium",
+            "concentration": "Describe how a web browser interacts with a web server using HTTP."
+          }
+        ],
+        "topic": "HTTP Requests and Responses\n\n[Chapter context: This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.; Understand the structure of HTTP requests.; Learn how web pages are served using HTTP.]",
+        "bridge_text": "Now that we've explored how HTTP requests and responses work, it’s time to put this knowledge into practice. Let's see if you can apply what you’ve learned by answering a few interactive questions."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Now let's test your understanding with some interactive questions on HTTP requests and responses.",
+        "completed": 5,
+        "failed": 0,
+        "kb": "network",
+        "generation_ms": 128448
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262917.1267676
+    },
+    {
+      "id": "blk_e578e7ec61",
+      "type": "text",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "HTTP Requests and Responses",
+        "chapter_summary": "This chapter explains the basics of HTTP requests and responses, focusing on how web pages are served.",
+        "objectives": [
+          "Understand the structure of HTTP requests.",
+          "Learn how web pages are served using HTTP."
+        ],
+        "anchors": [],
+        "focus": "Summary of Key Points"
+      },
+      "payload": {
+        "format": "markdown",
+        "body": "### Understanding HTTP Requests and Responses\n\nWhen you visit a webpage, your browser sends an **HTTP request** to the server hosting that page. This request includes several components:\n\n- **Method**: Specifies what action should be performed (e.g., `GET` for fetching data or `POST` for submitting data).\n- **Headers**: Provide additional information about the request such as the type of content being requested and accepted.\n- **Body** (optional): Contains data to be sent to the server, often used with methods like `POST`.\n\nThe web server responds with an **HTTP response**, which includes:\n\n- **Status Code**: Indicates whether the request was successful or not. Common codes include 200 OK, 404 Not Found, and 500 Internal Server Error.\n- **Headers**: Provide metadata about the response like content type and size.\n- **Body**: Contains the actual data requested, such as HTML for a webpage.\n\nHTTP ensures that any browser can communicate with any server using these standardized rules. This interoperability means you can access web pages seamlessly regardless of your device or software preferences.",
+        "role": "explanation",
+        "bridge_text": "Now that you have tested your understanding of HTTP requests and responses through the quiz, let's summarize the essential points covered in this chapter."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "このルールが世界共通だからこそ、どんなブラウザからでもどんなWebサーバーにもアクセスできるのです。\n\n## よくある誤解\n\n「HTTPはファイルをそのままコピーして送るだけの仕組み」という誤解があります。\n実際には、毎回「メソッド（GET/POSTなど）」「ヘッダー」「ステータスコード」を伴うリクエスト/レスポンスの往復であり、\nファイル転送だけでなく、フォーム送信やAPI呼び出しなど多様なやり"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\06_tcp.md",
+          "snippet": "IPの主な役割はどれか。\n   a. 暗号化\n   b. 宛先の管理（住所の割り当て）\n   c. パケットの再送\n   d. 名前解決\n\n**記述問題**\n3. TCP/IPが階層構造になっているメリットを説明せよ。\n\n## 解答例\n\n1. ○\n2. b\n3. 解答例: 各層が「自分の仕事」だけに集中できるため、たとえば物理的な配線をWi-Fiから光回線に変えても、上位のTCPやHTTPの仕組み"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\17_network_design.md",
+          "snippet": "○\n2. b\n3. 解答例（自由回答）: 例えば「学習アプリ」なら、利用者→DNS→HTTPS→Firewall→アプリサーバー→データベース（学習履歴）→外部LLM API（AIチューター応答）という流れになり、管理者用のダッシュボードはVPN経由でのみアクセス可能にする、といった構成が考えられる。\n\n## AI開発ではここで使う\n\n- MCPサーバー・AIエージェント・RAGナレッジベースを組"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\04_http.md",
+          "snippet": "○\n2. c\n3. 解答例: HTTPという共通ルールがあるおかげで、ChromeやSafariなどどのブラウザからでも、Apache/Nginxなどどんなサーバーソフトにアクセスしても、同じ手順でページを取得できる（相互運用性が保たれる）。\n\n## AI開発ではここで使う\n\n- OpenAI APIやAnthropic APIの呼び出しは、すべてHTTPのPOSTリクエストで行われる\n- Fas"
+        }
+      ],
+      "metadata": {
+        "transition_in": "To conclude our exploration of HTTP, here are the key concepts we've covered in this chapter.",
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 8138
+      },
+      "error": "",
+      "created_at": 1784262502.0859828,
+      "updated_at": 1784262926.877111
+    }
+  ],
+  "links": [],
+  "parent_page_id": "",
+  "error": "",
+  "created_at": 1784261359.375245,
+  "updated_at": 1784262926.8834293
+}

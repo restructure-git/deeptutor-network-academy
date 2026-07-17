@@ -1,0 +1,27 @@
+{
+  "id": "bk_c1ec71bbb0",
+  "title": "ネットワークの基礎：AI開発とMCP開発への応用",
+  "description": "この本は、ネットワーク技術を理解し、その知識を使ってAIやMCPプロジェクトに活かすための入門書です。",
+  "status": "compiling",
+  "proposal": {
+    "title": "ネットワークの基礎：AI開発とMCP開発への応用",
+    "description": "この本は、ネットワーク技術を理解し、その知識を使ってAIやMCPプロジェクトに活かすための入門書です。",
+    "scope": "本書はネットワーク理論の基本概念から始め、それらがAIとMCP開発における実践的な応用についても解説します。しかし、ハードウェアの詳細な仕様やネットワーク設計の高度なトピックには触れません。",
+    "target_level": "introductory",
+    "estimated_chapters": 5,
+    "rationale": "基礎から学びつつ、すぐに応用できる内容を含むため、適切なバランスを取る5章にまとめました。"
+  },
+  "knowledge_bases": [
+    "network"
+  ],
+  "language": "ja",
+  "page_count": 6,
+  "chapter_count": 5,
+  "created_at": 1784277150.5737035,
+  "updated_at": 1784277150.5737035,
+  "metadata": {},
+  "kb_fingerprints": {
+    "network": "b527d8ac2a5b2c77a3f6fda8c386c729bda0af664a810a2f46c70e49a8d671ca"
+  },
+  "stale_page_ids": []
+}

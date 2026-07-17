@@ -1,0 +1,496 @@
+{
+  "id": "pg_031b137db6",
+  "book_id": "bk_15c2fbd2ec",
+  "chapter_id": "ch_94b6aede93",
+  "title": "Zero-Trust Security Model",
+  "learning_objectives": [
+    "Understand the principles behind zero-trust.",
+    "Learn how it differs from traditional approaches."
+  ],
+  "content_type": "theory",
+  "status": "partial",
+  "order": 1,
+  "blocks": [
+    {
+      "id": "blk_78601b8119",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "role": "intro",
+        "target_words": 1000,
+        "focus": "Introduction to Zero-Trust Security Model"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "This section introduces the Zero-Trust Security Model, a modern approach that challenges traditional security assumptions. Unlike the conventional belief of 'inside is safe, outside is dangerous', zero-trust operates under the principle of 'never trust, always verify'.",
+        "subsections": [
+          {
+            "heading": "Principles of Zero-Trust Security",
+            "role": "core",
+            "focus": "Explains the core principles behind zero-trust security and why it's necessary.",
+            "body": "### Principles of Zero-Trusted Security\n\nThe Zero-Trust Security Model is built on several fundamental principles designed to ensure that no user or device can be trusted implicitly, regardless of their location within a network. At its core, zero-trust enforces strict verification and authentication for every access request, eliminating the assumption that anything inside an organization's perimeter is inherently safe.\n\n1. **Least Privilege Access**: This principle dictates that users should only have access to what they absolutely need to perform their duties. By restricting permissions to the bare minimum required, organizations minimize the potential damage from compromised accounts or malicious insiders.\n2. **Verify Explicitly**: Every request for access—be it a user logging in or a device connecting to a network—is verified against strict criteria and policies. This includes multi-factor authentication (MFA) and continuous monitoring of user behavior and device status.\n3. **Assume Breach**: Zero-trust operates under the assumption that breaches are inevitable, thus focusing on minimizing their impact rather than preventing them entirely. By segmenting networks and limiting lateral movement within a system, potential damage is contained.\n4. **Automate Security**: To manage the complexity of verifying every access request efficiently, automation plays a crucial role in zero-trust security. Automated tools can continuously monitor for anomalies and enforce policies without human intervention.\n\nThese principles collectively address the limitations of traditional security models, which often rely heavily on perimeter defenses that assume anything within the network boundary is trusted by default. As modern threats evolve to exploit these assumptions, adopting a zero-trust approach becomes increasingly critical for safeguarding digital assets in an interconnected world.",
+            "target_words": 300
+          },
+          {
+            "heading": "Comparison with Traditional Security Models",
+            "role": "comparison",
+            "focus": "Compares zero-trust security model to traditional approaches, highlighting their differences and advantages.",
+            "body": "### Comparison with Traditional Security Models\n\nZero-Trust Security Model stands in stark contrast to conventional security models which traditionally operated under the assumption that anything inside an organization’s network perimeter was inherently trusted. This approach is encapsulated by the phrase, “inside is safe, outside is dangerous.” However, this model has proven insufficient in today's interconnected digital landscape, where threats can originate from within as well as without.\n\nIn contrast, zero-trust operates on the principle of \"never trust, always verify.\" Every access request, whether originating from inside or outside the network perimeter, must be rigorously authenticated and authorized before granting any level of access. This means that no user or device is automatically trusted based solely on their location or network connection status.\n\n#### Key Differences\n\n- **Trust Assumptions**: Traditional models assume trust within an established network boundary, whereas zero-trust does not make such assumptions about the integrity of internal networks.\n  \n- **Authentication and Authorization**: In traditional security frameworks, once a user is authenticated to enter a trusted zone (like a corporate LAN), further authentication checks are often minimal or non-existent. Zero-trust mandates continuous verification for every access attempt, regardless of whether it comes from inside or outside the network.\n\n- **Network Boundaries**: Traditional models rely heavily on firewalls and other perimeter security measures to protect against external threats while assuming internal systems are secure. The zero-trust model eliminates this notion by treating all requests as potential threats.\n\n#### Advantages\n\nThe shift towards a zero-trust framework offers several significant advantages over traditional approaches:\n\n- **Enhanced Security Posture**: By eliminating the implicit trust given to insiders, organizations can better protect sensitive data and critical systems from both internal and external threats.\n  \n- **Compliance with Regulatory Requirements**: Zero-trust principles align well with stringent regulatory standards such as HIPAA (Health Insurance Portability and Accountability Act) and GDPR (General Data Protection Regulation), which mandate strict controls over data access.\n\n- **Scalability and Flexibility**: As businesses increasingly adopt cloud services and remote work models, zero-trust architectures provide a scalable solution that ensures security regardless of the physical location or device used to connect.\n\nIn summary, while traditional security models rely on outdated assumptions about trust within network boundaries, zero-trust represents a paradigm shift towards comprehensive verification and strict access controls. This modern approach not only enhances overall cybersecurity but also adapts more effectively to evolving technological landscapes.",
+            "target_words": 320
+          },
+          {
+            "heading": "Zero-Trust in Action: Case Study of Ransomware Attacks",
+            "role": "application",
+            "focus": "Illustrates how zero-trust can mitigate the risks posed by ransomware attacks, emphasizing its effectiveness over traditional security measures.",
+            "body": "### Zero-Trust in Action: Case Study of Ransomware Attacks\n\nRansomware attacks have become increasingly sophisticated and prevalent, targeting organizations across various industries. Traditional perimeter-based security models often fall short because they assume that everything inside the network boundary is safe. However, this assumption can be easily exploited by internal threats or advanced persistent threats (APTs) that bypass external defenses.\n\nIn contrast, a zero-trust architecture treats all access requests as suspicious until verified through strict authentication and authorization checks. This approach ensures continuous verification of every user, device, and service attempting to connect to the network, regardless of its location within or outside the organization's infrastructure.\n\nConsider a hypothetical scenario where an organization implements a zero-trust model after suffering from a ransomware attack. Initially, traditional security measures such as firewalls and antivirus software failed to prevent malicious insiders or external attackers from deploying ransomware across the network. Once the zero-trust framework is adopted, every data access request must pass through multi-factor authentication (MFA), least privilege access controls, and micro-segmentation of network resources.\n\nThese stringent verification processes significantly reduce the attack surface by limiting lateral movement within the network and preventing unauthorized access to sensitive information. Should a ransomware infection occur despite these precautions, zero-trust policies can contain it more effectively than conventional methods would, thereby mitigating potential damage and recovery time.\n\nIn summary, while traditional security models struggle with evolving cyber threats like ransomware attacks, adopting a zero-trust approach provides enhanced protection through continuous verification of all access attempts. This case study underscores the importance of embracing modern security paradigms to safeguard against sophisticated threats in today's digital landscape.",
+            "target_words": 340
+          }
+        ],
+        "key_takeaway": "Zero-Trust Security Model shifts the paradigm from 'trust but verify' to 'never trust, always verify', enhancing security posture against modern threats.",
+        "focus": "Introduction to Zero-Trust Security Model",
+        "role": "intro"
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+          "snippet": "---\ntitle: Zero Trust（ゼロトラスト）\norder: 15\ntags: [zero-trust, security]\nstatus: reviewed\n---\n\n# 15. Zero Trust（ゼロトラスト）\n\n## この章のゴール\n\n- 「社内は安全、社外は危険」という従来の考え方の限界を理解する\n- ゼロトラストの基本原則「誰も信用しない」を説明できる\n\n## ソクラテス"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "---\ntitle: ランサムウェア\norder: 16\ntags: [ransomware, security, incident]\nstatus: reviewed\n---\n\n# 16. ランサムウェア\n\n## この章のゴール\n\n- ランサムウェアの基本的な攻撃の流れを理解する\n- なぜファイアウォール・VPN・ゼロトラストが防御に関わるのかを説明できる\n\n## ソクラテス式導入\n\nQ. もし"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "解答例（自由回答）: VPN機器の脆弱性が放置されていたことが侵入経路として報じられる事例では「VPN」、内部で被害が全社に広がった事例では「境界型防御の限界＝ゼロトラストの必要性」が関係していると考えられる、など。\n\n## AI開発ではここで使う\n\n- AIエージェントに強い権限（ファイル削除・外部送信など）を無制限に与えることは、ランサムウェア同様のリスクを生む\n- MCPツールの権限設計は「"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "脆弱性のあるVPN機器\n   b. フィッシングメールの添付ファイル\n   c. 適切に設定されたファイアウォール\n   d. 放置されたソフトウェアの脆弱性\n\n**記述問題**\n3. 実際のニュース事例（システム障害・情報漏洩など）を1つ思い浮かべ、\n   ファイアウォール・VPN・ゼロトラストのどれが関係していそうか自分の考えを述べよ。\n\n## 解答例\n\n1. ×（身代金を要求する悪意あるソフ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\05_https.md",
+          "snippet": "---\ntitle: HTTPS\norder: 5\ntags: [https, security]\nstatus: reviewed\n---\n\n# 5. HTTPS\n\n## この章のゴール\n\n- HTTPとHTTPSの違いを「暗号化」の観点で説明できる\n- なぜ銀行やログインページでHTTPSが必須なのかを説明できる\n\n## ソクラテス式導入\n\nQ. HTTPとHTTPSは何が違う？\n　まず質問で"
+        }
+      ],
+      "metadata": {
+        "transition_in": "In this chapter, we will explore the fundamental principles of zero-trust security and why it is becoming a preferred approach for modern network architectures.",
+        "subsection_count": 3,
+        "outline_target_words": 1000,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 47610
+      },
+      "error": "",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261429.130562
+    },
+    {
+      "id": "blk_ed634be473",
+      "type": "figure",
+      "status": "error",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "variant": "mindmap",
+        "focus": "Zero-Trust Security Model Overview"
+      },
+      "payload": {},
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "To better understand the concept, let's take a look at an overview of the zero-trust security model.",
+        "failure": {
+          "kind": "generator_error",
+          "message": "figure generation failed: 1 validation error for VisualizationAnalysis\nvisual_genre\n  Input should be '', 'flowchart', 'structural', 'illustrative', 'chart', 'stepper', 'interactive', 'mockup' or 'art' [type=literal_error, input_value='mindmap', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/literal_error",
+          "retryable": true,
+          "source": "FigureGenerator"
+        },
+        "generation_ms": 7724
+      },
+      "error": "figure generation failed: 1 validation error for VisualizationAnalysis\nvisual_genre\n  Input should be '', 'flowchart', 'structural', 'illustrative', 'chart', 'stepper', 'interactive', 'mockup' or 'art' [type=literal_error, input_value='mindmap', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/literal_error",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261436.8609426
+    },
+    {
+      "id": "blk_5ed0142fea",
+      "type": "section",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "role": "core",
+        "target_words": 1500,
+        "focus": "Principles of Zero-Trust Security"
+      },
+      "payload": {
+        "format": "section",
+        "intro": "Zero-trust security model challenges traditional assumptions that everything inside a corporate network is inherently safe. It emphasizes continuous verification of every access attempt, regardless of location or user identity.",
+        "subsections": [
+          {
+            "heading": "Principles of Zero-Trust Security",
+            "role": "core",
+            "focus": "Explains the core principles of zero-trust security and why it's necessary in today’s digital landscape.",
+            "body": "### Core Principles of Zero-Trust Security\n\nZero-trust security operates on several foundational principles that ensure robust protection against internal and external threats. The model rejects the traditional notion of a secure perimeter inside which all users and devices are trusted by default, advocating instead for continuous verification of every access request.\n\n#### Least Privilege Access\nThe principle of least privilege dictates that each user or system should have only the minimum level of access necessary to perform their job functions. This minimizes the risk associated with compromised accounts or systems, ensuring that even if a breach occurs, its impact is limited.\n\n#### Microsegmentation\nMicrosegmentation involves dividing an organization’s network into small segments and applying security policies within each segment independently. This approach isolates potential threats and limits lateral movement of attackers across the network.\n\n#### Continuous Monitoring and Verification\nUnlike static authentication methods, zero-trust mandates ongoing monitoring and re-authentication of users and devices at every step. By continuously verifying identities and assessing risk levels in real-time, organizations can detect anomalies and prevent unauthorized access more effectively.\n\n#### Multi-Factor Authentication (MFA)\nTo enhance security further, zero-trust environments typically implement multi-factor authentication for all access points. This means that users must provide multiple forms of identification before gaining entry to systems or data resources.\n\nThese principles collectively ensure a secure environment where trust is not automatically granted and is continually evaluated based on the context of each request. As digital landscapes evolve, embracing these concepts becomes increasingly critical for safeguarding sensitive information and maintaining operational integrity.",
+            "target_words": 300
+          },
+          {
+            "heading": "Comparison with Traditional Security Models",
+            "role": "comparison",
+            "focus": "Compares zero-trust to traditional perimeter-based approaches, highlighting the limitations of the latter.",
+            "body": "### Comparison with Traditional Security Models\n\nThe zero-trust security model contrasts sharply with traditional perimeter-based approaches. In a conventional setup, once an entity passes through the network's external defenses, it is granted unrestricted access to internal resources based on the assumption that anything inside the corporate firewall is safe. This paradigm has several limitations:\n\n- **Inadequate Internal Security:** Traditional models fail to provide robust security for assets within the perimeter, assuming all insider threats are benign.\n- **Lack of Granularity in Access Control:** Once authenticated, users often gain broad access rights without further verification, leading to potential misuse or accidental data breaches.\n\nZero-trust addresses these shortcomings by enforcing strict identity verification and least privilege principles. It requires continuous authentication and authorization for every resource request, regardless of the user's location or network position. This approach enhances security posture by treating all entities equally, whether inside or outside the corporate network, thus mitigating both external and internal threats effectively.\n\nIn summary, while traditional models rely on a single layer of protection at the perimeter, zero-trust implements multi-layered defenses throughout the entire environment, ensuring comprehensive security without compromising usability.",
+            "target_words": 280
+          },
+          {
+            "heading": "Implementation Challenges and Solutions",
+            "role": "application",
+            "focus": "Discusses common challenges in implementing a zero-trust model and strategies for overcoming them.",
+            "body": "### Implementation Challenges and Solutions\n\nTransitioning to a zero-trust security model presents several hurdles that organizations must navigate. These challenges include technical complexities, operational changes, and cultural shifts within an organization.\n\n#### Technical Complexities\n\nImplementing a robust identity and access management (IAM) system is crucial for enforcing least privilege access control principles. This requires thorough user and device profiling to ensure accurate identity verification. However, managing identities across multiple platforms can be cumbersome due to varying authentication protocols and integration needs.\n\nAnother technical challenge lies in the continuous monitoring and logging of network activities. Zero-trust mandates real-time analysis of all data flows to detect potential threats promptly. Organizations need advanced analytics tools capable of processing large volumes of log data efficiently while maintaining compliance with privacy regulations.\n\n#### Operational Changes\n\nAdopting a zero-trust model often necessitates redefining existing operational workflows and policies. This includes moving from static network segmentation to dynamic, context-aware security policies that adapt based on user behavior and risk levels. Such changes may require significant investment in training staff to understand new protocols and procedures.\n\nFurthermore, organizations must develop incident response plans tailored for zero-trust environments. These should include detailed steps for isolating compromised systems quickly without disrupting business continuity across the network.\n\n#### Cultural Shifts\n\nCultural resistance can be a major barrier when implementing zero-trust security measures. Employees accustomed to unrestricted access might view stringent verification requirements as overly intrusive or inconvenient. Effective change management strategies are essential, emphasizing the importance of enhanced security in protecting sensitive data and maintaining trust among stakeholders.\n\nEngaging users early through awareness programs and transparent communication about the benefits of zero-trust can help mitigate resistance. Encouraging a culture of proactive cybersecurity awareness across all levels of an organization is key to successful adoption.\n\n#### Strategies for Overcoming Challenges\n\nTo address these challenges, organizations should adopt a phased approach that prioritizes critical systems and gradually scales up security measures. Leveraging automation tools for identity management and policy enforcement can significantly reduce manual overhead while improving accuracy.\n\nCollaborating with industry experts and leveraging best practices from early adopters provides valuable insights into effective implementation strategies. Regular audits and assessments ensure compliance with evolving standards and help refine the zero-trust framework continuously.\n\nBy addressing technical, operational, and cultural challenges proactively, organizations can successfully transition to a more secure, resilient zero-trust environment that adapts to ever-changing threat landscapes.",
+            "target_words": 350
+          }
+        ],
+        "key_takeaway": "Zero-trust security shifts the paradigm from assuming internal networks are safe to treating all access requests as potential threats, enhancing overall cybersecurity posture.",
+        "focus": "Principles of Zero-Trust Security",
+        "role": "core",
+        "bridge_text": "The figure provided offers a comprehensive overview of the Zero-Trust Security Model. With this visual foundation in place, we can now explore its core principles to understand how it operates in practice."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+          "snippet": "---\ntitle: Zero Trust（ゼロトラスト）\norder: 15\ntags: [zero-trust, security]\nstatus: reviewed\n---\n\n# 15. Zero Trust（ゼロトラスト）\n\n## この章のゴール\n\n- 「社内は安全、社外は危険」という従来の考え方の限界を理解する\n- ゼロトラストの基本原則「誰も信用しない」を説明できる\n\n## ソクラテス"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "---\ntitle: ランサムウェア\norder: 16\ntags: [ransomware, security, incident]\nstatus: reviewed\n---\n\n# 16. ランサムウェア\n\n## この章のゴール\n\n- ランサムウェアの基本的な攻撃の流れを理解する\n- なぜファイアウォール・VPN・ゼロトラストが防御に関わるのかを説明できる\n\n## ソクラテス式導入\n\nQ. もし"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "解答例（自由回答）: VPN機器の脆弱性が放置されていたことが侵入経路として報じられる事例では「VPN」、内部で被害が全社に広がった事例では「境界型防御の限界＝ゼロトラストの必要性」が関係していると考えられる、など。\n\n## AI開発ではここで使う\n\n- AIエージェントに強い権限（ファイル削除・外部送信など）を無制限に与えることは、ランサムウェア同様のリスクを生む\n- MCPツールの権限設計は「"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "脆弱性のあるVPN機器\n   b. フィッシングメールの添付ファイル\n   c. 適切に設定されたファイアウォール\n   d. 放置されたソフトウェアの脆弱性\n\n**記述問題**\n3. 実際のニュース事例（システム障害・情報漏洩など）を1つ思い浮かべ、\n   ファイアウォール・VPN・ゼロトラストのどれが関係していそうか自分の考えを述べよ。\n\n## 解答例\n\n1. ×（身代金を要求する悪意あるソフ"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+          "snippet": "しかし、在宅勤務やクラウド利用が広がり、「社内・社外」という境界そのものが曖昧になりました。\n\nさらに、社内にウイルスが侵入してしまえば、境界型防御は無力です。\nそこでゼロトラストは、「社内・社外を問わず、誰も・何も最初から信用しない」という前提に立ち、\nアクセスのたびに毎回、本人確認やデバイスの安全性を検証します。\n\n## よくある誤解\n\n「ゼロトラスト＝VPNを使わなくなること」という誤解があ"
+        }
+      ],
+      "metadata": {
+        "transition_in": "Now that we have a visual understanding, let's delve into the key principles behind this security model.",
+        "subsection_count": 3,
+        "outline_target_words": 1500,
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 45307
+      },
+      "error": "",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261484.1852376
+    },
+    {
+      "id": "blk_6f4efef04b",
+      "type": "callout",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "variant": "insight",
+        "focus": "Common Misconception: Zero-Trust and Traditional Network Security"
+      },
+      "payload": {
+        "variant": "insight",
+        "label": "Key Idea",
+        "body": "Zero trust operates on the principle of \"never trust, always verify,\" ensuring every user and device is authenticated and authorized before accessing resources, regardless of network location.",
+        "bridge_text": "While the zero-trust model operates under the principle of \"never trust, always verify,\" it fundamentally differs from conventional network security strategies that typically establish a trusted internal network perimeter."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "It's important to distinguish zero-trust from traditional network security approaches, which often rely on a trust boundary.",
+        "generation_ms": 1822
+      },
+      "error": "",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261487.874007
+    },
+    {
+      "id": "blk_bc1cb21855",
+      "type": "interactive",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "interaction": "guided exercise",
+        "focus": "Zero-Trust Policy Simulation"
+      },
+      "payload": {
+        "render_type": "html",
+        "code": {
+          "language": "html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Zero-Trust Security Model Simulation</title>\n    <style>\n        body, html {\n            margin: 0;\n            padding: 20px;\n            box-sizing: border-box;\n            font-family: Arial, sans-serif;\n        }\n        .container {\n            max-width: 100%;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n        }\n        .step-container {\n            margin-top: 20px;\n        }\n        .controls {\n            margin-top: 20px;\n        }\n        .control-item {\n            cursor: pointer;\n            padding: 10px;\n            border: 1px solid #ccc;\n            background-color: #f9f9f9;\n            margin-right: 10px;\n            display: inline-block;\n            font-size: 14px;\n        }\n    </style>\n</head>\n<body>\n<div class=\"container\">\n    <h1>Zero-Trust Security Model Simulation</h1>\n    <div id=\"step-container\" class=\"step-container\"></div>\n    <div id=\"controls\" class=\"controls\">\n        <button class=\"control-item\">Step 1: Identity Verification</button>\n        <button class=\"control-item\">Step 2: Policy Enforcement</button>\n        <button class=\"control-item\">Step 3: Network Segmentation</button>\n    </div>\n</div>\n\n<script>\ndocument.querySelectorAll('.control-item').forEach(button => {\n    button.addEventListener('click', function() {\n        const step = this.innerText.split(':')[0].trim();\n        document.getElementById('step-container').innerHTML = `<h2>${step}</h2>`;\n        if (step === 'Step 3') sendPrompt(\"How does network segmentation enhance security in a Zero-Trust model?\");\n    });\n});\n</script>\n</body>\n</html>"
+        },
+        "description": "An HTML page for guided exercise on Zero-Trust Security Model Policy Simulation, allowing learners to manipulate state and step through a demo.",
+        "chart_type": "walkthrough",
+        "bridge_text": "Now that we've introduced the core concepts of the Zero-Trust Security Model, let's dive into an interactive simulation to see how these principles are applied in practice."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Let's interactively simulate the application of zero-trust policies in a network setting to solidify our understanding.",
+        "review_changed": false,
+        "review_notes": "Passed local validation.",
+        "generation_ms": 20640
+      },
+      "error": "",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261510.3807068
+    },
+    {
+      "id": "blk_6c45b87e2a",
+      "type": "quiz",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "num_questions": 5,
+        "difficulty": "mixed",
+        "focus": "Zero-Trust Security Model Knowledge Check"
+      },
+      "payload": {
+        "questions": [
+          {
+            "question_id": "q_1",
+            "question": "In a zero-trust environment, the core principle of least privilege means that ____.",
+            "question_type": "fill_in_blank",
+            "options": {},
+            "correct_answer": "access is granted only to what is necessary for a specific task",
+            "explanation": "The principle of least privilege in a zero-trust model ensures that users and systems have access only to the resources they need to perform their duties, minimizing risk.",
+            "difficulty": "medium",
+            "concentration": "Define the core principle of least privilege in a zero-trust environment."
+          },
+          {
+            "question_id": "q_2",
+            "question": "Which of the following is an advantage of the zero-trust security model over traditional network security models?",
+            "question_type": "choice",
+            "options": {
+              "A": "It relies on a single point of authentication.",
+              "B": "It assumes all users and devices inside the network are trusted.",
+              "C": "It requires continuous verification for every access request, regardless of location or device.",
+              "D": "It simplifies security policies by treating the entire network as fully secure."
+            },
+            "correct_answer": "C",
+            "explanation": "The zero-trust model emphasizes continuous verification and does not assume trust based on a user's location within the network. This approach enhances security by reducing reliance on perimeter defenses alone.",
+            "difficulty": "medium",
+            "concentration": "Identify an advantage of the zero-trust security model over traditional network security models."
+          },
+          {
+            "question_id": "q_3",
+            "question": "Explain how identity verification works in a zero-trust architecture compared to legacy systems.",
+            "question_type": "short_answer",
+            "options": {},
+            "correct_answer": "In a zero-trust architecture, every user and device must be continuously verified before being granted access to resources. This involves multi-factor authentication (MFA) and continuous monitoring of activity patterns. In contrast, legacy systems often rely on perimeter security where once inside the network, users are trusted without further verification.",
+            "explanation": "Zero-trust models prioritize identity verification at every step, ensuring that no user or device is granted more access than necessary based on their current context and needs.",
+            "difficulty": "medium",
+            "concentration": "Explain how identity verification works in a zero-trust architecture compared to legacy systems."
+          },
+          {
+            "question_id": "q_4",
+            "question": "True or false: Zero-trust security models completely eliminate the need for network segmentation.",
+            "question_type": "concept",
+            "options": {},
+            "correct_answer": "false",
+            "explanation": "Zero-trust security models do not eliminate the need for network segmentation. While they emphasize strict identity verification and least privilege access, they still rely on segmenting networks to control traffic flow and enforce policies.",
+            "difficulty": "medium",
+            "concentration": "True or false: Zero-trust security models completely eliminate the need for network segmentation."
+          },
+          {
+            "question_id": "q_5",
+            "question": "Describe a scenario where implementing zero-trust could improve security over traditional methods.",
+            "question_type": "written",
+            "options": {},
+            "correct_answer": "In an organization with remote workers accessing sensitive data, a zero-trust model would require continuous verification of identities and devices before granting access to any internal resources. This reduces the risk compared to a traditional trust-based network where once inside, users have unrestricted access regardless of their device or location.",
+            "explanation": "Zero-trust security emphasizes verifying every user and device attempting to access an organization's resources, no matter if they are on-premises or remote. By requiring continuous authentication and authorization checks, it mitigates insider threats and unauthorized lateral movement within the network.",
+            "difficulty": "medium",
+            "concentration": "Describe a scenario where implementing zero-trust could improve security over traditional methods."
+          }
+        ],
+        "topic": "Zero-Trust Security Model\n\n[Chapter context: This chapter explains the zero-trust security model and its advantages over traditional approaches.; Understand the principles behind zero-trust.; Learn how it differs from traditional approaches.]",
+        "bridge_text": "Having explored the foundational concepts and benefits of the Zero-Trust Security Model, it’s time to assess your understanding through some practical questions."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Now, let's test your knowledge with a few questions on the principles and applications of zero-trust security.",
+        "completed": 5,
+        "failed": 0,
+        "kb": "network",
+        "generation_ms": 112036
+      },
+      "error": "",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261624.326262
+    },
+    {
+      "id": "blk_7d50dcb86b",
+      "type": "text",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "focus": "Advantages of Zero-Trust Security Over Traditional Approaches"
+      },
+      "payload": {
+        "format": "markdown",
+        "body": "### Understanding Zero-Trust Security Model\n\nThe traditional approach to cybersecurity often relies on the assumption that everything inside a corporate network perimeter is trusted and safe, while external entities are inherently suspicious. This model, however, has proven inadequate in today's interconnected digital landscape.\n\n**Zero-trust security**, fundamentally shifts this paradigm by adhering to the principle of \"never trust, always verify.\" It mandates strict identity verification for every person or device trying to access resources within a network, regardless of whether they are inside or outside the corporate firewall. This approach mitigates risks from both external threats and insider attacks, ensuring that no single breach can compromise an entire system.\n\nIn contrast to traditional security models which rely heavily on perimeter defenses like firewalls and virtual private networks (VPNs), zero-trust emphasizes continuous verification and least privilege access controls for all users, devices, and services. This proactive stance significantly reduces the attack surface by eliminating implicit trust within a network boundary.",
+        "role": "explanation",
+        "bridge_text": "Now that you've explored the key concepts of the Zero-Trust Security Model through our quiz, let's delve into why this approach stands out compared to conventional security methods."
+      },
+      "source_anchors": [
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\15_zero_trust.md",
+          "snippet": "---\ntitle: Zero Trust（ゼロトラスト）\norder: 15\ntags: [zero-trust, security]\nstatus: reviewed\n---\n\n# 15. Zero Trust（ゼロトラスト）\n\n## この章のゴール\n\n- 「社内は安全、社外は危険」という従来の考え方の限界を理解する\n- ゼロトラストの基本原則「誰も信用しない」を説明できる\n\n## ソクラテス"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "---\ntitle: ランサムウェア\norder: 16\ntags: [ransomware, security, incident]\nstatus: reviewed\n---\n\n# 16. ランサムウェア\n\n## この章のゴール\n\n- ランサムウェアの基本的な攻撃の流れを理解する\n- なぜファイアウォール・VPN・ゼロトラストが防御に関わるのかを説明できる\n\n## ソクラテス式導入\n\nQ. もし"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "解答例（自由回答）: VPN機器の脆弱性が放置されていたことが侵入経路として報じられる事例では「VPN」、内部で被害が全社に広がった事例では「境界型防御の限界＝ゼロトラストの必要性」が関係していると考えられる、など。\n\n## AI開発ではここで使う\n\n- AIエージェントに強い権限（ファイル削除・外部送信など）を無制限に与えることは、ランサムウェア同様のリスクを生む\n- MCPツールの権限設計は「"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\09_firewall.md",
+          "snippet": "---\ntitle: Firewall（ファイアウォール）\norder: 9\ntags: [firewall, security]\nstatus: reviewed\n---\n\n# 9. Firewall（ファイアウォール）\n\n## この章のゴール\n\n- ファイアウォールが「通信の門番」であることを理解する\n- 許可リスト／拒否リストの考え方を説明できる\n\n## ソクラテス式導入\n\nQ. マンション"
+        },
+        {
+          "kind": "kb",
+          "ref": "D:\\projects\\deeptutor-network-academy\\data\\knowledge_bases\\network\\raw\\16_ransomware.md",
+          "snippet": "脆弱性のあるVPN機器\n   b. フィッシングメールの添付ファイル\n   c. 適切に設定されたファイアウォール\n   d. 放置されたソフトウェアの脆弱性\n\n**記述問題**\n3. 実際のニュース事例（システム障害・情報漏洩など）を1つ思い浮かべ、\n   ファイアウォール・VPN・ゼロトラストのどれが関係していそうか自分の考えを述べよ。\n\n## 解答例\n\n1. ×（身代金を要求する悪意あるソフ"
+        }
+      ],
+      "metadata": {
+        "transition_in": "Understanding how zero-trust differs from traditional approaches is crucial to appreciate its benefits.",
+        "used_rag": true,
+        "kb": "network",
+        "generation_ms": 8506
+      },
+      "error": "",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261634.7855036
+    },
+    {
+      "id": "blk_f375991cec",
+      "type": "flash_cards",
+      "status": "ready",
+      "title": "",
+      "params": {
+        "chapter_title": "Zero-Trust Security Model",
+        "chapter_summary": "This chapter explains the zero-trust security model and its advantages over traditional approaches.",
+        "objectives": [
+          "Understand the principles behind zero-trust.",
+          "Learn how it differs from traditional approaches."
+        ],
+        "anchors": [],
+        "count": 5,
+        "focus": "Key Concepts in Zero-Trust Security"
+      },
+      "payload": {
+        "cards": [
+          {
+            "front": "What is the core principle of Zero-Trust Security?",
+            "back": "The core principle of Zero-Trust Security is 'never trust, always verify'. It assumes that threats exist both inside and outside an organization's network.",
+            "hint": "Think about the assumption made in this security model regarding network boundaries."
+          },
+          {
+            "front": "How does Zero-Trust Security differ from traditional security models?",
+            "back": "Traditional security models rely heavily on network perimeters, assuming anything within is safe. In contrast, Zero-Trust requires continuous verification of every user and device regardless of their location inside or outside the network.",
+            "hint": "Consider how trust is established in each model."
+          },
+          {
+            "front": "What are some key components of a Zero-Trust architecture?",
+            "back": "Key components include micro-segmentation, identity and access management (IAM), encryption, and continuous monitoring with analytics.",
+            "hint": "Think about the technical measures needed to implement 'never trust'."
+          },
+          {
+            "front": "Why is identity verification crucial in Zero-Trust Security?",
+            "back": "Identity verification ensures that only authorized users gain access to resources. This reduces risk by limiting exposure even if a breach occurs, as attackers won't automatically have full network access.",
+            "hint": "Consider the impact of compromised user credentials without strict identity checks."
+          },
+          {
+            "front": "What are some advantages of adopting Zero-Trust Security?",
+            "back": "Advantages include improved security posture through continuous verification and risk reduction by limiting access based on least privilege principles. It also enhances compliance with regulatory requirements.",
+            "hint": "Think about the benefits in terms of security, efficiency, and compliance."
+          }
+        ],
+        "bridge_text": "Now that we've covered the fundamentals of the Zero-Trust Security Model, let's reinforce these important concepts with some flashcards to aid your memory and understanding moving forward."
+      },
+      "source_anchors": [],
+      "metadata": {
+        "transition_in": "Flashcards will help you recall the key concepts and principles of zero-trust security as you continue learning.",
+        "generation_ms": 11217
+      },
+      "error": "",
+      "created_at": 1784261381.5123718,
+      "updated_at": 1784261647.8239887
+    }
+  ],
+  "links": [],
+  "parent_page_id": "",
+  "error": "1/8 blocks failed.",
+  "created_at": 1784261359.3587458,
+  "updated_at": 1784261647.8289833
+}

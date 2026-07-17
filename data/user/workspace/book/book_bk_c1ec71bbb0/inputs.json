@@ -1,0 +1,14 @@
+{
+  "user_intent": "ネットワークの基礎を学ぶための本を作りたい。AI開発やMCP開発に必要な知識を意識した内容にしてほしい。",
+  "chat_session_id": "",
+  "chat_selections": [],
+  "chat_history": [],
+  "notebook_refs": [],
+  "knowledge_bases": [
+    "network"
+  ],
+  "question_categories": [],
+  "question_entries": [],
+  "language": "ja",
+  "captured_at": 1784277126.2936494
+}
