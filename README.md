@@ -196,6 +196,74 @@ summary:
 # outputs/network-beginner/latest/content-package/ に生成される
 ```
 
+## Content Package v2
+
+`content-package/` の全ファイルに `schema_version: 2` 相当の新フィールドが
+追加された。目的は video-script-prototype（`beginner-content-studio`）を作る
+過程で判明した「動画/SNS/スライド生成に足りないメタデータ」を埋めること。
+**v1のフィールドは名前・型・意味とも一切変更していない** ため、`beginner-content-studio`
+を含む既存のv1利用側は無改修のまま動作し続ける（`dict.get(...)`で未知キーを
+無視する読み方をしていれば影響を受けない）。
+
+**manifest.yamlの構造について（開発指示書との意図的な差分）**:
+指示書の例では `project: {id, language}` のようなネスト構造が示されていたが、
+実際にはネストせず、`project`/`language`/`version`/`chapters` はv1のまま
+トップレベルのフラットな文字列として維持し、新フィールドは同じ階層に
+兄弟として追加した。理由は `beginner-content-studio` の
+`PackageManifest.from_dict()` が `project` を `str(data.get("project", ""))`
+としてv1形式前提で読んでおり、ネスト化すると同リポジトリを壊すため。
+互換性を壊さない形でのフィールド追加を優先した、意図的な設計判断。
+
+```yaml
+# manifest.yaml
+project: mini-network       # v1のまま（フラット文字列）
+version: 1                  # v1のまま
+generated_at: ...
+language: ja                # v1のまま
+chapters: [chapter-01, ...] # v1のまま
+schema_version: 2                      # 新規: パッケージ形式のバージョン番号
+target_audience: テスト用の読者          # 新規: book.yamlのaudience.descriptionから
+reading_level: beginner                # 新規: book.yamlのaudience.reading_levelから
+default_learning_time_minutes: 10      # 新規: 章のデフォルト学習時間(分)
+```
+
+| ファイル | 追加フィールド | 由来・用途 |
+| --- | --- | --- |
+| `manifest.yaml` | `schema_version` | パッケージ形式のバージョン番号。validatorが2であることを検査する。 |
+| | `target_audience`, `reading_level` | book.yamlの`audience.description`/`audience.reading_level`を転用（新規データではない）。動画/SNS向けに難易度を伝える。 |
+| | `default_learning_time_minutes` | 章のデフォルト学習時間(分)。book.yaml/outline.yamlに実データが無いため固定値10分。将来値が用意され次第置き換え可能。 |
+| `chapters/*.yaml` | `target_audience`, `reading_level`, `estimated_learning_time_minutes` | 章ごとの上書き機構がoutline.yamlに無いため、常にmanifestのデフォルト値を継承する。 |
+| | `prerequisite` | 新規データではなく、outline.yamlの既存`prerequisites`（章の前提章ID）をそのまま転用。 |
+| | `difficulty`（将来用） | データソースが無いため常に`null`。将来モデルが用意され次第埋める。 |
+| `sections`（章内） | `estimated_duration`（将来用） | セクション単位の所要時間データソースが無いため常に`null`。 |
+| `claims.yaml` | `chapter_id`, `section_id` | どの章・セクションの文かを追跡可能にする（`本文解説`セクション由来）。 |
+| | `verification_status` | 常に`"unverified"`。本エクスポーターはファクトチェックを行わないため、`"verified"`を設定することは無い――将来のResearch Agent用に予約された値。 |
+| `visual-specs.yaml` | `chapter_id`, `section_id` | `chapter`（v1・互換維持のため残置）と同じ値を`chapter_id`にも設定。`section_id`は「図解」セクションを持つ章なら`"diagram"`、無ければ空文字。 |
+| | `purpose` | 図の目的。既存の`IllustrationSpec.purpose`（無ければ`title`にフォールバック）。 |
+| | `caption` | キャプションが無い図は空文字ではなく **YAML `null`** を出力する（存在しないキャプションを捏造しない）。 |
+| | `visual_notes`（将来用） | データソースが無いため常に`null`。 |
+
+**Validatorの追加検査項目**（`validate_content_package()`、
+`book_agent.content_package_exporter`）:
+
+- `manifest.schema_version` が2であること
+- `claims.yaml`の`chapter_id`が実在する章IDを参照していること
+- `visual-specs.yaml`の`chapter_id`（無ければ`chapter`）が実在する章IDを参照していること
+- `estimated_learning_time_minutes`/`default_learning_time_minutes`が負の値でないこと
+- `reading_level`が空文字でないこと
+
+検出結果は既存の`ConsistencyIssue`型で返され、`build_book()`が
+`BuildResult.errors`/`.warnings`に自動マージする（`consistency_checker.check_book()`
+と同じ扱い）。
+
+**v1データの移行（欠損フィールドの扱い）**:
+v1形式の`content-package`を読み直す/再生成する場合、新フィールドが存在しない
+状態からは「エラーにする」のではなく「`null`または manifest のデフォルト値で
+補う」方針を取っている。実装上は全ての新フィールドがdataclassの
+デフォルト値付きキーワード引数のため、v1相当の呼び出し（新フィールドを渡さない）
+でも例外を起こさず、上記の既定値（空文字/`null`/`10`分/`"unverified"`など）で
+自動的に埋まる。
+
 ## テスト方法
 
 Ollama・DeepTutor共に不要。すべて `MockLLMClient` とテスト用の最小フィクスチャ

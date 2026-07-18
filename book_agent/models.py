@@ -226,6 +226,11 @@ class PackageSection:
     key_terms: list[str] = field(default_factory=list)
     misconceptions: list[str] = field(default_factory=list)
     visual_refs: list[str] = field(default_factory=list)
+    # v2 (optional, section 9): reserved for a future per-section duration
+    # estimate. No existing data source populates this yet -- always None
+    # until one exists; present so downstream consumers can start reading
+    # the key without an "unless" clause.
+    estimated_duration: Optional[int] = None
 
 
 @dataclass
@@ -236,6 +241,18 @@ class PackageChapter:
     core_message: str = ""
     sections: list[PackageSection] = field(default_factory=list)
     summary: list[str] = field(default_factory=list)
+    # v2 additions (content-package-v2 dev instructions section 6). Fall
+    # back to the manifest's project-wide defaults -- outline.yaml has no
+    # per-chapter override mechanism for these yet.
+    target_audience: str = ""
+    reading_level: str = ""
+    estimated_learning_time_minutes: int = 10
+    # v2 optional (section 9): `prerequisite` reuses real data that already
+    # existed on ChapterPlan (outline.yaml's own prerequisite chapter ids)
+    # -- not a placeholder. `difficulty` has no existing source and stays
+    # None until one exists.
+    prerequisite: list[str] = field(default_factory=list)
+    difficulty: Optional[str] = None
 
 
 @dataclass
@@ -243,15 +260,29 @@ class ClaimEntry:
     id: str
     text: str
     source: str
+    # v2 additions (section 7): which chapter/section this claim's sentence
+    # was split from, plus a fact-checking status that is deliberately never
+    # set to "verified" by this exporter -- see build_claims' docstring.
+    chapter_id: str = ""
+    section_id: str = ""
+    verification_status: str = "unverified"
 
 
 @dataclass
 class VisualSpecEntry:
     id: str
     type: str
-    chapter: str
-    caption: str = ""
+    chapter: str  # kept for v1 (beginner-content-studio) compatibility
+    caption: Optional[str] = None
     status: str = ""
+    # v2 additions (section 8). `chapter_id` duplicates `chapter` under the
+    # name the v2 spec asks for; both are populated with the same value.
+    chapter_id: str = ""
+    section_id: str = ""
+    purpose: str = ""
+    # v2 optional (section 9): no existing source data; always None until
+    # some future planning step can fill it in.
+    visual_notes: Optional[str] = None
 
 
 @dataclass
@@ -261,6 +292,14 @@ class ContentPackageManifest:
     generated_at: str
     language: str
     chapters: list[str] = field(default_factory=list)
+    # v2 (content-package-v2 dev instructions sections 4-5). `schema_version`
+    # is the new package-format version marker; `version` (above) is
+    # unchanged and keeps its v1 meaning so v1 consumers checking it still
+    # see what they expect.
+    schema_version: int = 2
+    target_audience: str = ""
+    reading_level: str = ""
+    default_learning_time_minutes: int = 10
 
 
 @dataclass
