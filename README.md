@@ -49,6 +49,8 @@ importしない（Markdown/YAMLファイルの読み書きと、任意でOllama�
 - Ollamaが無くても `MockLLMClient` で全パイプラインをテスト・デモできる
 - ビルドごとに `build-report.json`（章数・図解数・警告/エラー数など）を出力する
 - 用語集(`glossary.md`)と図解一覧(`illustration-index.md`)を自動生成する
+- 動画・SNS・プレゼン等での再利用を想定した構造化データ一式（`content-package/`）を
+  自動生成する（下記「Content Package」参照）
 
 ## 現在できないこと
 
@@ -138,8 +140,60 @@ outputs/network-beginner/
 │  ├─ illustration-index.md
 │  ├─ build-report.json
 │  ├─ chapters/*.md
-│  └─ illustrations/specs/*.yaml
+│  ├─ illustrations/specs/*.yaml
+│  └─ content-package/           # 下記「Content Package」参照
 └─ latest/               # 最新ビルドのコピー（--overwrite か初回のみ更新）
+```
+
+## Content Package
+
+`book.md`/`chapters/*.md` は「読む」ためのMarkdownだが、`content-package/` は
+「動画・SNS・プレゼンなど別のメディアへ再利用する」ための構造化データ（YAML）。
+`assemble`/`generate` どちらのモードでビルドしても、既存の出力に加えて自動生成される
+（書籍生成そのものの挙動は変更していない）。
+
+```text
+content-package/
+├─ manifest.yaml          # project/version/generated_at/language/chapters一覧
+├─ glossary.yaml          # 用語集（glossary.mdと同じデータをYAMLで）
+├─ concepts.yaml          # 教材全体の重要概念一覧（用語集の用語名を集約）
+├─ claims.yaml            # 本文解説セクションを文単位に分割した「主張」一覧
+├─ visual-specs.yaml      # 図解の一覧（id/種類/章/キャプション/状態）
+└─ chapters/
+   ├─ chapter-01.yaml     # 章ごとの構造化データ（下記参照）
+   └─ ...
+```
+
+各章のYAMLは、知識ベースの原文（`knowledge/network/*.md`）が既に持っている
+`##`見出し単位のセクション構造をそのまま使う。LLMは呼ばない（`generate`モードで
+本文が書き換わっていても、content-packageは常に元の知識ベースの構造から作られる）。
+
+```yaml
+id: chapter-01
+title: インターネットの向こう側
+learning_goal:        # 「この章のゴール」セクションの箇条書き
+  - ...
+core_message: ...     # outline.yamlのpurpose(章の一文要約)をそのまま使用
+sections:
+  - id: explanation    # goal/intro/diagram/explanation/misconceptions/quiz/answers/ai_dev
+    title: 本文解説（なぜそうなるのか）
+    explanation: ...
+    key_terms: [...]          # この章のkey_termsのうち、このセクション本文に登場するもの
+    misconceptions: [...]     # id=misconceptionsのセクションのみ、段落単位で分割
+    visual_refs: [...]        # id=diagramのセクションのみ、この章の図解ID一覧
+summary:
+  - ...
+```
+
+**既知の制約（ヒューリスティック）**:
+`core_message`はoutline.yamlの`purpose`をそのまま転用しており、独立した要約生成は
+行っていない。`claims.yaml`は「本文解説セクションを句点(。)で文単位に分割したもの」
+であり、文単位の事実検証（fact-checking）は行っていない――どの文がどの教材ファイル
+由来かを追跡可能にすることが目的。
+
+```powershell
+.venv\Scripts\python.exe -m book_agent build --project projects/network-beginner --mode assemble
+# outputs/network-beginner/latest/content-package/ に生成される
 ```
 
 ## テスト方法

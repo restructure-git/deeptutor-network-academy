@@ -212,6 +212,57 @@ class ConsistencyIssue:
     location: str = ""
 
 
+# ---------------------------------------------------------------------------
+# Content package (structured export for reuse outside book_agent -- video,
+# social media, slides, etc. See content_package_exporter.py.)
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class PackageSection:
+    id: str
+    title: str
+    explanation: str
+    key_terms: list[str] = field(default_factory=list)
+    misconceptions: list[str] = field(default_factory=list)
+    visual_refs: list[str] = field(default_factory=list)
+
+
+@dataclass
+class PackageChapter:
+    id: str
+    title: str
+    learning_goal: list[str] = field(default_factory=list)
+    core_message: str = ""
+    sections: list[PackageSection] = field(default_factory=list)
+    summary: list[str] = field(default_factory=list)
+
+
+@dataclass
+class ClaimEntry:
+    id: str
+    text: str
+    source: str
+
+
+@dataclass
+class VisualSpecEntry:
+    id: str
+    type: str
+    chapter: str
+    caption: str = ""
+    status: str = ""
+
+
+@dataclass
+class ContentPackageManifest:
+    project: str
+    version: int
+    generated_at: str
+    language: str
+    chapters: list[str] = field(default_factory=list)
+
+
 @dataclass
 class BuildResult:
     build_id: str

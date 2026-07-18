@@ -1,0 +1,256 @@
+"""Exports a structured "content package" alongside the usual Markdown book.
+
+Where ``book.md``/``chapters/*.md`` are meant for reading, this package is
+meant for *reuse*: a video/slide/social-post generator can walk
+``manifest.yaml`` -> ``chapters/*.yaml`` without re-parsing Markdown or
+re-deriving what a chapter's key terms or misconceptions are.
+
+Everything here is derived deterministically from data the rest of
+book_agent already computed for this build (``ChapterPlan``,
+``KnowledgeDocument`` sections, ``IllustrationSpec``, ``GlossaryTerm``) --
+no LLM call, no new parsing of ``book.md`` itself. This module does not
+change assemble/generate/validate behavior; it only reads their outputs.
+
+Two derivations are heuristic rather than exact, and are documented here
+rather than pretended to be more precise than they are:
+
+- ``core_message`` is the chapter's ``purpose`` from outline.yaml (the
+  closest existing single-sentence summary of "what this chapter is
+  about" -- there is no separate "core message" authored anywhere).
+- ``claims.yaml`` is one entry per sentence (split on "。") of each
+  chapter's explanation section. This is a simple heuristic ("a claim is
+  a sentence in the explanatory prose"), not a semantic fact-extraction
+  pass -- it exists so downstream tools have *something* addressable and
+  attributable to a source file, not because every sentence is
+  necessarily a checkable factual claim.
+"""
+
+from __future__ import annotations
+
+import re
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+import yaml
+
+from book_agent.chapter_builder import _auto_summary
+from book_agent.knowledge_loader import KnowledgeDocument, resolve_chapter_sources
+from book_agent.models import (
+    BookProject,
+    ChapterPlan,
+    ClaimEntry,
+    ContentPackageManifest,
+    GlossaryTerm,
+    IllustrationSpec,
+    PackageChapter,
+    PackageSection,
+    VisualSpecEntry,
+)
+
+# Ordered (id, keyword) rules: the first rule whose keyword is a substring of
+# the section heading wins. Substring (not equality) so this matches both the
+# real knowledge base ("本文解説（なぜそうなるのか）") and the shorter
+# headings used in test fixtures ("本文解説").
+_SECTION_ID_RULES: tuple[tuple[str, str], ...] = (
+    ("goal", "この章のゴール"),
+    ("intro", "ソクラテス式導入"),
+    ("diagram", "図解"),
+    ("explanation", "本文解説"),
+    ("misconceptions", "よくある誤解"),
+    ("quiz", "理解度チェック"),
+    ("answers", "解答例"),
+    ("ai_dev", "AI開発ではここで使う"),
+)
+
+_MISCONCEPTIONS_KEYWORD = "よくある誤解"
+_DIAGRAM_KEYWORD = "図解"
+_EXPLANATION_KEYWORD = "本文解説"
+
+
+def _section_id(heading: str, fallback_index: int) -> str:
+    for section_id, keyword in _SECTION_ID_RULES:
+        if keyword in heading:
+            return section_id
+    return f"section-{fallback_index:02d}"
+
+
+def _split_paragraphs(text: str) -> list[str]:
+    return [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+
+
+def _split_sentences(text: str) -> list[str]:
+    """Splits on Japanese full stops, keeping the punctuation. Deliberately
+    naive (see module docstring) -- not a general sentence tokenizer."""
+    stripped = text.strip()
+    if not stripped:
+        return []
+    parts = re.split(r"(?<=。)", stripped)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _parse_bullet_list(text: str) -> list[str]:
+    items = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("- ") or stripped.startswith("* "):
+            items.append(stripped[2:].strip())
+    return items
+
+
+def build_package_chapter(
+    chapter: ChapterPlan,
+    knowledge_docs: dict[str, KnowledgeDocument],
+    illustrations: list[IllustrationSpec],
+) -> PackageChapter:
+    """Builds one chapter's structured record from its source knowledge
+    document(s) -- the same ``##``-level sections ``assemble_chapter`` reads,
+    not the rendered ``book.md``."""
+    sources, _missing = resolve_chapter_sources(chapter.source_files, knowledge_docs)
+    chapter_illustration_ids = [spec.id for spec in illustrations if spec.chapter_id == chapter.id]
+
+    learning_goal: list[str] = []
+    sections: list[PackageSection] = []
+    section_index = 0
+
+    for doc in sources:
+        for doc_section in doc.sections:
+            if not doc_section.heading:
+                continue
+            section_index += 1
+            section_id = _section_id(doc_section.heading, section_index)
+
+            if section_id == "goal":
+                learning_goal.extend(_parse_bullet_list(doc_section.body))
+
+            key_terms = [term for term in chapter.key_terms if term in doc_section.body]
+            misconceptions = (
+                _split_paragraphs(doc_section.body) if _MISCONCEPTIONS_KEYWORD in doc_section.heading else []
+            )
+            visual_refs = list(chapter_illustration_ids) if _DIAGRAM_KEYWORD in doc_section.heading else []
+
+            sections.append(
+                PackageSection(
+                    id=section_id,
+                    title=doc_section.heading,
+                    explanation=doc_section.body,
+                    key_terms=key_terms,
+                    misconceptions=misconceptions,
+                    visual_refs=visual_refs,
+                )
+            )
+
+    return PackageChapter(
+        id=chapter.id,
+        title=chapter.title,
+        learning_goal=learning_goal,
+        core_message=chapter.purpose,
+        sections=sections,
+        summary=_parse_bullet_list(_auto_summary(chapter)),
+    )
+
+
+def build_claims(
+    chapters: list[ChapterPlan],
+    knowledge_docs: dict[str, KnowledgeDocument],
+    knowledge_directory: str,
+) -> list[ClaimEntry]:
+    """One ``ClaimEntry`` per sentence of each chapter's explanation section
+    (see module docstring for why this is a heuristic, not fact-checking)."""
+    claims: list[ClaimEntry] = []
+    counter = 0
+    for chapter in chapters:
+        sources, _missing = resolve_chapter_sources(chapter.source_files, knowledge_docs)
+        for doc in sources:
+            source_path = f"{knowledge_directory}/{doc.filename}"
+            for doc_section in doc.sections:
+                if _EXPLANATION_KEYWORD not in doc_section.heading:
+                    continue
+                for sentence in _split_sentences(doc_section.body):
+                    counter += 1
+                    claims.append(ClaimEntry(id=f"claim-{counter:03d}", text=sentence, source=source_path))
+    return claims
+
+
+def build_visual_specs(illustrations: list[IllustrationSpec]) -> list[VisualSpecEntry]:
+    return [
+        VisualSpecEntry(id=spec.id, type=spec.type, chapter=spec.chapter_id, caption=spec.caption, status=spec.status)
+        for spec in illustrations
+    ]
+
+
+def build_concepts(glossary: list[GlossaryTerm]) -> list[str]:
+    return sorted({term.term for term in glossary})
+
+
+def build_manifest(
+    project: BookProject,
+    chapters: list[ChapterPlan],
+    *,
+    generated_at: str | None = None,
+) -> ContentPackageManifest:
+    ordered = sorted(chapters, key=lambda c: c.number)
+    return ContentPackageManifest(
+        project=project.metadata.id,
+        version=1,
+        generated_at=generated_at or time.strftime("%Y-%m-%dT%H:%M:%S"),
+        language=project.metadata.language,
+        chapters=[c.id for c in ordered],
+    )
+
+
+def _dump_yaml(data: object, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+
+def export_content_package(
+    *,
+    project: BookProject,
+    chapters: list[ChapterPlan],
+    knowledge_docs: dict[str, KnowledgeDocument],
+    glossary: list[GlossaryTerm],
+    illustrations: list[IllustrationSpec],
+    build_dir: Path,
+    generated_at: str | None = None,
+) -> list[Path]:
+    """Writes ``build_dir/content-package/`` and returns every file written
+    (relative to nothing in particular -- callers relativize as needed, same
+    convention as ``book_builder.build_book``'s ``result.output_files``)."""
+    package_dir = build_dir / "content-package"
+    chapters_dir = package_dir / "chapters"
+
+    manifest = build_manifest(project, chapters, generated_at=generated_at)
+    concepts = build_concepts(glossary)
+    claims = build_claims(chapters, knowledge_docs, project.source.knowledge_directory)
+    visuals = build_visual_specs(illustrations)
+
+    written: list[Path] = []
+
+    manifest_path = package_dir / "manifest.yaml"
+    _dump_yaml(asdict(manifest), manifest_path)
+    written.append(manifest_path)
+
+    glossary_path = package_dir / "glossary.yaml"
+    _dump_yaml({"terms": [asdict(term) for term in glossary]}, glossary_path)
+    written.append(glossary_path)
+
+    concepts_path = package_dir / "concepts.yaml"
+    _dump_yaml({"concepts": concepts}, concepts_path)
+    written.append(concepts_path)
+
+    claims_path = package_dir / "claims.yaml"
+    _dump_yaml({"claims": [asdict(claim) for claim in claims]}, claims_path)
+    written.append(claims_path)
+
+    visuals_path = package_dir / "visual-specs.yaml"
+    _dump_yaml({"visuals": [asdict(v) for v in visuals]}, visuals_path)
+    written.append(visuals_path)
+
+    for chapter in chapters:
+        package_chapter = build_package_chapter(chapter, knowledge_docs, illustrations)
+        chapter_path = chapters_dir / f"{chapter.id}.yaml"
+        _dump_yaml(asdict(package_chapter), chapter_path)
+        written.append(chapter_path)
+
+    return written

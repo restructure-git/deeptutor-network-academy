@@ -28,6 +28,7 @@ from book_agent.beginner_reviewer import review_chapter
 from book_agent.chapter_builder import ChapterGenerationError, build_chapter
 from book_agent.config import config_hash
 from book_agent.consistency_checker import check_book
+from book_agent.content_package_exporter import export_content_package
 from book_agent.illustration_planner import plan_illustrations
 from book_agent.llm.base import LLMClient
 from book_agent.mermaid_generator import generate_mermaid
@@ -230,6 +231,22 @@ def build_book(
         spec_path = specs_dir / f"{spec.id}.yaml"
         _write_illustration_spec(spec_path, spec)
         result.output_files.append(str(spec_path.relative_to(output_root)))
+
+    try:
+        package_files = export_content_package(
+            project=project,
+            chapters=chapter_plans,
+            knowledge_docs=loaded.knowledge_docs,
+            glossary=loaded.glossary,
+            illustrations=all_illustrations,
+            build_dir=build_dir,
+            generated_at=started_at,
+        )
+        result.output_files.extend(str(p.relative_to(output_root)) for p in package_files)
+    except Exception as exc:  # noqa: BLE001 - a content-package bug must not fail the whole build
+        result.warnings.append(f"content-package の生成に失敗しました: {exc}")
+        result.warning_count += 1
+        logger.error("content-package の生成に失敗しました", exc_info=True)
 
     result.finished_at = time.strftime("%Y-%m-%dT%H:%M:%S")
 
