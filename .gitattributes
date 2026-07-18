@@ -1,0 +1,2 @@
+# Vendored third-party library: never let git touch line endings/encoding.
+book_agent/assets/vendor/*.js -text -diff

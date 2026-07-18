@@ -16,6 +16,7 @@ from book_agent.book_builder import BuildAbortedError, build_book
 from book_agent.llm.mock_client import MockLLMClient
 from book_agent.llm.ollama_client import OllamaClient
 from book_agent.project_loader import LoadedProject, load_project, validate_project
+from book_agent.viewer_builder import build_viewer
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
@@ -88,6 +89,33 @@ def _cmd_build(args: argparse.Namespace) -> int:
     return 0 if result.error_count == 0 else 2
 
 
+def _cmd_view(args: argparse.Namespace) -> int:
+    project_dir = Path(args.project)
+    issues = validate_project(project_dir)
+    if issues:
+        print(f"[NG] プロジェクト設定に {len(issues)} 件の問題が見つかりました:")
+        for issue in issues:
+            print(f"  - {issue}")
+        return 1
+
+    loaded = load_project(project_dir)
+    output_root = loaded.project.repo_root / loaded.project.output.directory
+    build_dir = output_root / args.build if args.build != "latest" else output_root / "latest"
+
+    if not build_dir.exists():
+        print(f"[NG] ビルドディレクトリが見つかりません: {build_dir}")
+        return 1
+
+    try:
+        output_path = build_viewer(build_dir, Path(args.output) if args.output else None)
+    except FileNotFoundError as exc:
+        print(f"[NG] {exc}")
+        return 1
+
+    print(f"[OK] ビューアを作成しました: {output_path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m book_agent", description="初心者向け図解書籍制作エージェント")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -107,6 +135,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--llm", choices=["ollama", "mock"], default="ollama", help="generateモード/レビューで使うLLMバックエンド"
     )
     build_parser_.set_defaults(func=_cmd_build)
+
+    view_parser = subparsers.add_parser("view", help="ビルド済みの本から自己完結型HTMLビューアを作る")
+    view_parser.add_argument("--project", required=True, help="例: projects/network-beginner")
+    view_parser.add_argument("--build", default="latest", help="outputs/<id>/ 以下のビルドディレクトリ名 (既定: latest)")
+    view_parser.add_argument("--output", default=None, help="出力先HTMLパス (既定: <ビルドディレクトリ>/viewer.html)")
+    view_parser.set_defaults(func=_cmd_view)
 
     return parser
 
