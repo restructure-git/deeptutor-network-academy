@@ -106,10 +106,18 @@ def build_package_chapter(
     chapter: ChapterPlan,
     knowledge_docs: dict[str, KnowledgeDocument],
     illustrations: list[IllustrationSpec],
+    *,
+    target_audience: str = "",
+    reading_level: str = "",
+    estimated_learning_time_minutes: int = _DEFAULT_LEARNING_TIME_MINUTES,
 ) -> PackageChapter:
     """Builds one chapter's structured record from its source knowledge
     document(s) -- the same ``##``-level sections ``assemble_chapter`` reads,
-    not the rendered ``book.md``."""
+    not the rendered ``book.md``.
+
+    ``target_audience``/``reading_level``/``estimated_learning_time_minutes``
+    are the manifest-wide defaults (no per-chapter override exists yet --
+    outline.yaml has no such field)."""
     sources, _missing = resolve_chapter_sources(chapter.source_files, knowledge_docs)
     chapter_illustration_ids = [spec.id for spec in illustrations if spec.chapter_id == chapter.id]
 
@@ -151,6 +159,10 @@ def build_package_chapter(
         core_message=chapter.purpose,
         sections=sections,
         summary=_parse_bullet_list(_auto_summary(chapter)),
+        target_audience=target_audience,
+        reading_level=reading_level,
+        estimated_learning_time_minutes=estimated_learning_time_minutes,
+        prerequisite=list(chapter.prerequisites),
     )
 
 
@@ -256,7 +268,14 @@ def export_content_package(
     written.append(visuals_path)
 
     for chapter in chapters:
-        package_chapter = build_package_chapter(chapter, knowledge_docs, illustrations)
+        package_chapter = build_package_chapter(
+            chapter,
+            knowledge_docs,
+            illustrations,
+            target_audience=manifest.target_audience,
+            reading_level=manifest.reading_level,
+            estimated_learning_time_minutes=manifest.default_learning_time_minutes,
+        )
         chapter_path = chapters_dir / f"{chapter.id}.yaml"
         _dump_yaml(asdict(package_chapter), chapter_path)
         written.append(chapter_path)

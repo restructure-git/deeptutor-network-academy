@@ -226,6 +226,11 @@ class PackageSection:
     key_terms: list[str] = field(default_factory=list)
     misconceptions: list[str] = field(default_factory=list)
     visual_refs: list[str] = field(default_factory=list)
+    # v2 (optional, section 9): reserved for a future per-section duration
+    # estimate. No existing data source populates this yet -- always None
+    # until one exists; present so downstream consumers can start reading
+    # the key without an "unless" clause.
+    estimated_duration: Optional[int] = None
 
 
 @dataclass
@@ -236,6 +241,18 @@ class PackageChapter:
     core_message: str = ""
     sections: list[PackageSection] = field(default_factory=list)
     summary: list[str] = field(default_factory=list)
+    # v2 additions (content-package-v2 dev instructions section 6). Fall
+    # back to the manifest's project-wide defaults -- outline.yaml has no
+    # per-chapter override mechanism for these yet.
+    target_audience: str = ""
+    reading_level: str = ""
+    estimated_learning_time_minutes: int = 10
+    # v2 optional (section 9): `prerequisite` reuses real data that already
+    # existed on ChapterPlan (outline.yaml's own prerequisite chapter ids)
+    # -- not a placeholder. `difficulty` has no existing source and stays
+    # None until one exists.
+    prerequisite: list[str] = field(default_factory=list)
+    difficulty: Optional[str] = None
 
 
 @dataclass
