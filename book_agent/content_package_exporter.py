@@ -67,6 +67,10 @@ _MISCONCEPTIONS_KEYWORD = "よくある誤解"
 _DIAGRAM_KEYWORD = "図解"
 _EXPLANATION_KEYWORD = "本文解説"
 
+# No existing config field carries this yet (see build_manifest) -- one
+# fixed default until book.yaml/outline.yaml grow a real one.
+_DEFAULT_LEARNING_TIME_MINUTES = 10
+
 
 def _section_id(heading: str, fallback_index: int) -> str:
     for section_id, keyword in _SECTION_ID_RULES:
@@ -196,6 +200,10 @@ def build_manifest(
         generated_at=generated_at or time.strftime("%Y-%m-%dT%H:%M:%S"),
         language=project.metadata.language,
         chapters=[c.id for c in ordered],
+        schema_version=2,
+        target_audience=project.audience.description or project.audience.reading_level,
+        reading_level=project.audience.reading_level,
+        default_learning_time_minutes=_DEFAULT_LEARNING_TIME_MINUTES,
     )
 
 

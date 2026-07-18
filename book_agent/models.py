@@ -261,6 +261,14 @@ class ContentPackageManifest:
     generated_at: str
     language: str
     chapters: list[str] = field(default_factory=list)
+    # v2 (content-package-v2 dev instructions sections 4-5). `schema_version`
+    # is the new package-format version marker; `version` (above) is
+    # unchanged and keeps its v1 meaning so v1 consumers checking it still
+    # see what they expect.
+    schema_version: int = 2
+    target_audience: str = ""
+    reading_level: str = ""
+    default_learning_time_minutes: int = 10
 
 
 @dataclass
