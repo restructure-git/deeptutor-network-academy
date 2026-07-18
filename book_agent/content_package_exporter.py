@@ -40,6 +40,7 @@ from book_agent.models import (
     BookProject,
     ChapterPlan,
     ClaimEntry,
+    ConsistencyIssue,
     ContentPackageManifest,
     GlossaryTerm,
     IllustrationSpec,
@@ -256,6 +257,61 @@ def build_manifest(
     )
 
 
+def validate_content_package(
+    manifest: ContentPackageManifest,
+    package_chapters: list[PackageChapter],
+    claims: list[ClaimEntry],
+    visuals: list[VisualSpecEntry],
+) -> list[ConsistencyIssue]:
+    """content-package-v2 dev instructions section 12. Returns
+    ``ConsistencyIssue`` (the same type ``consistency_checker.check_book``
+    uses) so callers can merge these into ``BuildResult`` the same way."""
+    issues: list[ConsistencyIssue] = []
+
+    if manifest.schema_version != 2:
+        issues.append(
+            ConsistencyIssue(
+                "error", "schema_version", f"manifest.schema_version が2ではありません: {manifest.schema_version}"
+            )
+        )
+
+    chapter_ids = {c.id for c in package_chapters}
+
+    for claim in claims:
+        if claim.chapter_id and claim.chapter_id not in chapter_ids:
+            issues.append(
+                ConsistencyIssue(
+                    "error", "claim_chapter_ref", f"chapter_id '{claim.chapter_id}' が存在しません", location=claim.id
+                )
+            )
+
+    for visual in visuals:
+        ref = visual.chapter_id or visual.chapter
+        if ref and ref not in chapter_ids:
+            issues.append(
+                ConsistencyIssue("error", "visual_chapter_ref", f"chapter_id '{ref}' が存在しません", location=visual.id)
+            )
+
+    if manifest.default_learning_time_minutes < 0:
+        issues.append(
+            ConsistencyIssue("error", "learning_time", "manifest.default_learning_time_minutes が負の値です")
+        )
+    if not manifest.reading_level.strip():
+        issues.append(ConsistencyIssue("warning", "reading_level", "manifest.reading_level が空です"))
+
+    for chapter in package_chapters:
+        if chapter.estimated_learning_time_minutes < 0:
+            issues.append(
+                ConsistencyIssue(
+                    "error", "learning_time", "estimated_learning_time_minutes が負の値です", location=chapter.id
+                )
+            )
+        if not chapter.reading_level.strip():
+            issues.append(ConsistencyIssue("warning", "reading_level", "reading_level が空です", location=chapter.id))
+
+    return issues
+
+
 def _dump_yaml(data: object, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -270,10 +326,12 @@ def export_content_package(
     illustrations: list[IllustrationSpec],
     build_dir: Path,
     generated_at: str | None = None,
-) -> list[Path]:
-    """Writes ``build_dir/content-package/`` and returns every file written
-    (relative to nothing in particular -- callers relativize as needed, same
-    convention as ``book_builder.build_book``'s ``result.output_files``)."""
+) -> tuple[list[Path], list[ConsistencyIssue]]:
+    """Writes ``build_dir/content-package/`` and returns
+    ``(files_written, validation_issues)``. ``files_written`` paths are
+    absolute (relative to nothing in particular -- callers relativize as
+    needed, same convention as ``book_builder.build_book``'s
+    ``result.output_files``)."""
     package_dir = build_dir / "content-package"
     chapters_dir = package_dir / "chapters"
 
@@ -281,6 +339,17 @@ def export_content_package(
     concepts = build_concepts(glossary)
     claims = build_claims(chapters, knowledge_docs, project.source.knowledge_directory)
     visuals = build_visual_specs(illustrations, chapters, knowledge_docs)
+    package_chapters = [
+        build_package_chapter(
+            chapter,
+            knowledge_docs,
+            illustrations,
+            target_audience=manifest.target_audience,
+            reading_level=manifest.reading_level,
+            estimated_learning_time_minutes=manifest.default_learning_time_minutes,
+        )
+        for chapter in chapters
+    ]
 
     written: list[Path] = []
 
@@ -304,17 +373,10 @@ def export_content_package(
     _dump_yaml({"visuals": [asdict(v) for v in visuals]}, visuals_path)
     written.append(visuals_path)
 
-    for chapter in chapters:
-        package_chapter = build_package_chapter(
-            chapter,
-            knowledge_docs,
-            illustrations,
-            target_audience=manifest.target_audience,
-            reading_level=manifest.reading_level,
-            estimated_learning_time_minutes=manifest.default_learning_time_minutes,
-        )
-        chapter_path = chapters_dir / f"{chapter.id}.yaml"
+    for package_chapter in package_chapters:
+        chapter_path = chapters_dir / f"{package_chapter.id}.yaml"
         _dump_yaml(asdict(package_chapter), chapter_path)
         written.append(chapter_path)
 
-    return written
+    issues = validate_content_package(manifest, package_chapters, claims, visuals)
+    return written, issues

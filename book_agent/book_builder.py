@@ -233,7 +233,7 @@ def build_book(
         result.output_files.append(str(spec_path.relative_to(output_root)))
 
     try:
-        package_files = export_content_package(
+        package_files, package_issues = export_content_package(
             project=project,
             chapters=chapter_plans,
             knowledge_docs=loaded.knowledge_docs,
@@ -243,6 +243,13 @@ def build_book(
             generated_at=started_at,
         )
         result.output_files.extend(str(p.relative_to(output_root)) for p in package_files)
+        for issue in package_issues:
+            if issue.severity == "error":
+                result.error_count += 1
+                result.errors.append(f"[content-package:{issue.category}] {issue.message} ({issue.location})")
+            else:
+                result.warning_count += 1
+                result.warnings.append(f"[content-package:{issue.category}] {issue.message} ({issue.location})")
     except Exception as exc:  # noqa: BLE001 - a content-package bug must not fail the whole build
         result.warnings.append(f"content-package の生成に失敗しました: {exc}")
         result.warning_count += 1
