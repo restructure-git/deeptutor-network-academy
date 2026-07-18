@@ -1,6 +1,12 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# book_agent build outputs (regenerable, can be large; keep .gitkeep only)
+outputs/*/
+!outputs/.gitkeep
+!outputs/*/.gitkeep
 
 # regenerable frontend/runtime build artifacts
 data/user/runtime/

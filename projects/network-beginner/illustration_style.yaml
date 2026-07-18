@@ -1,0 +1,16 @@
+style:
+  language: ja
+  visual_density: low
+  maximum_nodes: 8
+  maximum_label_length: 24
+  prefer_left_to_right: true
+  use_consistent_terms: true
+  include_caption: true
+  include_alt_text: true
+
+beginner_rules:
+  - 一つの図では一つの中心概念だけを扱う
+  - 色だけで意味を区別しない
+  - 矢印の意味を本文で説明する
+  - 略語だけのラベルを避ける
+  - 図の前後で読み方を説明する

@@ -1,0 +1,391 @@
+# 「はじめてのネットワーク」章構成
+#
+# knowledge/network/*.md の17章をそのまま番号順に並べるのではなく、初心者が
+# 段階的に理解できる順序として整理したもの（結果的に既存ファイルの番号と一致
+# しているが、それは既存教材自体が既に学習順に書かれているため）。
+#
+# planned_visuals.elements / relationships は mermaid_generator.py が
+# Ollama無しでも決定的に図を組み立てられるよう、あらかじめ関係性を明示して
+# いる（LLMは主にレビューでの追加候補抽出に使う）。
+
+chapters:
+  - id: chapter-01
+    number: 1
+    title: インターネットの向こう側
+    purpose: 普段使っているWebサービスの裏側に通信相手がいることを理解する
+    source_files:
+      - 01_internet.md
+    prerequisites: []
+    key_questions:
+      - Webページは自分のパソコンの中に最初から入っているのか
+      - ブラウザは誰と通信しているのか
+    key_terms:
+      - クライアント
+      - サーバー
+      - ルーター
+      - ISP
+      - インターネット
+    planned_visuals:
+      - type: flow
+        concept: ブラウザからWebサーバーまでの通信
+        title: あなたのPCからWebサーバーまでの中継経路
+        caption: 図1-1 あなたのPCからWebサーバーまでの中継経路
+        elements:
+          - {id: pc, label: あなたのPC}
+          - {id: router, label: 家庭用ルーター}
+          - {id: isp, label: ISP}
+          - {id: internet, label: インターネット}
+          - {id: server, label: Webサーバー}
+    target_words: 2200
+
+  - id: chapter-02
+    number: 2
+    title: あなたのPCの住所（IPアドレス）
+    purpose: インターネット上で機器を特定する仕組みを理解する
+    source_files:
+      - 02_ip.md
+    prerequisites: [chapter-01]
+    key_questions:
+      - 世界中のどこからでも自分のPCを見つけてもらうには何が必要か
+      - グローバルIPとプライベートIPはどう違うのか
+    key_terms:
+      - IPアドレス
+      - グローバルIP
+      - プライベートIP
+      - NAT
+    planned_visuals: []
+    target_words: 2000
+
+  - id: chapter-03
+    number: 3
+    title: 名前をアドレスに変換する仕組み（DNS）
+    purpose: ドメイン名からIPアドレスへの変換が起きるタイミングを理解する
+    source_files:
+      - 03_dns.md
+    prerequisites: [chapter-02]
+    key_questions:
+      - google.com という名前はいつ数字のIPアドレスに変換されるのか
+      - DNSは何段階かに分かれて問い合わせているのか
+    key_terms:
+      - DNS
+      - 名前解決
+      - ドメイン名
+    planned_visuals:
+      - type: sequence
+        concept: DNSを利用してWebサーバーへ接続するまで
+        title: DNSを利用してWebサーバーへ接続するまで
+        caption: 図3-1 DNSを利用してWebサーバーへ接続するまで
+        elements:
+          - {id: you, label: あなたのPC}
+          - {id: dns, label: DNSサーバー}
+          - {id: web, label: Webサーバー}
+        relationships:
+          - {from: you, to: dns, label: ドメイン名を問い合わせ}
+          - {from: dns, to: you, label: IPアドレスを返す}
+          - {from: you, to: web, label: HTTPリクエスト}
+          - {from: web, to: you, label: HTTPレスポンス}
+    target_words: 2200
+
+  - id: chapter-04
+    number: 4
+    title: Webのやり取りのルール（HTTP）
+    purpose: リクエストとレスポンスの往復という基本構造を理解する
+    source_files:
+      - 04_http.md
+    prerequisites: [chapter-03]
+    key_questions:
+      - コンピュータ同士がWebページをやり取りするときの共通ルールとは何か
+    key_terms:
+      - HTTP
+      - リクエスト
+      - レスポンス
+    planned_visuals:
+      - type: sequence
+        concept: HTTPのリクエストとレスポンスの往復
+        title: HTTPのリクエストとレスポンスの往復
+        caption: 図4-1 HTTPのリクエストとレスポンスの往復
+        elements:
+          - {id: client, label: クライアント}
+          - {id: server, label: サーバー}
+        relationships:
+          - {from: client, to: server, label: "GET /index.html"}
+          - {from: server, to: client, label: "200 OK + HTML"}
+    target_words: 1900
+
+  - id: chapter-05
+    number: 5
+    title: 通信を暗号化する（HTTPS）
+    purpose: HTTPとHTTPSの違いを暗号化の観点で理解する
+    source_files:
+      - 05_https.md
+    prerequisites: [chapter-04]
+    key_questions:
+      - 銀行のホームページを使うとき通信内容は誰でも読めてよいのか
+    key_terms:
+      - HTTPS
+      - 暗号化
+    planned_visuals: []
+    target_words: 1900
+
+  - id: chapter-06
+    number: 6
+    title: 確実に届ける仕組み（TCP/IP）
+    purpose: 通信が階層構造になっている理由と、確実に届く仕組みを理解する
+    source_files:
+      - 06_tcp.md
+    prerequisites: [chapter-05]
+    key_questions:
+      - 手紙を10通に分けて送って順番がバラバラに届いたらどうするか
+      - なぜ通信は複数の層に分かれているのか
+    key_terms:
+      - TCP
+      - IP
+      - プロトコル
+      - 階層構造
+    planned_visuals:
+      - type: layer
+        concept: TCP/IPの階層構造
+        title: TCP/IPの階層構造
+        caption: 図6-1 TCP/IPの4階層
+        elements:
+          - {id: app, label: "アプリケーション層(HTTP・DNS等)"}
+          - {id: transport, label: "トランスポート層(TCP)"}
+          - {id: internet, label: "インターネット層(IP)"}
+          - {id: link, label: "ネットワークインターフェース層"}
+    target_words: 2300
+
+  - id: chapter-07
+    number: 7
+    title: ネットワーク同士をつなぐ交差点（ルーター）
+    purpose: ルーターが異なるネットワークをつなぐ役割を理解する
+    source_files:
+      - 07_router.md
+    prerequisites: [chapter-06]
+    key_questions:
+      - 自宅のPCはどうやってインターネットの向こうのサーバーとつながるのか
+    key_terms:
+      - ルーター
+    planned_visuals:
+      - type: concept_map
+        concept: 自宅ネットワークとルーターの関係
+        title: 自宅ネットワークとルーターの関係
+        caption: 図7-1 複数の機器がルーターを介してインターネットにつながる
+        elements:
+          - {id: pc, label: PC}
+          - {id: phone, label: スマホ}
+          - {id: pc2, label: PC2}
+          - {id: router, label: ルーター}
+          - {id: internet, label: インターネット}
+        relationships:
+          - {from: pc, to: router}
+          - {from: phone, to: router}
+          - {from: pc2, to: router}
+          - {from: router, to: internet}
+    target_words: 2000
+
+  - id: chapter-08
+    number: 8
+    title: 同じ建物内の通信を整理する（スイッチ）
+    purpose: スイッチとルーターの役割の違いを理解する
+    source_files:
+      - 08_switch.md
+    prerequisites: [chapter-07]
+    key_questions:
+      - 10台のPCを1本の線で全部つなぐとどうなるか
+    key_terms:
+      - スイッチ
+    planned_visuals: []
+    target_words: 1800
+
+  - id: chapter-09
+    number: 9
+    title: 通信の門番（ファイアウォール）
+    purpose: 許可リスト・拒否リストによる通信制御の考え方を理解する
+    source_files:
+      - 09_firewall.md
+    prerequisites: [chapter-07, chapter-08]
+    key_questions:
+      - マンションの管理人のような門番役はネットワークで何にあたるか
+    key_terms:
+      - ファイアウォール
+      - 許可リスト
+      - 拒否リスト
+    planned_visuals:
+      - type: flow
+        concept: ファイアウォールによる通信の選別
+        title: ファイアウォールによる通信の選別
+        caption: 図9-1 許可された通信だけが社内ネットワークに届く
+        elements:
+          - {id: internet, label: インターネット}
+          - {id: fw, label: "ファイアウォール(許可/拒否を判定)"}
+          - {id: internal, label: 社内ネットワーク}
+    target_words: 2000
+
+  - id: chapter-10
+    number: 10
+    title: 専用トンネルを作る（VPN）
+    purpose: VPNが公共の通信網の上に作る暗号化トンネルであることを理解する
+    source_files:
+      - 10_vpn.md
+    prerequisites: [chapter-09]
+    key_questions:
+      - 自宅から会社のシステムに安全にアクセスするにはどうすればよいか
+    key_terms:
+      - VPN
+      - トンネル
+    planned_visuals: []
+    target_words: 1900
+
+  - id: chapter-11
+    number: 11
+    title: 誰かのデータセンター（クラウド）
+    purpose: クラウドが実体としてどこにあるのかを理解する
+    source_files:
+      - 11_cloud.md
+    prerequisites: [chapter-10]
+    key_questions:
+      - クラウドに保存したデータは一体どこにあるのか
+    key_terms:
+      - クラウド
+      - データセンター
+    planned_visuals: []
+    target_words: 1900
+
+  - id: chapter-12
+    number: 12
+    title: プログラム同士の窓口（API）
+    purpose: APIがリクエスト/レスポンス形式のプログラム間窓口であることを理解する
+    source_files:
+      - 12_api.md
+    prerequisites: [chapter-04, chapter-11]
+    key_questions:
+      - レストランでウェイターに注文を伝えるやり取りとAPIは何が似ているか
+    key_terms:
+      - API
+      - リクエスト
+      - レスポンス
+    planned_visuals:
+      - type: sequence
+        concept: APIを介したリクエストとレスポンス
+        title: APIを介したリクエストとレスポンス
+        caption: 図12-1 アプリはAPIという窓口を通してサーバー内部とやり取りする
+        elements:
+          - {id: app, label: あなたのアプリ}
+          - {id: api, label: "API(窓口)"}
+          - {id: internal, label: サーバー内部処理}
+        relationships:
+          - {from: app, to: api, label: リクエスト}
+          - {from: api, to: internal, label: 取り次ぎ}
+          - {from: internal, to: api, label: 処理結果}
+          - {from: api, to: app, label: レスポンス}
+    target_words: 2100
+
+  - id: chapter-13
+    number: 13
+    title: 軽量な独立した箱（Docker）
+    purpose: コンテナが環境差異の問題を解決する仕組みであることを理解する
+    source_files:
+      - 13_docker.md
+    prerequisites: [chapter-11]
+    key_questions:
+      - 自分のPCで動いたプログラムが別の人のPCで動かないのはなぜか
+    key_terms:
+      - コンテナ
+      - Docker
+    planned_visuals: []
+    target_words: 2000
+
+  - id: chapter-14
+    number: 14
+    title: 整理された倉庫（データベース）
+    purpose: アプリとデータベースの役割分担を理解する
+    source_files:
+      - 14_database.md
+    prerequisites: [chapter-12]
+    key_questions:
+      - SNSに投稿したデータはどこにどうやって保存されているのか
+    key_terms:
+      - データベース
+      - テーブル
+    planned_visuals: []
+    target_words: 2000
+
+  - id: chapter-15
+    number: 15
+    title: 誰も信用しない前提（ゼロトラスト）
+    purpose: 境界防御の限界とゼロトラストの基本原則を理解する
+    source_files:
+      - 15_zero_trust.md
+    prerequisites: [chapter-09, chapter-10]
+    key_questions:
+      - 社内ネットワークに入れた人は本当に信用してよいのか
+    key_terms:
+      - ゼロトラスト
+      - 境界防御
+    planned_visuals:
+      - type: comparison
+        concept: 従来型の境界防御とゼロトラストの比較
+        title: 従来型の境界防御とゼロトラストの比較
+        caption: 図15-1 境界防御とゼロトラストでは信頼の前提が異なる
+        columns: ["従来型（境界防御）", "ゼロトラスト"]
+        elements:
+          - {aspect: 信頼の前提, a: 社内は安全という前提, b: 誰も最初から信用しない}
+          - {aspect: 検証のタイミング, a: 入口で1回だけ確認, b: アクセスのたびに毎回検証}
+          - {aspect: 内部脅威への強さ, a: 内部に侵入されると弱い, b: 内部でも都度検証するため被害を抑えやすい}
+    target_words: 2100
+
+  - id: chapter-16
+    number: 16
+    title: 身代金を要求する攻撃（ランサムウェア）
+    purpose: ランサムウェアの攻撃の流れと防御要素の関係を理解する
+    source_files:
+      - 16_ransomware.md
+    prerequisites: [chapter-09, chapter-10, chapter-15]
+    key_questions:
+      - このような攻撃はどこから、どうやって侵入してくるのか
+    key_terms:
+      - ランサムウェア
+    planned_visuals:
+      - type: timeline
+        concept: ランサムウェア攻撃の流れ
+        title: ランサムウェア攻撃の流れ
+        caption: 図16-1 侵入から身代金要求までの流れ
+        elements:
+          - {id: t1, label: "侵入(VPN機器の脆弱性・フィッシングメール等)"}
+          - {id: t2, label: 社内ネットワークへの拡散}
+          - {id: t3, label: ファイルの暗号化}
+          - {id: t4, label: 身代金の要求}
+    target_words: 2300
+
+  - id: chapter-17
+    number: 17
+    title: 学んだ要素を組み合わせる（ネットワーク設計）
+    purpose: これまでの要素を統合し、簡単な構成図を自分で描けるようになる
+    source_files:
+      - 17_network_design.md
+    prerequisites: [chapter-02, chapter-03, chapter-05, chapter-09, chapter-10, chapter-11]
+    key_questions:
+      - 自分のAIサービスを世界に公開するとしたらどんな構成図になるか
+    key_terms:
+      - ネットワーク設計
+      - ロードバランサ
+      - リバースプロキシ
+    planned_visuals:
+      - type: concept_map
+        concept: AIサービスを公開するときのネットワーク構成
+        title: AIサービスを公開するときのネットワーク構成
+        caption: 図17-1 利用者のブラウザからデータベースまでの経路
+        elements:
+          - {id: user, label: 利用者のブラウザ}
+          - {id: dns, label: "DNS(ドメイン名解決)"}
+          - {id: lb, label: "ロードバランサ/リバースプロキシ"}
+          - {id: fw, label: ファイアウォール}
+          - {id: app, label: アプリサーバー}
+          - {id: db, label: データベース}
+        relationships:
+          - {from: user, to: dns, label: HTTPS}
+          - {from: dns, to: lb}
+          - {from: lb, to: fw}
+          - {from: fw, to: app}
+          - {from: app, to: db}
+    target_words: 2600

@@ -1,0 +1,288 @@
+# 用語集。各章の key_terms は原則としてここに登録された term/aliases の
+# いずれかと一致させる（project_loader.validate_project がチェックする）。
+
+terms:
+  - term: クライアント
+    reading: くらいあんと
+    short_definition: サービスや情報を要求する側
+    first_chapter: chapter-01
+    aliases: []
+    avoid:
+      - 利用端末そのものと常に同一だと断定しない
+
+  - term: サーバー
+    reading: さーばー
+    short_definition: 要求に応じてサービスや情報を提供する側のコンピュータ
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: ルーター
+    reading: るーたー
+    short_definition: 異なるネットワーク同士をつなぐ中継機器
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: ISP
+    reading: あいえすぴー
+    short_definition: 家庭や会社をインターネットに接続する事業者（プロバイダ）
+    first_chapter: chapter-01
+    aliases: [プロバイダ]
+    avoid: []
+
+  - term: インターネット
+    reading: いんたーねっと
+    short_definition: 世界中のネットワークを相互接続した集合体
+    first_chapter: chapter-01
+    aliases: []
+    avoid:
+      - 単一の会社が管理する1つのコンピュータだと誤解しない
+
+  - term: IPアドレス
+    reading: あいぴーあどれす
+    short_definition: ネットワーク上の機器を識別するための住所にあたる番号
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: グローバルIP
+    reading: ぐろーばるあいぴー
+    short_definition: インターネット上で一意に識別されるIPアドレス
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: プライベートIP
+    reading: ぷらいべーとあいぴー
+    short_definition: 自宅や社内など限られたネットワーク内だけで使われるIPアドレス
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: NAT
+    reading: なっと
+    short_definition: プライベートIPとグローバルIPを相互変換する仕組み
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: DNS
+    reading: でぃーえぬえす
+    short_definition: ドメイン名をIPアドレスに変換する仕組み
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: 名前解決
+    reading: なまえかいけつ
+    short_definition: ドメイン名をIPアドレスに変換する処理そのもの
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: ドメイン名
+    reading: どめいんめい
+    short_definition: "example.com のような人間が読みやすいインターネット上の名前"
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: HTTP
+    reading: えいちてぃーてぃーぴー
+    short_definition: Webページをやり取りするための通信ルール
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: リクエスト
+    reading: りくえすと
+    short_definition: クライアントからサーバーへ送る要求
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: レスポンス
+    reading: れすぽんす
+    short_definition: サーバーからクライアントへ返す応答
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: HTTPS
+    reading: えいちてぃーてぃーぴーえす
+    short_definition: 通信内容を暗号化したHTTP
+    first_chapter: chapter-05
+    aliases: []
+    avoid: []
+
+  - term: 暗号化
+    reading: あんごうか
+    short_definition: 第三者に読み取られないよう通信内容を変換すること
+    first_chapter: chapter-05
+    aliases: []
+    avoid: []
+
+  - term: TCP
+    reading: てぃーしーぴー
+    short_definition: データを分割し、確実に順序通り届けるための仕組み
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: IP
+    reading: あいぴー
+    short_definition: データの届け先（住所）を管理する仕組み
+    first_chapter: chapter-06
+    aliases: []
+    avoid:
+      - IPアドレスと同じ言葉だが、ここでは「プロトコルとしてのIP」を指す
+
+  - term: プロトコル
+    reading: ぷろとこる
+    short_definition: 通信のための共通ルール
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: 階層構造
+    reading: かいそうこうぞう
+    short_definition: 通信の役割を積み重ねの層に分けて設計する考え方
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: スイッチ
+    reading: すいっち
+    short_definition: 同じネットワーク内の機器同士の通信を振り分ける機器
+    first_chapter: chapter-08
+    aliases: []
+    avoid: []
+
+  - term: ファイアウォール
+    reading: ふぁいあうぉーる
+    short_definition: 許可された通信だけを通す通信の門番
+    first_chapter: chapter-09
+    aliases: []
+    avoid: []
+
+  - term: 許可リスト
+    reading: きょかりすと
+    short_definition: 通してよい通信をあらかじめ列挙したリスト
+    first_chapter: chapter-09
+    aliases: [ホワイトリスト]
+    avoid: []
+
+  - term: 拒否リスト
+    reading: きょひりすと
+    short_definition: 通してはいけない通信をあらかじめ列挙したリスト
+    first_chapter: chapter-09
+    aliases: [ブラックリスト]
+    avoid: []
+
+  - term: VPN
+    reading: ぶいぴーえぬ
+    short_definition: 公共のネットワーク上に作る暗号化された専用通信路
+    first_chapter: chapter-10
+    aliases: []
+    avoid: []
+
+  - term: トンネル
+    reading: とんねる
+    short_definition: VPNが公共の通信網の中に作る、外から中身を見えなくした通信路の比喩
+    first_chapter: chapter-10
+    aliases: []
+    avoid:
+      - 物理的なトンネルではないことを明示する
+
+  - term: クラウド
+    reading: くらうど
+    short_definition: 事業者が保有するデータセンターの計算資源をネット越しに借りる仕組み
+    first_chapter: chapter-11
+    aliases: []
+    avoid:
+      - 実体のない抽象的な空間だと誤解しない
+
+  - term: データセンター
+    reading: でーたせんたー
+    short_definition: 大量のサーバーが設置された物理的な建物・施設
+    first_chapter: chapter-11
+    aliases: []
+    avoid: []
+
+  - term: API
+    reading: えーぴーあい
+    short_definition: プログラム同士がやり取りするための窓口
+    first_chapter: chapter-12
+    aliases: []
+    avoid: []
+
+  - term: コンテナ
+    reading: こんてな
+    short_definition: アプリと実行に必要な一式をまとめた軽量な独立実行環境
+    first_chapter: chapter-13
+    aliases: []
+    avoid: []
+
+  - term: Docker
+    reading: どっかー
+    short_definition: コンテナを作成・実行するための代表的なツール
+    first_chapter: chapter-13
+    aliases: []
+    avoid: []
+
+  - term: データベース
+    reading: でーたべーす
+    short_definition: 大量のデータを整理して保存し、すばやく取り出せるようにする仕組み
+    first_chapter: chapter-14
+    aliases: []
+    avoid: []
+
+  - term: テーブル
+    reading: てーぶる
+    short_definition: データベース内でデータを行と列に整理して格納する表
+    first_chapter: chapter-14
+    aliases: []
+    avoid: []
+
+  - term: ゼロトラスト
+    reading: ぜろとらすと
+    short_definition: 社内外を問わず、すべてのアクセスをその都度検証する考え方
+    first_chapter: chapter-15
+    aliases: []
+    avoid: []
+
+  - term: 境界防御
+    reading: きょうかいぼうぎょ
+    short_definition: ネットワークの境界だけを守り、内部は信用する従来型の考え方
+    first_chapter: chapter-15
+    aliases: []
+    avoid: []
+
+  - term: ランサムウェア
+    reading: らんさむうぇあ
+    short_definition: ファイルを暗号化して人質にし、身代金を要求する悪意あるソフトウェア
+    first_chapter: chapter-16
+    aliases: []
+    avoid: []
+
+  - term: ネットワーク設計
+    reading: ねっとわーくせっけい
+    short_definition: 個々の要素を組み合わせて全体の通信構成を組み立てること
+    first_chapter: chapter-17
+    aliases: []
+    avoid: []
+
+  - term: ロードバランサ
+    reading: ろーどばらんさ
+    short_definition: 複数のサーバーに通信を振り分ける負荷分散装置
+    first_chapter: chapter-17
+    aliases: []
+    avoid: []
+
+  - term: リバースプロキシ
+    reading: りばーすぷろきしー
+    short_definition: クライアントからの通信を代理で受け、内部サーバーへ取り次ぐ仕組み
+    first_chapter: chapter-17
+    aliases: []
+    avoid: []

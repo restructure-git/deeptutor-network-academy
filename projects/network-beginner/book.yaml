@@ -1,0 +1,62 @@
+book:
+  id: network-beginner
+  title: はじめてのネットワーク
+  subtitle: AI・MCP開発のために知っておきたい通信の基本
+  language: ja
+  version: "0.1.0"
+
+audience:
+  description: ネットワークを初めて学ぶ非エンジニア
+  assumed_knowledge:
+    - パソコンやスマートフォンを日常的に使ったことがある
+  not_assumed:
+    - TCP/IPの知識
+    - サーバー構築経験
+    - プログラミング経験
+  reading_level: beginner
+
+purpose:
+  primary: AIやMCPの仕組みを理解するためのネットワーク基礎を身につける
+  outcome:
+    - クライアントとサーバーの関係を説明できる
+    - IP、DNS、HTTP、TCPの役割を区別できる
+    - API通信の基本的な流れを説明できる
+    - 基本的なセキュリティ上の危険を理解できる
+
+writing:
+  tone: 親しみやすく、断定しすぎず、初心者を置き去りにしない
+  style:
+    - 専門用語は最初に必ず説明する
+    - 一文を長くしすぎない
+    - 日常的な比喩を使用する
+    - 比喩の限界も説明する
+    - 章末に要点整理を置く
+  forbidden:
+    - 説明なしの専門用語
+    - 初心者を見下す表現
+    - 根拠のない断定
+    - 存在しない出典
+    - 過度な擬人化
+
+source:
+  knowledge_directory: knowledge/network
+  source_policy: local_only
+
+generation:
+  llm_provider: ollama
+  # data/user/settings/model_catalog.json のOllamaプロファイルと合わせてある。
+  # 非力な環境では qwen3.5:9b 等のより軽量なモデルに変更すること。
+  model: qwen2.5:14b
+  base_url: http://localhost:11434/v1
+  temperature: 0.3
+  timeout_seconds: 180
+  allow_mock: true
+  overwrite_existing: false
+
+output:
+  directory: outputs/network-beginner
+  formats:
+    - markdown
+  include_table_of_contents: true
+  include_glossary: true
+  include_illustration_index: true
