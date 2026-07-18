@@ -10,16 +10,14 @@
 | 4 | 初心者レビュー（静的チェック＋MockLLM構造化レビュー＋Ollama接続抽象化） | 完了 |
 | 5 | 図解（仕様→Mermaid生成→図番号→キャプション→代替テキスト→章への挿入） | 完了 |
 | 6 | 全体チェック（用語揺れ・章番号・図番号・Mermaid構文・レポート） | 完了（機械的チェックのみ。LLM補助チェックは未実装、下記「今後」参照） |
-| 7 | generateモード（Ollamaによる章生成・エラー処理・既存原稿保護） | 完了。ただし本開発環境にOllamaがインストールされていないため、`--llm mock` でのパイプライン疎通確認のみ実施し、実際のOllama応答での動作確認は未実施 |
+| 7 | generateモード（Ollamaによる章生成・エラー処理・既存原稿保護） | 完了。2026-07-18に実機の `qwen2.5:14b` で検証済み（17章生成・所要約8分・警告/エラー0件） |
 | 8 | テストと文書（pytest・README・architecture・新規テーマ作成手順） | 完了 |
+| 9 | viewモード（`book.md` → Mermaid.js埋め込み済み自己完結型HTMLビューア） | 完了。実機検証済み（全17章＋用語集＋図解一覧、flow/sequence/comparison等すべての図種で描画確認） |
 
 ## 既知の制約・今後の課題
 
-- **本開発環境ではOllamaが未インストール**のため、`generate` モードは
-  `MockLLMClient` でパイプライン全体の疎通のみ確認した。実際の `qwen2.5:14b` を
-  使った生成品質・所要時間は未検証。Ollamaが使える環境で
-  `python -m book_agent build --project projects/network-beginner --mode generate`
-  を実行して確認すること。
+- 2026-07-18時点、`generate` モードは実機の `qwen2.5:14b`（Ollama）で検証済み。
+  17章すべて生成成功、警告・エラーともに0件。所要時間は約8分。
 - **consistency_checker.py はLLM補助チェック（章同士の矛盾検出、意味的な重複検出）を
   実装していない**。機械的に検出できるもの（章番号・見出し階層・図番号重複・
   Mermaid構文・用語集の別名drift等）のみ。将来、`beginner_reviewer.py` と同様の

@@ -49,6 +49,7 @@ importしない（Markdown/YAMLファイルの読み書きと、任意でOllama�
 - Ollamaが無くても `MockLLMClient` で全パイプラインをテスト・デモできる
 - ビルドごとに `build-report.json`（章数・図解数・警告/エラー数など）を出力する
 - 用語集(`glossary.md`)と図解一覧(`illustration-index.md`)を自動生成する
+- `book.md` から、Mermaid.jsを埋め込んだ自己完結型HTMLビューアを生成する（**viewモード**）
 
 ## 現在できないこと
 
@@ -142,6 +143,21 @@ outputs/network-beginner/
 └─ latest/               # 最新ビルドのコピー（--overwrite か初回のみ更新）
 ```
 
+## ビューア（viewモード）
+
+`book.md` をブラウザでそのまま開いても、Mermaid図はコードのまま表示される
+（GitHub/VS Code/Obsidian等のMermaid対応ビューアでのみ図として見える）。
+`view` コマンドは、どのビルドからでも1つの自己完結型HTMLファイルを生成する。
+Mermaid.js（`book_agent/assets/vendor/mermaid.min.js`）を埋め込み済みなので、
+ネット接続なしでどのブラウザでも図が正しく描画される。
+
+```powershell
+.venv\Scripts\python.exe -m book_agent view --project projects/network-beginner
+# 既定は outputs/network-beginner/latest/ を読み、同じフォルダに viewer.html を書き出す
+```
+
+`--build <build-id>` で特定のビルドを、`--output <path>` で出力先を指定できる。
+
 ## テスト方法
 
 Ollama・DeepTutor共に不要。すべて `MockLLMClient` とテスト用の最小フィクスチャ
@@ -164,9 +180,8 @@ Ollama・DeepTutor共に不要。すべて `MockLLMClient` とテスト用の最
 
 ## 既知の制約
 
-- 本開発環境にはOllama・`deeptutor`パッケージ共にインストールされていないため、
-  generateモードの実際のOllama応答による動作確認は未実施（`--llm mock`での疎通確認のみ）。
-  詳細は [`docs/development-plan.md`](docs/development-plan.md) を参照。
+- generateモードは実機のOllama（qwen2.5:14b）で検証済み（2026-07-18、17章すべて生成成功・
+  警告/エラー0件）。詳細は [`docs/development-plan.md`](docs/development-plan.md) を参照。
 - consistency_checker.py は機械的に検出できる問題のみを対象とし、
   章同士の意味的な矛盾検出は未実装。
 
