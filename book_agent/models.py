@@ -272,9 +272,17 @@ class ClaimEntry:
 class VisualSpecEntry:
     id: str
     type: str
-    chapter: str
-    caption: str = ""
+    chapter: str  # kept for v1 (beginner-content-studio) compatibility
+    caption: Optional[str] = None
     status: str = ""
+    # v2 additions (section 8). `chapter_id` duplicates `chapter` under the
+    # name the v2 spec asks for; both are populated with the same value.
+    chapter_id: str = ""
+    section_id: str = ""
+    purpose: str = ""
+    # v2 optional (section 9): no existing source data; always None until
+    # some future planning step can fill it in.
+    visual_notes: Optional[str] = None
 
 
 @dataclass

@@ -199,11 +199,37 @@ def build_claims(
     return claims
 
 
-def build_visual_specs(illustrations: list[IllustrationSpec]) -> list[VisualSpecEntry]:
-    return [
-        VisualSpecEntry(id=spec.id, type=spec.type, chapter=spec.chapter_id, caption=spec.caption, status=spec.status)
-        for spec in illustrations
-    ]
+def build_visual_specs(
+    illustrations: list[IllustrationSpec],
+    chapters: list[ChapterPlan],
+    knowledge_docs: dict[str, KnowledgeDocument],
+) -> list[VisualSpecEntry]:
+    """``section_id`` is derived the same way ``build_package_chapter``
+    attaches ``visual_refs`` to a section: a chapter's figures belong to its
+    "図解"-keyword section if it has one. Every chapter currently has at
+    most one such section, so this is a per-chapter, not per-figure, lookup."""
+    chapters_with_diagram_section: set[str] = set()
+    for chapter in chapters:
+        sources, _missing = resolve_chapter_sources(chapter.source_files, knowledge_docs)
+        if any(_DIAGRAM_KEYWORD in section.heading for doc in sources for section in doc.sections):
+            chapters_with_diagram_section.add(chapter.id)
+
+    entries: list[VisualSpecEntry] = []
+    for spec in illustrations:
+        section_id = "diagram" if spec.chapter_id in chapters_with_diagram_section else ""
+        entries.append(
+            VisualSpecEntry(
+                id=spec.id,
+                type=spec.type,
+                chapter=spec.chapter_id,
+                caption=spec.caption or None,
+                status=spec.status,
+                chapter_id=spec.chapter_id,
+                section_id=section_id,
+                purpose=spec.purpose or spec.title,
+            )
+        )
+    return entries
 
 
 def build_concepts(glossary: list[GlossaryTerm]) -> list[str]:
@@ -254,7 +280,7 @@ def export_content_package(
     manifest = build_manifest(project, chapters, generated_at=generated_at)
     concepts = build_concepts(glossary)
     claims = build_claims(chapters, knowledge_docs, project.source.knowledge_directory)
-    visuals = build_visual_specs(illustrations)
+    visuals = build_visual_specs(illustrations, chapters, knowledge_docs)
 
     written: list[Path] = []
 
