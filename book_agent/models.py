@@ -260,6 +260,12 @@ class ClaimEntry:
     id: str
     text: str
     source: str
+    # v2 additions (section 7): which chapter/section this claim's sentence
+    # was split from, plus a fact-checking status that is deliberately never
+    # set to "verified" by this exporter -- see build_claims' docstring.
+    chapter_id: str = ""
+    section_id: str = ""
+    verification_status: str = "unverified"
 
 
 @dataclass

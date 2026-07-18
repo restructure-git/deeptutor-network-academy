@@ -172,7 +172,8 @@ def build_claims(
     knowledge_directory: str,
 ) -> list[ClaimEntry]:
     """One ``ClaimEntry`` per sentence of each chapter's explanation section
-    (see module docstring for why this is a heuristic, not fact-checking)."""
+    (see module docstring for why this is a heuristic, not fact-checking).
+    ``verification_status`` is always ``"unverified"``."""
     claims: list[ClaimEntry] = []
     counter = 0
     for chapter in chapters:
@@ -182,9 +183,19 @@ def build_claims(
             for doc_section in doc.sections:
                 if _EXPLANATION_KEYWORD not in doc_section.heading:
                     continue
+                section_id = _section_id(doc_section.heading, 1)
                 for sentence in _split_sentences(doc_section.body):
                     counter += 1
-                    claims.append(ClaimEntry(id=f"claim-{counter:03d}", text=sentence, source=source_path))
+                    claims.append(
+                        ClaimEntry(
+                            id=f"claim-{counter:03d}",
+                            text=sentence,
+                            source=source_path,
+                            chapter_id=chapter.id,
+                            section_id=section_id,
+                            verification_status="unverified",
+                        )
+                    )
     return claims
 
 
