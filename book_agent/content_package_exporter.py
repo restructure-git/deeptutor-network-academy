@@ -11,18 +11,46 @@ book_agent already computed for this build (``ChapterPlan``,
 no LLM call, no new parsing of ``book.md`` itself. This module does not
 change assemble/generate/validate behavior; it only reads their outputs.
 
-Two derivations are heuristic rather than exact, and are documented here
-rather than pretended to be more precise than they are:
+## Schema v2
+
+Adds (see docs/content-package-v2 in README): ``schema_version: 2`` on the
+manifest; ``target_audience``/``reading_level``/
+``estimated_learning_time_minutes`` on the manifest and every chapter;
+``chapter_id``/``section_id``/``verification_status`` on every claim;
+``chapter_id``/``section_id``/``purpose`` on every visual-spec, plus
+``caption: null`` instead of ``""`` when a figure has none.
+
+Every v1 field name and shape is unchanged (``version``, ``project``,
+``language``, ``chapters`` on the manifest; ``chapter`` -- not
+``chapter_id`` -- on visual-specs; ``id``/``text``/``source`` on claims).
+v1 consumers that read fields with ``dict.get(...)`` and ignore unknown
+keys -- which is how ``beginner-content-studio`` reads this package --
+keep working unmodified against v2 output. See README "Content Package v2"
+for the full list and the reasoning behind each addition.
+
+Several derivations are heuristic rather than exact, and are documented
+here rather than pretended to be more precise than they are:
 
 - ``core_message`` is the chapter's ``purpose`` from outline.yaml (the
   closest existing single-sentence summary of "what this chapter is
   about" -- there is no separate "core message" authored anywhere).
 - ``claims.yaml`` is one entry per sentence (split on "。") of each
-  chapter's explanation section. This is a simple heuristic ("a claim is
-  a sentence in the explanatory prose"), not a semantic fact-extraction
-  pass -- it exists so downstream tools have *something* addressable and
-  attributable to a source file, not because every sentence is
-  necessarily a checkable factual claim.
+  chapter's explanation section, with ``verification_status`` always
+  ``"unverified"`` -- this exporter never marks a claim verified; that is
+  reserved for a future Research Agent.
+- ``target_audience``/``reading_level`` are read from book.yaml's existing
+  ``audience.description``/``audience.reading_level`` (real config, not
+  invented) and currently apply uniformly to every chapter -- outline.yaml
+  has no per-chapter override field yet.
+- ``estimated_learning_time_minutes``/``default_learning_time_minutes``
+  have no existing source in book.yaml/outline.yaml; both default to a
+  fixed constant (see ``_DEFAULT_LEARNING_TIME_MINUTES``) until a real one
+  is authored somewhere.
+- ``prerequisite`` on a chapter reuses ``ChapterPlan.prerequisites``
+  (outline.yaml's real prerequisite chapter ids) -- not a placeholder.
+- ``difficulty``/``visual_notes``/``estimated_duration`` have no data
+  source at all yet; they exist on the models (per dev instructions
+  section 9) and are always ``None``.
 """
 
 from __future__ import annotations
@@ -68,7 +96,7 @@ _MISCONCEPTIONS_KEYWORD = "よくある誤解"
 _DIAGRAM_KEYWORD = "図解"
 _EXPLANATION_KEYWORD = "本文解説"
 
-# No existing config field carries this yet (see build_manifest) -- one
+# No existing config field carries this yet (see module docstring) -- one
 # fixed default until book.yaml/outline.yaml grow a real one.
 _DEFAULT_LEARNING_TIME_MINUTES = 10
 
