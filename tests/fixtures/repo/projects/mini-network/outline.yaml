@@ -1,0 +1,44 @@
+chapters:
+  - id: chapter-01
+    number: 1
+    title: たとえ話その1
+    purpose: 概念Aと概念Bの関係を理解する
+    source_files:
+      - 01_a.md
+    prerequisites: []
+    key_questions:
+      - 概念Aと概念Bは何が違うか
+    key_terms:
+      - 概念A
+      - 概念B
+    planned_visuals:
+      - type: flow
+        concept: 概念Aから概念Bへの関係
+        title: 概念Aから概念Bへの関係
+        caption: 図1-1 概念Aから概念Bへの関係
+        elements:
+          - {id: a, label: 概念A}
+          - {id: b, label: 概念B}
+    target_words: 300
+
+  - id: chapter-02
+    number: 2
+    title: たとえ話その2
+    purpose: 概念Bと概念Cの関係を理解する
+    source_files:
+      - 02_b.md
+    prerequisites: [chapter-01]
+    key_questions:
+      - 概念Bと概念Cは何が違うか
+    key_terms:
+      - 概念B
+      - 概念C
+    planned_visuals:
+      - type: comparison
+        concept: 概念Bと概念Cの比較
+        title: 概念Bと概念Cの比較
+        caption: 図2-1 概念Bと概念Cの比較
+        columns: ["概念B", "概念C"]
+        elements:
+          - {aspect: 前提, a: 単独で成立, b: 概念Bが必要}
+    target_words: 300

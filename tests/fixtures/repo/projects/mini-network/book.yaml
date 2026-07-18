@@ -1,0 +1,41 @@
+book:
+  id: mini-network
+  title: ミニテストブック
+  subtitle: テスト用の最小プロジェクト
+  language: ja
+  version: "0.0.1"
+
+audience:
+  description: テスト用の読者
+  assumed_knowledge: []
+  not_assumed: []
+  reading_level: beginner
+
+purpose:
+  primary: テスト
+  outcome: []
+
+writing:
+  tone: テスト
+  style: []
+  forbidden: []
+
+source:
+  knowledge_directory: knowledge/mini
+  source_policy: local_only
+
+generation:
+  llm_provider: ollama
+  model: test-model
+  base_url: http://localhost:11434/v1
+  temperature: 0.1
+  allow_mock: true
+  overwrite_existing: false
+
+output:
+  directory: outputs/mini-network
+  formats:
+    - markdown
+  include_table_of_contents: true
+  include_glossary: true
+  include_illustration_index: true

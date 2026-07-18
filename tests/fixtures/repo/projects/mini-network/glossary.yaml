@@ -1,0 +1,21 @@
+terms:
+  - term: 概念A
+    reading: がいねんえー
+    short_definition: テスト用の最初の概念
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: 概念B
+    reading: がいねんびー
+    short_definition: テスト用の2番目の概念
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: 概念C
+    reading: がいねんしー
+    short_definition: テスト用の3番目の概念
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
