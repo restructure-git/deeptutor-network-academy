@@ -1,0 +1,211 @@
+# 用語集。各章の key_terms は原則としてここに登録された term/aliases の
+# いずれかと一致させる（project_loader.validate_project がチェックする）。
+
+terms:
+  - term: サイバー攻撃
+    reading: さいばーこうげき
+    short_definition: コンピュータやネットワークを狙って行われる不正行為全般
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: マルウェア
+    reading: まるうぇあ
+    short_definition: コンピュータに害を与える悪意のあるソフトウェアの総称(ウイルス・ワーム・トロイの木馬などを含む)
+    first_chapter: chapter-01
+    aliases: []
+    avoid:
+      - 「ウイルス」と同じ意味だと断定しない(ウイルスはマルウェアの一種)
+
+  - term: フィッシング
+    reading: ふぃっしんぐ
+    short_definition: 実在する組織になりすまし、偽サイトなどで個人情報を盗む詐欺の手口
+    first_chapter: chapter-01
+    aliases: []
+    avoid:
+      - 不自然な日本語で必ず見分けられると断定しない(生成AI悪用で判別が難しくなっている)
+
+  - term: サプライチェーン攻撃
+    reading: さぷらいちぇーんこうげき
+    short_definition: 本来の標的を直接攻撃せず、その取引先や委託先を経由して被害を及ぼす攻撃手口
+    first_chapter: chapter-01
+    aliases: []
+    avoid:
+      - 中小企業は狙われないと断定しない
+
+  - term: ウイルス
+    reading: ういるす
+    short_definition: 他の正常なファイルに寄生し、実行されると感染を広げるマルウェアの一種
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: ワーム
+    reading: わーむ
+    short_definition: 他のファイルに寄生せず、単独でネットワークを通じて自己増殖するマルウェアの一種
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: トロイの木馬
+    reading: とろいのもくば
+    short_definition: 無害なファイルのふりをしてユーザーに開かせ、内部で悪意のある活動をするマルウェアの一種
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: Emotet
+    reading: えもてっと
+    short_definition: バンキング型トロイの木馬として登場し、他のマルウェアを読み込む「ドロッパー」に進化したマルウェア。2019年10月に日本で感染が拡大した
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: ランサムウェア
+    reading: らんさむうぇあ
+    short_definition: データを暗号化し、復旧と引き換えに身代金を要求するマルウェアの一種
+    first_chapter: chapter-03
+    aliases: []
+    avoid:
+      - 身代金を払えば必ず復旧すると断定しない
+
+  - term: VPN
+    reading: ぶいぴーえぬ
+    short_definition: 社外から社内システムへ安全に接続するための仕組み(Virtual Private Network)
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: WMS
+    reading: だぶりゅーえむえす
+    short_definition: 倉庫管理システム(Warehouse Management System)。在庫や出荷の管理を行う
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: 二重脅迫
+    reading: にじゅうきょうはく
+    short_definition: データを暗号化するだけでなく、支払わなければ盗んだ機密情報を公開すると脅す手口
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: なりすましメール
+    reading: なりすましめーる
+    short_definition: 実在する組織や人物を装って送られる偽のメール
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: 偽サイト
+    reading: にせさいと
+    short_definition: 本物そっくりに作られた偽造のウェブサイト
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: 生成AI悪用
+    reading: せいせいえーあいあくよう
+    short_definition: 生成AIを悪用し、文法的に完璧で個別化されたフィッシング文面などを作成すること
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: パスワードリスト攻撃
+    reading: ぱすわーどりすとこうげき
+    short_definition: あるサービスから漏えいしたID・パスワードの組み合わせを使い、他のサービスへの不正ログインを試みる攻撃
+    first_chapter: chapter-05
+    aliases: []
+    avoid: []
+
+  - term: 多要素認証
+    reading: たようそにんしょう
+    short_definition: ID・パスワードに加え、スマートフォン通知や生体情報など性質の異なる要素で本人確認する仕組み
+    first_chapter: chapter-05
+    aliases: []
+    avoid: []
+
+  - term: MFA
+    reading: えむえふえー
+    short_definition: 多要素認証(Multi-Factor Authentication)の略称
+    first_chapter: chapter-05
+    aliases: []
+    avoid: []
+
+  - term: バックアップ
+    reading: ばっくあっぷ
+    short_definition: 大切なデータを複製して別に保存しておくこと
+    first_chapter: chapter-06
+    aliases: []
+    avoid:
+      - 取っていれば安全と断定しない(保管場所・方法が重要)
+
+  - term: 3-2-1ルール
+    reading: さんにいちるーる
+    short_definition: データを3つコピーし、2種類の媒体に保存し、うち1つは離れた場所やオフラインで保管するというバックアップの原則
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: オフラインバックアップ
+    reading: おふらいんばっくあっぷ
+    short_definition: ネットワークから切り離された状態で保管するバックアップ
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: 境界防御
+    reading: きょうかいぼうぎょ
+    short_definition: 社外と社内の境目にファイアウォールなどを置き、そこを防げば内部は安全だと考える従来の防御の考え方
+    first_chapter: chapter-07
+    aliases: []
+    avoid: []
+
+  - term: ネットワーク分離
+    reading: ねっとわーくぶんり
+    short_definition: 社内ネットワークを部署や役割ごとに区画分けし、区画間の通信を制限すること
+    first_chapter: chapter-07
+    aliases: []
+    avoid: []
+
+  - term: ゼロトラスト
+    reading: ぜろとらすと
+    short_definition: 「社内だから安全」という前提を疑い、社内外を問わずすべてのアクセスをそのつど確認する考え方
+    first_chapter: chapter-07
+    aliases: []
+    avoid: []
+
+  - term: ジャスト・イン・タイム
+    reading: じゃすといんたいむ
+    short_definition: 必要な部品を必要なタイミングで供給する生産方式。取引先1社の障害が全体に影響しやすい
+    first_chapter: chapter-08
+    aliases: []
+    avoid: []
+
+  - term: VPN装置の脆弱性
+    reading: ぶいぴーえぬそうちのぜいじゃくせい
+    short_definition: 保守用に使われるVPN装置の弱点。サプライチェーン攻撃の侵入経路になりやすい
+    first_chapter: chapter-08
+    aliases: []
+    avoid: []
+
+  - term: インシデント対応
+    reading: いんしでんとたいおう
+    short_definition: セキュリティ上の問題が発生したときに被害を最小限に抑えるための一連の対応(検知・初動対応・調査・復旧・振り返り)
+    first_chapter: chapter-09
+    aliases: []
+    avoid: []
+
+  - term: 事業継続計画
+    reading: じぎょうけいぞくけいかく
+    short_definition: システムが完全に止まる可能性を前提に、最低限の業務を続けるための事前の計画
+    first_chapter: chapter-09
+    aliases: []
+    avoid: []
+
+  - term: BCP
+    reading: びーしーぴー
+    short_definition: 事業継続計画(Business Continuity Plan)の略称
+    first_chapter: chapter-09
+    aliases: []
+    avoid: []
