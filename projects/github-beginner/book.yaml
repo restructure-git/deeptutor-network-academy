@@ -1,0 +1,58 @@
+book:
+  id: github-beginner
+  title: はじめてのGitHubの使い方
+  subtitle: ブランチ・コミット・Pull Requestを、実際のリポジトリの歴史から学ぶ
+  language: ja
+  version: "0.1.0"
+
+audience:
+  description: GitやGitHubを初めて学ぶ非エンジニア
+  assumed_knowledge:
+    - パソコンでファイルを保存したり整理したりしたことがある
+  not_assumed:
+    - プログラミング経験
+    - コマンドライン操作の経験
+  reading_level: beginner
+
+purpose:
+  primary: Git/GitHubの基本的な仕組みを、実際のリポジトリの履歴を通じて理解する
+  outcome:
+    - コミット・ブランチ・Pull Requestが何をするものか説明できる
+    - なぜ本流を直接触らず、ブランチで作業するのかを理解できる
+    - スタックされたPRやコンフリクトなど、実務でよく出会う場面を理解できる
+
+writing:
+  tone: 親しみやすく、断定しすぎず、初心者を置き去りにしない
+  style:
+    - 専門用語は最初に必ず説明する
+    - 一文を長くしすぎない
+    - 日常的な比喩を使用する
+    - 比喩の限界も説明する
+    - 章末に要点整理を置く
+  forbidden:
+    - 説明なしの専門用語
+    - 初心者を見下す表現
+    - 根拠のない断定
+    - 存在しない出典
+    - 過度な擬人化
+
+source:
+  knowledge_directory: knowledge/github
+  source_policy: local_only
+
+generation:
+  llm_provider: ollama
+  model: qwen2.5:14b
+  base_url: http://localhost:11434/v1
+  temperature: 0.3
+  timeout_seconds: 180
+  allow_mock: true
+  overwrite_existing: false
+
+output:
+  directory: outputs/github-beginner
+  formats:
+    - markdown
+  include_table_of_contents: true
+  include_glossary: true
+  include_illustration_index: true
