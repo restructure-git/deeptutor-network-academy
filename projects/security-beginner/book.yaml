@@ -1,0 +1,60 @@
+book:
+  id: security-beginner
+  title: はじめてのセキュリティ
+  subtitle: ニュースの向こうにある「なぜ狙われるのか」を理解する
+  language: ja
+  version: "0.1.0"
+
+audience:
+  description: セキュリティを初めて学ぶ非エンジニア
+  assumed_knowledge:
+    - パソコンやスマートフォンを日常的に使ったことがある
+  not_assumed:
+    - ネットワークの専門知識
+    - システム管理経験
+    - プログラミング経験
+  reading_level: beginner
+
+purpose:
+  primary: ニュースで報じられるサイバー攻撃の背景にある概念を、実例をもとに理解する
+  outcome:
+    - ランサムウェアの仕組みと被害の実態を説明できる
+    - 実際の被害事例を挙げて、被害の規模を具体的に説明できる
+    - なぜ特定の業界が狙われやすいかを理解できる
+    - バックアップやネットワーク分離が「万能ではないが重要な備え」であることを理解できる
+
+writing:
+  tone: 親しみやすく、断定しすぎず、初心者を置き去りにしない
+  style:
+    - 専門用語は最初に必ず説明する
+    - 一文を長くしすぎない
+    - 日常的な比喩を使用する
+    - 比喩の限界も説明する
+    - 章末に要点整理を置く
+  forbidden:
+    - 説明なしの専門用語
+    - 初心者を見下す表現
+    - 根拠のない断定
+    - 存在しない出典
+    - 過度な擬人化
+
+source:
+  knowledge_directory: knowledge/security
+  source_policy: local_only
+
+generation:
+  llm_provider: ollama
+  model: qwen2.5:14b
+  base_url: http://localhost:11434/v1
+  temperature: 0.3
+  timeout_seconds: 180
+  allow_mock: true
+  overwrite_existing: false
+
+output:
+  directory: outputs/security-beginner
+  formats:
+    - markdown
+  include_table_of_contents: true
+  include_glossary: true
+  include_illustration_index: true

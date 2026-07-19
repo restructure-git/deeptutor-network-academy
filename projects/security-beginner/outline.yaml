@@ -1,0 +1,329 @@
+# 「はじめてのセキュリティ」章構成（10章）
+#
+# 「重要な章のみ実例調査」方針: マルウェア基礎(Emotet)・ランサムウェア(関通)・
+# フィッシング・サプライチェーン攻撃(トヨタ/小島プレス工業)は
+# research-agentプロトタイプ(D:\tools\research_agent)が実在記事から抽出した
+# research-packageをもとに書き起こしている(各knowledge/*.mdのフロントマター
+# source_research_package を参照)。それ以外の章は一般的な教科書知識として、
+# 前の章の実例を参照しながら執筆している。
+
+chapters:
+  - id: chapter-01
+    number: 1
+    title: サイバー攻撃とは何か
+    purpose: サイバー攻撃の全体像と、規模に関わらず誰もが対象になりうることを理解する
+    source_files:
+      - 01_cyberattack_overview.md
+    prerequisites: []
+    key_questions:
+      - サイバー攻撃は自分に関係のある話なのか
+      - この本ではどんな種類の攻撃を扱うのか
+    key_terms:
+      - サイバー攻撃
+      - マルウェア
+      - フィッシング
+      - サプライチェーン攻撃
+    planned_visuals:
+      - type: flow
+        concept: サイバー攻撃の主な入り口
+        title: サイバー攻撃の入り口と被害への流れ
+        caption: 図1-1 サイバー攻撃の主な入り口
+        elements:
+          - {id: entry, label: 攻撃の入り口}
+          - {id: mail, label: メール・偽サイト}
+          - {id: vendor, label: 取引先経由}
+          - {id: device, label: 社外接続機器}
+          - {id: damage, label: 情報の窃取・システム停止}
+        relationships:
+          - {from: entry, to: mail}
+          - {from: entry, to: vendor}
+          - {from: entry, to: device}
+          - {from: mail, to: damage}
+          - {from: vendor, to: damage}
+          - {from: device, to: damage}
+    target_words: 1800
+
+  - id: chapter-02
+    number: 2
+    title: マルウェアの基礎
+    purpose: ウイルス・ワーム・トロイの木馬の違いと、実例をもとにした感染の広がり方を理解する
+    source_files:
+      - 02_malware_basics.md
+    prerequisites: [chapter-01]
+    key_questions:
+      - ウイルスとマルウェアは同じ意味なのか
+      - Emotetはどうやって感染を広げたのか
+    key_terms:
+      - マルウェア
+      - ウイルス
+      - ワーム
+      - トロイの木馬
+      - Emotet
+    planned_visuals:
+      - type: concept_map
+        concept: マルウェアの種類
+        title: マルウェアの種類とEmotetの位置づけ
+        caption: 図2-1 マルウェアの種類とEmotetの感染拡大の流れ
+        elements:
+          - {id: malware, label: マルウェア}
+          - {id: virus, label: ウイルス}
+          - {id: worm, label: ワーム}
+          - {id: trojan, label: トロイの木馬}
+          - {id: emotet, label: "Emotet: なりすましメール→添付→感染拡大"}
+        relationships:
+          - {from: malware, to: virus}
+          - {from: malware, to: worm}
+          - {from: malware, to: trojan}
+          - {from: trojan, to: emotet}
+    target_words: 2000
+
+  - id: chapter-03
+    number: 3
+    title: ランサムウェアの脅威と物流の現場
+    purpose: 実際の被害事例をもとに、ランサムウェアがなぜ企業活動を止めてしまうのかを理解する
+    source_files:
+      - 03_ransomware.md
+    prerequisites: [chapter-02]
+    key_questions:
+      - ランサムウェアに感染すると、具体的に何ができなくなるのか
+      - なぜ物流業界は特に狙われやすいのか
+      - 身代金を支払えば本当に解決するのか
+    key_terms:
+      - ランサムウェア
+      - VPN
+      - WMS
+      - 二重脅迫
+      - サプライチェーン攻撃
+    planned_visuals:
+      - type: flow
+        concept: ランサムウェア攻撃の流れ
+        title: 攻撃者の侵入から業務停止までの流れ
+        caption: 図3-1 VPN経由の侵入から業務停止・復旧までの流れ
+        elements:
+          - {id: attacker, label: 攻撃者}
+          - {id: vpn, label: VPN経由で侵入}
+          - {id: server, label: 社内サーバーを暗号化}
+          - {id: stop, label: 業務停止}
+          - {id: recovery, label: 復旧 or 身代金交渉}
+        relationships:
+          - {from: attacker, to: vpn}
+          - {from: vpn, to: server}
+          - {from: server, to: stop}
+          - {from: stop, to: recovery}
+    target_words: 2200
+
+  - id: chapter-04
+    number: 4
+    title: フィッシング詐欺と認証情報の窃取
+    purpose: フィッシング詐欺の仕組みと、見分け方が難しくなっている実態を理解する
+    source_files:
+      - 04_phishing.md
+    prerequisites: [chapter-01]
+    key_questions:
+      - フィッシング詐欺はどうやって情報を盗むのか
+      - なぜ「不自然な日本語」という見分け方が通用しなくなっているのか
+    key_terms:
+      - フィッシング
+      - なりすましメール
+      - 偽サイト
+      - 生成AI悪用
+    planned_visuals:
+      - type: flow
+        concept: フィッシング詐欺の流れ
+        title: なりすましメールから情報窃取までの流れ
+        caption: 図4-1 フィッシング詐欺の典型的な流れ
+        elements:
+          - {id: attacker, label: 攻撃者}
+          - {id: mail, label: なりすましメール/SMS}
+          - {id: site, label: 偽サイトへ誘導}
+          - {id: input, label: 情報を入力させる}
+          - {id: steal, label: 情報を盗み取り悪用}
+        relationships:
+          - {from: attacker, to: mail}
+          - {from: mail, to: site}
+          - {from: site, to: input}
+          - {from: input, to: steal}
+    target_words: 2000
+
+  - id: chapter-05
+    number: 5
+    title: パスワードと多要素認証
+    purpose: パスワードの使い回しの危険性と、多要素認証(MFA)による防御を理解する
+    source_files:
+      - 05_password_mfa.md
+    prerequisites: [chapter-04]
+    key_questions:
+      - パスワードの使い回しはなぜ危険なのか
+      - 多要素認証はどうやって被害を防ぐのか
+    key_terms:
+      - パスワードリスト攻撃
+      - 多要素認証
+      - MFA
+    planned_visuals:
+      - type: comparison
+        concept: パスワードのみとMFAの比較
+        title: パスワードのみの認証とMFAの比較
+        caption: 図5-1 パスワードのみの認証とMFAの比較
+        columns: ["パスワードのみ", "多要素認証(MFA)"]
+        elements:
+          - {aspect: "パスワード漏えい時", a: "そのままログインされる", b: "追加の確認がないとログインできない"}
+          - {aspect: "必要な要素", a: "ID・パスワードのみ", b: "ID・パスワード＋スマホ通知や生体情報など"}
+          - {aspect: "フィッシング被害時の効果", a: "防げない", b: "追加要素がなければ被害を防げる可能性がある"}
+        relationships: []
+    target_words: 1800
+
+  - id: chapter-06
+    number: 6
+    title: バックアップの基本
+    purpose: 3-2-1ルールと、バックアップ自体が攻撃対象になりうることを理解する
+    source_files:
+      - 06_backup_basics.md
+    prerequisites: [chapter-03]
+    key_questions:
+      - バックアップがあれば本当に安心なのか
+      - 3-2-1ルールとは何か
+    key_terms:
+      - バックアップ
+      - 3-2-1ルール
+      - オフラインバックアップ
+    planned_visuals:
+      - type: flow
+        concept: 3-2-1ルール
+        title: 3-2-1ルールの構造
+        caption: 図6-1 3-2-1ルールとランサムウェアへの耐性
+        elements:
+          - {id: original, label: 元データ}
+          - {id: copy1, label: "コピー1: 社内の別サーバー"}
+          - {id: copy2, label: "コピー2: オフライン/オフサイト"}
+        relationships:
+          - {from: original, to: copy1}
+          - {from: original, to: copy2}
+    target_words: 1900
+
+  - id: chapter-07
+    number: 7
+    title: ネットワーク分離とゼロトラストの考え方
+    purpose: 境界防御の弱点と、ネットワーク分離・ゼロトラストの考え方を理解する
+    source_files:
+      - 07_network_segmentation_zerotrust.md
+    prerequisites: [chapter-06]
+    key_questions:
+      - 境界防御にはどんな弱点があるのか
+      - ゼロトラストとは何か
+    key_terms:
+      - 境界防御
+      - ネットワーク分離
+      - ゼロトラスト
+    planned_visuals:
+      - type: flow
+        concept: ネットワーク分離
+        title: 境界防御とネットワーク分離の違い
+        caption: 図7-1 境界防御とネットワーク分離の違い
+        elements:
+          - {id: outside, label: 社外}
+          - {id: gate, label: "門番: ファイアウォール"}
+          - {id: dept_a, label: 部署Aの区画}
+          - {id: dept_b, label: 部署Bの区画}
+          - {id: core, label: 基幹システムの区画}
+        relationships:
+          - {from: outside, to: gate}
+          - {from: gate, to: dept_a}
+          - {from: gate, to: dept_b}
+          - {from: gate, to: core}
+    target_words: 2000
+
+  - id: chapter-08
+    number: 8
+    title: サプライチェーン攻撃
+    purpose: 実際の被害事例をもとに、取引先経由の攻撃がなぜ大きな被害につながるのかを理解する
+    source_files:
+      - 08_supply_chain_attack.md
+    prerequisites: [chapter-03, chapter-07]
+    key_questions:
+      - サプライチェーン攻撃とはどんな手口か
+      - なぜ「小さな会社は狙われない」という考え方が危険なのか
+    key_terms:
+      - サプライチェーン攻撃
+      - ジャスト・イン・タイム
+      - VPN装置の脆弱性
+    planned_visuals:
+      - type: flow
+        concept: サプライチェーン攻撃の流れ
+        title: 取引先経由での被害の連鎖
+        caption: 図8-1 取引先経由での被害の連鎖(トヨタ・小島プレス工業の事例)
+        elements:
+          - {id: attacker, label: 攻撃者}
+          - {id: vendor, label: "取引先: 中小企業"}
+          - {id: system, label: 部品受発注システムなど}
+          - {id: stop, label: 大企業側の生産停止}
+        relationships:
+          - {from: attacker, to: vendor}
+          - {from: vendor, to: system}
+          - {from: system, to: stop}
+    target_words: 2200
+
+  - id: chapter-09
+    number: 9
+    title: インシデント対応と事業継続計画(BCP)
+    purpose: 起きる前提での対応の準備が、被害の大きさを左右することを理解する
+    source_files:
+      - 09_incident_response_bcp.md
+    prerequisites: [chapter-03, chapter-06, chapter-08]
+    key_questions:
+      - インシデント対応はどんな流れで進むのか
+      - BCPはなぜ「システムが止まる前提」で作られるのか
+    key_terms:
+      - インシデント対応
+      - 事業継続計画
+      - BCP
+    planned_visuals:
+      - type: flow
+        concept: インシデント対応の流れ
+        title: インシデント対応の一般的な流れ
+        caption: 図9-1 インシデント対応の流れ
+        elements:
+          - {id: detect, label: 検知}
+          - {id: react, label: 初動対応}
+          - {id: investigate, label: 調査}
+          - {id: recover, label: 復旧}
+          - {id: review, label: 振り返り・再発防止}
+        relationships:
+          - {from: detect, to: react}
+          - {from: react, to: investigate}
+          - {from: investigate, to: recover}
+          - {from: recover, to: review}
+    target_words: 2000
+
+  - id: chapter-10
+    number: 10
+    title: "まとめ：個人と組織でできる備え"
+    purpose: 本全体で扱った攻撃と対策のつながりを整理し、実践できる備えを理解する
+    source_files:
+      - 10_summary.md
+    prerequisites: [chapter-02, chapter-03, chapter-04, chapter-08, chapter-09]
+    key_questions:
+      - この本で扱った攻撃と対策はどうつながっているのか
+      - 個人・組織としてすぐに実践できる備えは何か
+    key_terms:
+      - マルウェア
+      - ランサムウェア
+      - フィッシング
+      - サプライチェーン攻撃
+      - インシデント対応
+    planned_visuals:
+      - type: concept_map
+        concept: 本全体のまとめ
+        title: 攻撃の種類と対策のつながり
+        caption: 図10-1 攻撃の種類と対策の全体像
+        elements:
+          - {id: malware, label: マルウェア}
+          - {id: ransomware, label: ランサムウェア}
+          - {id: phishing, label: フィッシング}
+          - {id: supplychain, label: サプライチェーン攻撃}
+          - {id: response, label: 起きる前提の備え・インシデント対応}
+        relationships:
+          - {from: malware, to: response}
+          - {from: ransomware, to: response}
+          - {from: phishing, to: response}
+          - {from: supplychain, to: response}
+    target_words: 2200
