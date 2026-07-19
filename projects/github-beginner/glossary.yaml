@@ -1,0 +1,146 @@
+# 用語集。各章の key_terms は原則としてここに登録された term/aliases の
+# いずれかと一致させる(project_loader.validate_project がチェックする)。
+
+terms:
+  - term: Git
+    reading: ぎっと
+    short_definition: パソコンの中でファイルの変更履歴を記録・管理するための道具(ソフトウェア)
+    first_chapter: chapter-01
+    aliases: []
+    avoid:
+      - GitHubと同じものだと断定しない
+
+  - term: GitHub
+    reading: ぎっとはぶ
+    short_definition: Gitのリポジトリをインターネット上で保管し、共同作業を可能にするサービス
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: リポジトリ
+    reading: りぽじとり
+    short_definition: あるプロジェクトのファイルと変更履歴をまとめて管理する入れ物
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: コミット
+    reading: こみっと
+    short_definition: ある時点でのファイルの状態を記録するスナップショット
+    first_chapter: chapter-01
+    aliases: []
+    avoid: []
+
+  - term: コミットメッセージ
+    reading: こみっとめっせーじ
+    short_definition: そのコミットが何を、なぜ行ったのかを説明する短い文章
+    first_chapter: chapter-02
+    aliases: []
+    avoid: []
+
+  - term: ブランチ
+    reading: ぶらんち
+    short_definition: コミットの積み重ねが枝分かれしたもの。同じ土台から別々の方向に作業を進められる
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: master
+    reading: ますたー
+    short_definition: リポジトリの本流となるブランチ(mainという名前の場合もある)
+    first_chapter: chapter-03
+    aliases: []
+    avoid: []
+
+  - term: ローカル
+    reading: ろーかる
+    short_definition: 自分のパソコンの中にあるリポジトリの状態
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: リモート
+    reading: りもーと
+    short_definition: GitHubなどのサービス上に置かれた、同じリポジトリの複製
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: push
+    reading: ぷっしゅ
+    short_definition: 自分のローカルのコミットをリモートにアップロードする操作
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: pull
+    reading: ぷる
+    short_definition: リモートにある他の人の変更を自分のローカルに取り込む操作
+    first_chapter: chapter-04
+    aliases: []
+    avoid: []
+
+  - term: Pull Request
+    reading: ぷるりくえすと
+    short_definition: あるブランチでの変更を、別のブランチに取り込んでほしいという提案の仕組み(略称PR)
+    first_chapter: chapter-05
+    aliases: []
+    avoid:
+      - 作成しただけで自動的に反映されると断定しない
+
+  - term: base
+    reading: べーす
+    short_definition: Pull Requestで、変更を取り込んでほしい先のブランチ
+    first_chapter: chapter-05
+    aliases: []
+    avoid: []
+
+  - term: head
+    reading: へっど
+    short_definition: Pull Requestで、変更が行われた側(提案する側)のブランチ
+    first_chapter: chapter-05
+    aliases: []
+    avoid: []
+
+  - term: レビュー
+    reading: れびゅー
+    short_definition: Pull Requestの内容を確認し、指摘や質問を行うこと
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: 承認
+    reading: しょうにん
+    short_definition: レビューの結果、問題がないと判断されること
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: マージ
+    reading: まーじ
+    short_definition: Pull Requestで提案されていた変更を、実際にbaseブランチに取り込む操作
+    first_chapter: chapter-06
+    aliases: []
+    avoid: []
+
+  - term: スタックされたPR
+    reading: すたっくされたぴーあーる
+    short_definition: あるPRのbaseブランチが、まだマージされていない別のPRのブランチである状態
+    first_chapter: chapter-07
+    aliases: []
+    avoid: []
+
+  - term: コンフリクト
+    reading: こんふりくと
+    short_definition: 2つのブランチが同じ箇所を別々に変更し、マージ時にどちらを採用すべきか自動で判断できない状態
+    first_chapter: chapter-08
+    aliases: []
+    avoid:
+      - Gitの不具合だと断定しない(正常な仕組みの一部)
+
+  - term: force push
+    reading: ふぉーすぷっしゅ
+    short_definition: リモートの履歴を力づくで上書きするpush操作。共有された履歴を消してしまう危険がある
+    first_chapter: chapter-09
+    aliases: []
+    avoid: []

@@ -1,0 +1,301 @@
+# 「はじめてのGitHubの使い方」章構成（10章）
+#
+# 「重要な章のみ実例調査」方針: 今回はニュース記事の代わりに、
+# deeptutor-network-academy リポジトリ自身の実際のgit履歴(git log, git reflog,
+# gh pr list)を実例として使っている。第2, 3, 5, 6, 7, 9章は実際のコミット/
+# ブランチ/PRのデータに基づく。それ以外は一般的な概念説明。
+#
+# 図解はすべて type: flow を使用（type: layer は relationships を無視して
+# 常に直列に繋いでしまう既知の制約があるため、分岐を含む図では使わない
+# ――content-package-v2作業時に判明した既知の制約）。
+
+chapters:
+  - id: chapter-01
+    number: 1
+    title: Gitとは何か／GitHubとは何か
+    purpose: GitとGitHubの違いと、リポジトリの基本概念を理解する
+    source_files:
+      - 01_git_and_github.md
+    prerequisites: []
+    key_questions:
+      - GitとGitHubは何が違うのか
+      - リポジトリとは何か
+    key_terms:
+      - Git
+      - GitHub
+      - リポジトリ
+      - コミット
+    planned_visuals:
+      - type: flow
+        concept: GitとGitHubの役割分担
+        title: Gitの役割とGitHubの役割
+        caption: 図1-1 Gitの役割とGitHubの役割
+        elements:
+          - {id: git, label: "Git: ローカルの変更履歴管理"}
+          - {id: github, label: "GitHub: 保管+共同作業の場"}
+        relationships:
+          - {from: git, to: github}
+    target_words: 1600
+
+  - id: chapter-02
+    number: 2
+    title: リポジトリとコミットの基本
+    purpose: 実際のコミット履歴をもとに、コミットが何を記録する単位かを理解する
+    source_files:
+      - 02_repository_and_commit.md
+    prerequisites: [chapter-01]
+    key_questions:
+      - コミットは何を記録するのか
+      - 良いコミットメッセージとは何か
+    key_terms:
+      - コミット
+      - コミットメッセージ
+    planned_visuals:
+      - type: flow
+        concept: コミットの積み重ね
+        title: 実際のコミット履歴の積み重ね
+        caption: 図2-1 実際のコミット履歴の積み重ね
+        elements:
+          - {id: c1, label: "Initial commit"}
+          - {id: c2, label: "feat: プロジェクト設定"}
+          - {id: c3, label: "feat: 書籍組み立て"}
+          - {id: c4, label: "feat: レビュー機能"}
+        relationships:
+          - {from: c1, to: c2}
+          - {from: c2, to: c3}
+          - {from: c3, to: c4}
+    target_words: 1900
+
+  - id: chapter-03
+    number: 3
+    title: ブランチとは何か、なぜ分けるのか
+    purpose: 実際のブランチ分岐をもとに、ブランチの役割を理解する
+    source_files:
+      - 03_branches.md
+    prerequisites: [chapter-02]
+    key_questions:
+      - ブランチとは何を分けているのか
+      - なぜ本流を直接触らないのか
+    key_terms:
+      - ブランチ
+      - master
+    planned_visuals:
+      - type: flow
+        concept: ブランチの分岐
+        title: masterから2つのブランチが分岐する様子
+        caption: 図3-1 masterから2つのブランチが分岐する様子
+        elements:
+          - {id: m, label: "master (本流)"}
+          - {id: a, label: "book-viewer"}
+          - {id: b, label: "content-package-export"}
+        relationships:
+          - {from: m, to: a}
+          - {from: m, to: b}
+    target_words: 2000
+
+  - id: chapter-04
+    number: 4
+    title: Push/Pullとリモートの仕組み
+    purpose: ローカルとリモートの違い、push/pullの役割を理解する
+    source_files:
+      - 04_push_pull.md
+    prerequisites: [chapter-01]
+    key_questions:
+      - ローカルとリモートは何が違うのか
+      - pushとpullはそれぞれ何をするのか
+    key_terms:
+      - ローカル
+      - リモート
+      - push
+      - pull
+    planned_visuals:
+      - type: flow
+        concept: push/pullの流れ
+        title: ローカルとリモートの間のpush/pull
+        caption: 図4-1 ローカルとリモートの間のpush/pull
+        elements:
+          - {id: local, label: "自分のパソコン(ローカル)"}
+          - {id: remote, label: "GitHub(リモート)"}
+        relationships:
+          - {from: local, to: remote, label: push}
+          - {from: remote, to: local, label: pull}
+    target_words: 1700
+
+  - id: chapter-05
+    number: 5
+    title: Pull Request(PR)とは何か
+    purpose: 実際のPR一覧をもとに、PRのbase/headの意味を理解する
+    source_files:
+      - 05_pull_request.md
+    prerequisites: [chapter-03, chapter-04]
+    key_questions:
+      - PRは何のための仕組みか
+      - baseとheadは何を意味するのか
+    key_terms:
+      - Pull Request
+      - base
+      - head
+    planned_visuals:
+      - type: flow
+        concept: PRのbase/head
+        title: PRのbase/headの関係
+        caption: 図5-1 PRのbase/headの関係
+        elements:
+          - {id: branch, label: "book-viewer(head)"}
+          - {id: pr, label: "Pull Request #1"}
+          - {id: base, label: "master(base)"}
+        relationships:
+          - {from: branch, to: pr}
+          - {from: pr, to: base}
+    target_words: 2000
+
+  - id: chapter-06
+    number: 6
+    title: レビューと承認、そしてマージ待ちという状態
+    purpose: 実際に全PRが未マージ状態であることをもとに、レビュー・マージの意味を理解する
+    source_files:
+      - 06_review_and_merge.md
+    prerequisites: [chapter-05]
+    key_questions:
+      - マージとは何をする操作か
+      - PRが作られただけでマージされていない状態はありうるのか
+    key_terms:
+      - レビュー
+      - 承認
+      - マージ
+    planned_visuals:
+      - type: flow
+        concept: レビューからマージまでの流れ
+        title: レビューからマージまでの流れ
+        caption: 図6-1 レビューからマージまでの流れ
+        elements:
+          - {id: pr, label: PR作成}
+          - {id: review, label: レビュー}
+          - {id: approve, label: 承認}
+          - {id: merge, label: マージ}
+        relationships:
+          - {from: pr, to: review}
+          - {from: review, to: approve}
+          - {from: approve, to: merge}
+    target_words: 1900
+
+  - id: chapter-07
+    number: 7
+    title: スタックされたPR
+    purpose: 実際の3段階のPR依存関係をもとに、スタックされたPRの考え方を理解する
+    source_files:
+      - 07_stacked_pr.md
+    prerequisites: [chapter-06]
+    key_questions:
+      - スタックされたPRとは何か
+      - なぜまだマージされていないブランチの上に新しいブランチを重ねるのか
+    key_terms:
+      - スタックされたPR
+    planned_visuals:
+      - type: flow
+        concept: 3段階のPRスタック
+        title: 実際に存在する3段階のPRスタック
+        caption: 図7-1 実際に存在する3段階のPRスタック
+        elements:
+          - {id: master, label: master}
+          - {id: export, label: "export (PR #2)"}
+          - {id: v2, label: "v2 (PR #3)"}
+          - {id: book, label: "security-book (PR #4)"}
+        relationships:
+          - {from: master, to: export}
+          - {from: export, to: v2}
+          - {from: v2, to: book}
+    target_words: 2100
+
+  - id: chapter-08
+    number: 8
+    title: コンフリクトとその解決の考え方
+    purpose: コンフリクトが正常な仕組みの一部であることを理解する
+    source_files:
+      - 08_conflicts.md
+    prerequisites: [chapter-03]
+    key_questions:
+      - コンフリクトはなぜ起きるのか
+      - コンフリクトはGitの不具合なのか
+    key_terms:
+      - コンフリクト
+    planned_visuals:
+      - type: flow
+        concept: コンフリクトの発生と解決
+        title: コンフリクトの発生と解決
+        caption: 図8-1 コンフリクトの発生と解決
+        elements:
+          - {id: a, label: "ブランチA: こんにちは"}
+          - {id: b, label: "ブランチB: やあ"}
+          - {id: conflict, label: コンフリクト発生}
+          - {id: resolve, label: 人間が判断して解決}
+        relationships:
+          - {from: a, to: conflict}
+          - {from: b, to: conflict}
+          - {from: conflict, to: resolve}
+    target_words: 1900
+
+  - id: chapter-09
+    number: 9
+    title: よくある事故とその直し方
+    purpose: 実際に本流へ誤って直接コミットし修正した実例をもとに、事故からの復旧を理解する
+    source_files:
+      - 09_common_mistakes.md
+    prerequisites: [chapter-03, chapter-08]
+    key_questions:
+      - 本流に直接コミットしてしまったらどうなるのか
+      - force pushはなぜ危険なのか
+    key_terms:
+      - force push
+    planned_visuals:
+      - type: flow
+        concept: 事故からの復旧
+        title: 本流への誤コミットからの復旧
+        caption: 図9-1 本流への誤コミットからの復旧
+        elements:
+          - {id: before, label: "master: 直接コミット前"}
+          - {id: mistake, label: うっかり直接コミット}
+          - {id: reset, label: masterを元の状態に戻す}
+          - {id: branch, label: "feature/book-viewerへ移動"}
+        relationships:
+          - {from: before, to: mistake}
+          - {from: mistake, to: reset}
+          - {from: mistake, to: branch}
+    target_words: 2000
+
+  - id: chapter-10
+    number: 10
+    title: "まとめ：日常のGitHub運用の流れ"
+    purpose: 本全体で扱った概念のつながりを整理し、日常の作業手順を理解する
+    source_files:
+      - 10_summary.md
+    prerequisites: [chapter-02, chapter-03, chapter-05, chapter-06, chapter-07, chapter-09]
+    key_questions:
+      - この本で扱った概念はどうつながっているのか
+      - 新しい作業を始めるときの基本的な流れは何か
+    key_terms:
+      - ブランチ
+      - コミット
+      - push
+      - Pull Request
+      - レビュー
+      - マージ
+    planned_visuals:
+      - type: flow
+        concept: 日常のGitHub運用の流れ
+        title: 日常のGitHub運用の流れ
+        caption: 図10-1 日常のGitHub運用の流れ
+        elements:
+          - {id: branch, label: ブランチ作成}
+          - {id: commit, label: コミット}
+          - {id: push, label: push}
+          - {id: pr, label: PR作成}
+          - {id: review, label: レビュー}
+          - {id: merge, label: マージ}
+        relationships:
+          - {from: branch, to: commit}
+          - {from: commit, to: push}
+          - {from: push, to: pr}
+          - {from: pr, to: review}
+          - {from: review, to: merge}
+    target_words: 2100
